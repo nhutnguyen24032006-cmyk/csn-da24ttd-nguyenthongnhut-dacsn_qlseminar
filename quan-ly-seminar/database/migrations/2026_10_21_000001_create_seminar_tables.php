@@ -1,9 +1,11 @@
 <?php
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     public function up(): void
     {
         Schema::table('users', function (Blueprint $t) {
@@ -12,16 +14,23 @@ return new class extends Migration {
             $t->string('phone', 15)->nullable();
         });
         Schema::create('categories', function (Blueprint $t) {
-            $t->id(); $t->string('name'); $t->timestamps();
+            $t->id();
+            $t->string('name');
+            $t->timestamps();
         });
         Schema::create('seminars', function (Blueprint $t) {
             $t->id();
             $t->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
             $t->foreignId('created_by')->constrained('users')->cascadeOnDelete();
-            $t->string('title'); $t->text('description');
-            $t->string('speaker'); $t->string('location');
-            $t->dateTime('starts_at'); $t->dateTime('ends_at'); $t->dateTime('register_until');
-            $t->unsignedInteger('capacity'); $t->string('status', 12)->default('open');
+            $t->string('title');
+            $t->text('description');
+            $t->string('speaker');
+            $t->string('location');
+            $t->dateTime('starts_at');
+            $t->dateTime('ends_at');
+            $t->dateTime('register_until');
+            $t->unsignedInteger('capacity');
+            $t->string('status', 12)->default('open');
             $t->timestamps();
         });
         Schema::create('registrations', function (Blueprint $t) {
@@ -34,6 +43,7 @@ return new class extends Migration {
             $t->unique(['user_id', 'seminar_id']);
         });
     }
+
     public function down(): void
     {
         Schema::dropIfExists('registrations');

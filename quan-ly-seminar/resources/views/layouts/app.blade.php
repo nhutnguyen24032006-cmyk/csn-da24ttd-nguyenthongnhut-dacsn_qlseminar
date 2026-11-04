@@ -569,6 +569,9 @@ select:focus-visible, textarea:focus-visible {
           <a class="nav-link" href="{{ route('admin.seminars.index') }}">
             <i class="bi bi-grid-1x2-fill"></i><span class="d-none d-md-inline ms-1">Quản trị</span>
           </a>
+          <a class="nav-link" href="{{ route('admin.categories.index') }}">
+            <i class="bi bi-tags-fill"></i><span class="d-none d-md-inline ms-1">Chủ đề</span>
+          </a>
         @endif
         <div class="nav-user">
           <span class="nav-user-name d-none d-sm-inline">{{ auth()->user()->name }}</span>

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -9,6 +10,7 @@ class AdminOnly
     public function handle(Request $request, Closure $next)
     {
         abort_unless($request->user() && $request->user()->role === 'admin', 403, 'Chỉ ban tổ chức mới vào được trang này.');
+
         return $next($request);
     }
 }

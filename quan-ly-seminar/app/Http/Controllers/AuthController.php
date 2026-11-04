@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\User;
@@ -8,16 +9,24 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function showLogin() { return view('auth.login'); }
-    public function showRegister() { return view('auth.register'); }
+    public function showLogin()
+    {
+        return view('auth.login');
+    }
+
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
 
     public function login(Request $request)
     {
         $cred = $request->validate(['email' => 'required|email', 'password' => 'required']);
-        if (!Auth::attempt($cred, $request->boolean('remember'))) {
+        if (! Auth::attempt($cred, $request->boolean('remember'))) {
             return back()->withInput($request->only('email'))->withErrors(['email' => 'Email hoặc mật khẩu chưa đúng.']);
         }
         $request->session()->regenerate();
+
         return redirect()->intended(route('home'));
     }
 
@@ -33,6 +42,7 @@ class AuthController extends Controller
         $data['password'] = Hash::make($data['password']);
         Auth::login(User::create($data));
         $request->session()->regenerate();
+
         return redirect()->route('home')->with('ok', 'Tạo tài khoản thành công. Chọn một seminar để đăng ký nhé!');
     }
 
@@ -41,6 +51,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('home');
     }
 }

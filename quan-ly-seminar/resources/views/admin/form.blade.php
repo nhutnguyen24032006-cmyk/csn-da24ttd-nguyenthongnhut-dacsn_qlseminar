@@ -75,6 +75,9 @@
             </select>
             @error('category_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
           </div>
+          <div class="form-text" style="font-size:.72rem">
+            Cần thêm chủ đề mới? <a href="{{ route('admin.categories.index') }}" target="_blank">Quản lý danh sách chủ đề</a>
+          </div>
         </div>
 
         <div class="col-12">
