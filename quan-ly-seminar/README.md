@@ -2,8 +2,6 @@
 
 - **Đơn vị:** Trường Kỹ thuật và Công nghệ · Khoa Công nghệ thông tin (Đại học Trà Vinh)
 - **Sinh viên thực hiện:** Nguyễn Thống Nhứt (MSSV: `110124142` · Lớp: `DA24TTD`)
-- **Email liên hệ:** `110124142@st.tvu.edu.vn`
-- **Số điện thoại:** `0387878331`
 - **Giảng viên hướng dẫn:** TS. Nguyễn Nhứt Lam
 
 ---
@@ -91,15 +89,9 @@ Các cột lọc/sắp xếp trọng tâm trên `seminars`, `registrations`, `us
 
 ---
 
-## 5. Tài khoản mẫu sau khi seed
+## 5. Tài khoản thử nghiệm
 
-| Vai trò | Email | Mật khẩu |
-|---|---|---|
-| Quản trị viên hệ thống (`admin`) | `admin@seminar.test` | `123456` |
-| Ban tổ chức (`organizer`) | `btc@seminar.test` | `123456` |
-| Cộng tác viên điểm danh (`staff`) | `staff@seminar.test` | `123456` |
-| Sinh viên (`user`) | `sinhvien@seminar.test` | `123456` |
-| Sinh viên (`user`) | `110124142@st.tvu.edu.vn` | `123456` |
+Dữ liệu thử nghiệm được tạo bằng seeder. Không sử dụng các tài khoản mẫu trên môi trường công khai; hãy đổi mật khẩu ngay sau lần đăng nhập đầu tiên.
 
 ---
 
