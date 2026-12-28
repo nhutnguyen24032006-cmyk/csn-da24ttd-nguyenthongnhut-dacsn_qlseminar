@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeminarHub — Báo cáo tiến độ chi tiết (16 slide)</title>
+<link rel="icon" type="image/png" href="public/images/logo_chinh_csn-transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f2ea;
+  --paper-soft: #eee8dc;
+  --ink: #1c1a17;
+  --ink-soft: #4e4941;
+  --navy: #182b45;
+  --rust: #b54e2a;
+  --line: #d9d0c1;
+  --line-soft: #e5ded1;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1c1a17;
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 16:9 Canvas */
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 42px;
+}
+
+#stage {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  transform-origin: center center;
+  background: var(--paper);
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* 100% Unified Warm Paper Canvas Across All 16 Slides */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.top-rule {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 72%, var(--rust) 72%, var(--rust) 100%);
+  flex-shrink: 0;
+}
+
+/* Editorial Header */
+.s-head {
+  margin: 0 46px;
+  padding: 20px 0 11px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.s-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 4px;
+}
+.s-title {
+  font-family: var(--serif);
+  font-size: 33px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -.015em;
+  line-height: 1.18;
+}
+.s-title em {
+  font-style: italic;
+  color: var(--navy);
+  font-weight: 500;
+}
+.s-meta {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-family: var(--serif);
+  white-space: nowrap;
+}
+
+/* Slide Body */
+.s-body {
+  flex: 1;
+  padding: 14px 46px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* Footer */
+.s-foot {
+  margin: 0 46px;
+  height: 36px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: #6b6459;
+  flex-shrink: 0;
+}
+.s-page {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--rust);
+}
+
+/* Layouts */
+.split {
+  display: grid;
+  grid-template-columns: 50% 1fr;
+  gap: 28px;
+  align-items: center;
+  height: 100%;
+}
+.split.img-left {
+  grid-template-columns: 1fr 50%;
+}
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* Editorial Numbered List */
+.ed-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.ed-list li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ed-list li:first-child { padding-top: 0; }
+.ed-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.ed-no {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--rust);
+  padding-top: 1px;
+}
+.ed-list h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+  line-height: 1.28;
+}
+.ed-list p {
+  font-size: 14.8px;
+  color: var(--ink-soft);
+  line-height: 1.46;
+}
+
+/* Gallery-Matted Web Screenshot */
+.art-fig {
+  display: flex;
+  flex-direction: column;
+}
+.mat {
+  background: #ffffff;
+  padding: 7px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px rgba(28, 26, 23, 0.08);
+  cursor: zoom-in;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.mat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(28, 26, 23, 0.13);
+}
+.mat img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.cap {
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cap .fig-no {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fig-note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--paper-soft);
+  border-left: 3px solid var(--rust);
+  font-size: 14.2px;
+  color: var(--ink-soft);
+  line-height: 1.46;
+}
+.fig-note strong { color: var(--ink); }
+
+/* Slide 1 Cover */
+.cover-wrap {
+  flex: 1;
+  padding: 34px 50px 30px;
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  gap: 36px;
+  align-items: stretch;
+}
+.cover-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-right {
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cover-school {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cover-school img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+.cover-h1 {
+  font-family: var(--serif);
+  font-size: 46px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.16;
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.cover-h1 em {
+  color: var(--rust);
+  font-style: italic;
+  font-weight: 500;
+}
+.cover-lead {
+  font-size: 16px;
+  color: var(--ink-soft);
+  line-height: 1.56;
+}
+.cover-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 13.6px;
+  color: var(--ink-soft);
+  line-height: 1.42;
+}
+.cover-pillars strong {
+  display: block;
+  color: var(--navy);
+  font-size: 14.5px;
+  margin-bottom: 2px;
+}
+.colophon {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.colophon .lbl {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+/* Comparison / Status Panels (Slides 2 & 15) */
+.panel-box {
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.panel-box.rust { border-top-color: var(--rust); }
+.panel-box .p-tag {
+  font-size: 12px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+.panel-box h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-pts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.panel-pts li {
+  font-size: 14.8px;
+  color: var(--ink-soft);
+  line-height: 1.48;
+  padding-left: 18px;
+  position: relative;
+}
+.panel-pts li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--rust);
+  font-weight: 600;
+}
+.panel-pts strong { color: var(--ink); font-weight: 600; }
+
+/* Role Columns (Slide 3) */
+.role-col {
+  padding-right: 18px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.role-col:last-child { border-right: none; padding-right: 0; }
+.role-big {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-style: italic;
+  color: #cbbda6;
+  line-height: 1;
+}
+.role-col h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.role-pts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+.role-pts li {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.42;
+  padding-left: 14px;
+  position: relative;
+}
+.role-pts li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--rust);
+}
+.role-pts strong { color: var(--ink); font-weight: 600; }
+
+.flow-bar {
+  margin-top: 14px;
+  padding: 13px 16px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.flow-item span {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.flow-item strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.flow-item p {
+  font-size: 13.2px;
+  color: var(--ink-soft);
+  line-height: 1.38;
+}
+
+.info-block {
+  border-top: 2px solid var(--navy);
+  padding-top: 8px;
+}
+.info-block.rust { border-top-color: var(--rust); }
+.info-block h4 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.info-block p {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.info-block strong { color: var(--ink); font-weight: 600; }
+
+.end-card {
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  padding: 18px 20px;
+}
+.end-card.rust { border-top-color: var(--rust); }
+.end-card .ec-tag {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.end-card h4 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.end-card p {
+  font-size: 14.8px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* Zoom Lightbox */
+#zoom {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 22, 19, 0.9);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  z-index: 999;
+  cursor: zoom-out;
+}
+#zoom.open { display: flex; }
+#zoom img {
+  max-width: 93vw;
+  max-height: 84vh;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+#zoom p {
+  margin-top: 12px;
+  color: #efe9de;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* Bottom Bar */
+#bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42px;
+  background: #1c1a17;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #cfc8bc;
+  font-size: 12.5px;
+  z-index: 100;
+}
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.t-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ebe5da;
+  padding: 4px 11px;
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 12px;
+  cursor: pointer;
+}
+.t-btn:hover { background: rgba(255, 255, 255, 0.1); }
+#progressTrack {
+  width: 210px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+#progressFill {
+  height: 100%;
+  width: 6%;
+  background: #d87a52;
+  transition: width .25s ease;
+}
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { width: 1280px; height: auto; overflow: visible; background: var(--paper); }
+  #bar, #zoom { display: none !important; }
+  #viewport { position: static; display: block; padding: 0; }
+  #stage { width: 1280px; height: auto; transform: none !important; box-shadow: none; }
+  .slide {
+    position: relative !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    page-break-after: always;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- ─── SLIDE 1: TRANG BÌA ─── -->
+    <section class="slide active">
+      <div class="top-rule"></div>
+      <div class="cover-wrap">
+        <div class="cover-left">
+          <div class="cover-school">
+            <img src="public/images/logo_chinh_csn-transparent.png" alt="Logo" onerror="this.style.display='none'">
+            <div>
+              <div style="font-size:13.5px;font-weight:600;letter-spacing:.12em;color:var(--navy)">TRƯỜNG ĐẠI HỌC TRÀ VINH</div>
+              <div style="font-size:14.5px;color:var(--ink-soft);margin-top:2px">Trường Kỹ thuật và Công nghệ · Khoa Công nghệ thông tin</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="s-kicker" style="margin-bottom:12px">Báo cáo tiến độ · Đồ án Cơ sở ngành</div>
+            <h1 class="cover-h1">
+              Website Quản lý<br>
+              &amp; Đăng ký <em>Seminar</em><br>
+              Học thuật
+            </h1>
+            <p class="cover-lead" style="margin-bottom:10px">
+              Hệ thống <strong>SeminarHub</strong> được xây dựng nhằm thay thế việc đăng ký thủ công qua biểu mẫu rời rạc và điểm danh giấy tại các buổi hội thảo chuyên đề, báo cáo nghiên cứu khoa học của Khoa Công nghệ thông tin.
+            </p>
+            <p class="cover-lead">
+              Bài báo cáo trình bày đầy đủ bài toán thực tế, toàn bộ chức năng đã hoàn thiện cho <strong>Sinh viên</strong>, <strong>CTV Điểm danh</strong>, <strong>Ban tổ chức</strong> cùng 16 hình ảnh chụp trực tiếp từ hệ thống.
+            </p>
+          </div>
+
+          <div class="colophon">
+            <div>
+              <div class="lbl">Sinh viên thực hiện</div>
+              <strong>Nguyễn Thống Nhứt</strong><br>
+              MSSV: 110124142 · Lớp DA24TTD<br>
+              <span style="font-size:13.5px;color:var(--ink-soft)">110124142@st.tvu.edu.vn</span>
+            </div>
+            <div>
+              <div class="lbl">Giảng viên hướng dẫn</div>
+              <strong>TS. Nguyễn Nhứt Lam</strong><br>
+              Khoa Công nghệ thông tin<br>
+              <span style="font-size:13.5px;color:var(--ink-soft)">Trường ĐH Trà Vinh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-right">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="s-kicker" style="margin:0">SeminarHub · Minh họa giao diện</span>
+            <span style="font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--ink-soft)">01 / 16</span>
+          </div>
+
+          <div class="mat">
+            <img src="slide-assets/01-home-hero.jpg" alt="Trang chủ SeminarHub" data-cap="Trang chủ SeminarHub — Đồng hồ đếm ngược, số liệu trực tiếp và nút đăng ký nhanh">
+          </div>
+
+          <div class="cover-pillars">
+            <div>
+              <strong>Đăng ký &amp; Hàng chờ tự động</strong>
+              Kiểm tra trùng lịch, giới hạn khóa MSSV và tự động đôn chỗ khi có người hủy.
+            </div>
+            <div>
+              <strong>Điểm danh QR tại hội trường</strong>
+              Quét camera bằng điện thoại/laptop, lưu đủ giờ vào – giờ ra chính xác.
+            </div>
+            <div>
+              <strong>Điểm rèn luyện &amp; Chứng nhận</strong>
+              Tự cộng ĐRL, cấp chứng nhận PDF có QR tra cứu và in bảng kê A4 chuẩn TVU.
+            </div>
+            <div>
+              <strong>Thống kê &amp; Quản trị tập trung</strong>
+              Biểu đồ theo kỳ, xuất 3 mẫu Excel tiếng Việt, email nhắc lịch &amp; nhật ký lưu vết.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 2: BỐI CẢNH THỰC TẾ & GIẢI PHÁP (NEW) ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">01 — Bối cảnh &amp; Bài toán thực tế</div>
+          <h2 class="s-title">Lý do xây dựng &amp; <em>giải pháp của SeminarHub</em></h2>
+        </div>
+        <div class="s-meta">Giải quyết trực tiếp khó khăn khi tổ chức hội thảo tại Khoa</div>
+      </div>
+      <div class="s-body" style="justify-content:space-between;gap:14px">
+        <div class="cols-2">
+          <div class="panel-box rust">
+            <div class="p-tag">Thực trạng quản lý thủ công trước đây</div>
+            <h3>Những bất cập thường gặp</h3>
+            <ul class="panel-pts">
+              <li><strong>Đăng ký rời rạc qua biểu mẫu:</strong> Khó tự động khóa khi hết sức chứa phòng học, không phát hiện sinh viên đăng ký trùng khung giờ giữa nhiều buổi.</li>
+              <li><strong>Không có cơ chế hàng chờ:</strong> Khi sinh viên đăng ký xong nhưng bận đột xuất không đi, ghế bị bỏ trống trong khi nhiều bạn khác không thể đăng ký thêm.</li>
+              <li><strong>Điểm danh giấy ùn tắc đầu giờ:</strong> Sinh viên xếp hàng dài chờ ký tên, dễ xảy ra nhầm lẫn MSSV, ghi hộ hoặc khó kiểm soát việc bỏ về giữa chừng.</li>
+              <li><strong>Tổng hợp ĐRL cuối kỳ tốn công:</strong> Ban tổ chức phải ghép thủ công từng danh sách giấy/Excel của nhiều buổi để cộng điểm rèn luyện, dễ sai sót.</li>
+              <li><strong>Khó đối chiếu minh chứng:</strong> Giấy chứng nhận rời dễ thất lạc, Cố vấn học tập mất thời gian xác minh sinh viên có thực sự tham dự hay không.</li>
+            </ul>
+          </div>
+
+          <div class="panel-box">
+            <div class="p-tag">Giải pháp chương trình SeminarHub mang lại</div>
+            <h3>Số hóa đồng bộ toàn bộ quy trình</h3>
+            <ul class="panel-pts">
+              <li><strong>Cổng đăng ký tập trung thông minh:</strong> Hiển thị chỗ trống theo thời gian thực, cảnh báo trùng lịch, lọc đúng khóa MSSV và hỗ trợ buổi cần phê duyệt.</li>
+              <li><strong>Hàng chờ tự động đôn chỗ:</strong> Hết chỗ tự xếp hàng chờ; khi có người hủy hoặc BTC mở rộng phòng, hệ thống tự đôn lên chính thức kèm email báo.</li>
+              <li><strong>Điểm danh QR nhanh trong 1 giây:</strong> Quét vé QR bằng camera điện thoại/laptop, lưu đủ giờ Check-in &amp; Check-out và hỗ trợ nhập nhanh bằng phím tắt F2.</li>
+              <li><strong>Tự động cộng ĐRL &amp; xuất Excel 1 chạm:</strong> Hệ thống tự cộng điểm sau khi điểm danh và xuất ngay 3 mẫu báo cáo CSV mở chuẩn tiếng Việt trên Excel.</li>
+              <li><strong>Chứng nhận QR &amp; cổng tra cứu công khai:</strong> Cấp PDF kèm mã QR xác thực và Bảng kê ĐRL chuẩn A4 TVU để Cố vấn học tập kiểm tra trực tuyến tức thì.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fig-note" style="margin-top:0">
+          <strong>Mục tiêu cốt lõi của đề tài:</strong> Tạo ra một ứng dụng web dễ dùng, chạy nhẹ trên hạ tầng nhà trường, giúp mỗi buổi seminar học thuật tại Khoa CNTT được tổ chức chuyên nghiệp, tiết kiệm thời gian và minh bạch điểm rèn luyện.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">02 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 3: TỔNG QUAN 3 NHÓM NGƯỜI DÙNG & QUY TRÌNH 5 BƯỚC ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">02 — Tổng quan chương trình</div>
+          <h2 class="s-title">Ba nhóm người dùng, <em>một quy trình khép kín</em></h2>
+        </div>
+        <div class="s-meta">Phân quyền rõ ràng theo vai trò sử dụng thực tế</div>
+      </div>
+      <div class="s-body">
+        <div class="cols-3">
+          <div class="role-col">
+            <div class="role-big">01</div>
+            <h3>Sinh viên &amp; Giảng viên</h3>
+            <ul class="role-pts">
+              <li><strong>Tra cứu lịch seminar:</strong> Tìm kiếm nhanh theo tên chuyên đề, diễn giả, phòng học; lọc theo chủ đề và trạng thái buổi học.</li>
+              <li><strong>Đăng ký thông minh:</strong> Giữ chỗ hoặc hủy trực tuyến, cảnh báo trùng lịch, lọc đúng khóa MSSV và tự xếp hàng chờ khi hết chỗ.</li>
+              <li><strong>Tương tác học thuật:</strong> Gửi câu hỏi Q&amp;A, bình chọn câu hỏi hay và đánh giá 5 sao sau khi đã tham dự thực tế.</li>
+              <li><strong>Minh chứng ĐRL:</strong> Quản lý ví vé QR, tự cộng ĐRL, tải giấy chứng nhận PDF có QR và in bảng kê A4 nộp Cố vấn học tập.</li>
+            </ul>
+          </div>
+
+          <div class="role-col">
+            <div class="role-big">02</div>
+            <h3>CTV Điểm danh (Staff)</h3>
+            <ul class="role-pts">
+              <li><strong>Quét QR trực tiếp:</strong> Dùng camera điện thoại hoặc laptop quét vé điện tử của sinh viên ngay tại bàn đón tiếp hội trường.</li>
+              <li><strong>Nhập nhanh không cần chuột:</strong> Nhấn phím tắt <code>F2</code> để nhập nhanh MSSV hoặc email khi sinh viên quên lưu mã QR.</li>
+              <li><strong>Check-in &amp; Check-out:</strong> Ghi nhận chính xác cả thời điểm vào và ra khỏi hội trường; có nút hoàn tác ngay nếu lỡ bấm nhầm.</li>
+              <li><strong>Hỗ trợ giấy tờ tại chỗ:</strong> Xuất danh sách điểm danh từng buổi ra Excel và in bảng ký tên giấy có sẵn dòng trống dự phòng.</li>
+            </ul>
+          </div>
+
+          <div class="role-col">
+            <div class="role-big">03</div>
+            <h3>Ban tổ chức (Admin)</h3>
+            <ul class="role-pts">
+              <li><strong>Điều phối chuyên đề:</strong> Tạo, sửa, xóa, nhân bản nhanh, lưu bản nháp; tải lên hoặc gỡ ảnh bìa và slide tài liệu đính kèm.</li>
+              <li><strong>Quản lý danh sách:</strong> Phê duyệt từng người hoặc duyệt tất cả, nhập danh sách hàng loạt từ CSV, tăng sức chứa tự đôn hàng chờ.</li>
+              <li><strong>Truyền thông tự động:</strong> Gửi email thông báo hàng loạt theo từng nhóm trạng thái và tự động nhắc lịch cho người dự trước 24 giờ.</li>
+              <li><strong>Thống kê &amp; quản trị:</strong> Xem Dashboard theo kỳ, xuất Excel ĐRL, phân quyền 3 cấp, quản lý chủ đề và theo dõi nhật ký thao tác.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-bar">
+          <div class="flow-item">
+            <span>Bước 01</span>
+            <strong>Công bố Seminar</strong>
+            <p>BTC nhập thông tin, sức chứa, hạn ĐK, mức ĐRL &amp; tài liệu slide.</p>
+          </div>
+          <div class="flow-item">
+            <span>Bước 02</span>
+            <strong>Đăng ký Giữ chỗ</strong>
+            <p>SV đăng ký 1 chạm, hệ thống kiểm tra trùng lịch &amp; xếp hàng chờ.</p>
+          </div>
+          <div class="flow-item">
+            <span>Bước 03</span>
+            <strong>Cấp vé &amp; Nhắc lịch</strong>
+            <p>Gửi email xác nhận, cấp vé QR cá nhân &amp; nhắc lịch trước 24 giờ.</p>
+          </div>
+          <div class="flow-item">
+            <span>Bước 04</span>
+            <strong>Quét QR Hội trường</strong>
+            <p>CTV quét camera ghi nhận giờ vào, giờ ra nhanh gọn, chính xác.</p>
+          </div>
+          <div class="flow-item">
+            <span>Bước 05</span>
+            <strong>ĐRL &amp; Tổng kết</strong>
+            <p>Tự cộng ĐRL, cấp chứng nhận QR, in bảng kê A4 &amp; xuất báo cáo Excel.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">03 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 4: TRANG CHỦ, TÌM KIẾM & LỌC ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">03 — Trải nghiệm Sinh viên</div>
+          <h2 class="s-title">Trang chủ, tìm kiếm nhanh &amp; <em>bộ lọc trực quan</em></h2>
+        </div>
+        <div class="s-meta">Phím tắt Ctrl + K · Chế độ Lưới/Danh sách · Sáng/Tối</div>
+      </div>
+      <div class="s-body" style="justify-content:space-between;gap:14px">
+        <div class="cols-2">
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Màn hình mở đầu nổi bật &amp; đếm ngược khai mạc</h4>
+                <p>Trang chủ tự động ghim buổi seminar gần nhất kèm đồng hồ đếm ngược theo ngày, giờ, phút, giây cùng thống kê nhanh số buổi đang mở, lượt đăng ký và diễn giả.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Tìm kiếm tức thì toàn trang bằng phím tắt Ctrl + K</h4>
+                <p>Từ bất kỳ trang nào trên website, sinh viên có thể bấm thanh tìm nhanh hoặc tổ hợp <code>Ctrl + K</code> để tìm theo tên chuyên đề, diễn giả hay phòng học.</p>
+              </div>
+            </li>
+          </ul>
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Lọc đa tiêu chí theo chủ đề, trạng thái &amp; sắp xếp</h4>
+                <p>Lọc nhanh theo từng lĩnh vực (CNTT, Trí tuệ nhân tạo, An toàn thông tin, Khởi nghiệp, NCKH), lọc theo Đang mở / Sắp diễn ra / Đã kết thúc và đổi dạng Lưới hoặc Danh sách.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Thẻ chuyên đề đầy đủ thông tin &amp; hỗ trợ Sáng / Tối</h4>
+                <p>Mỗi thẻ hiển thị màu sắc theo chủ đề, ngày giờ, diễn giả, nhãn Hybrid, mức <strong>+ĐRL</strong> và thanh tiến độ chỗ còn trống; tự ghi nhớ giao diện Sáng / Tối theo người dùng.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cols-2">
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/01-home-hero.jpg" alt="Trang chủ Hero" data-cap="Hình 01 — Màn hình đầu trang chủ với đồng hồ đếm ngược và số liệu thực tế"></div>
+            <figcaption class="cap"><span>Màn hình đầu trang chủ, đồng hồ đếm ngược &amp; số liệu nhanh</span><span class="fig-no">Hình 01</span></figcaption>
+          </figure>
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/02-home-cards.jpg" alt="Bộ lọc và danh sách thẻ" data-cap="Hình 02 — Thanh lọc chủ đề, trạng thái và lưới thẻ seminar phân màu theo lĩnh vực"></div>
+            <figcaption class="cap"><span>Bộ lọc theo chủ đề, trạng thái &amp; lưới thẻ chuyên đề</span><span class="fig-no">Hình 02</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">04 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 5: CHI TIẾT, ĐĂNG KÝ & HÀNG CHỜ ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">04 — Đăng ký tham dự</div>
+          <h2 class="s-title">Chi tiết buổi học, giữ chỗ &amp; <em>hàng chờ tự động</em></h2>
+        </div>
+        <div class="s-meta">Tránh trùng lịch · Lưu Google Calendar · Tự đôn chỗ</div>
+      </div>
+      <div class="s-body">
+        <div class="split">
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Thông tin hội thảo, diễn giả, lịch trình &amp; tài liệu</h4>
+                <p>Trình bày đầy đủ mô tả mục tiêu, tiểu sử diễn giả, lịch trình chi tiết từng khung giờ (Agenda Timeline), nút vào phòng họp trực tuyến (nếu tổ chức Hybrid) và mục tải slide tài liệu đính kèm.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Đăng ký / hủy chỗ 1 chạm &amp; lưu lịch cá nhân</h4>
+                <p>Sinh viên đăng ký giữ chỗ chỉ với một lần bấm và nhận email xác nhận tức thì; có thể hủy chỗ trước giờ diễn ra nếu bận, đồng thời thêm thẳng lịch vào <strong>Google Calendar</strong> hoặc tải file <code>.ics</code>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Cảnh báo trùng lịch &amp; kiểm tra đúng khóa theo MSSV</h4>
+                <p>Chương trình tự đối chiếu lịch cá nhân để nhắc khi buổi mới bị trùng khung giờ với buổi đã đăng ký trước đó; hỗ trợ giới hạn đúng đối tượng theo tiền tố MSSV (ví dụ: chỉ dành cho khóa 2024).</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Danh sách chờ tự động &amp; chế độ cần Ban tổ chức duyệt</h4>
+                <p>Khi hội trường đã đủ sức chứa, sinh viên được xếp vào hàng chờ và tự động chuyển lên vé chính thức (kèm email báo) ngay khi có người hủy; hỗ trợ thêm chế độ xét duyệt trước cho các workshop chọn lọc.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <figure class="art-fig">
+              <div class="mat"><img src="slide-assets/03-detail.jpg" alt="Trang chi tiết Seminar" data-cap="Hình 03 — Trang chi tiết seminar với nút họp trực tuyến, diễn giả, Agenda, lưu lịch và trạng thái giữ chỗ"></div>
+              <figcaption class="cap"><span>Trang chi tiết seminar với lịch trình Agenda &amp; khung giữ chỗ</span><span class="fig-no">Hình 03</span></figcaption>
+            </figure>
+            <div class="fig-note">
+              <strong>Tiện ích chia sẻ &amp; gợi ý:</strong> Trang chi tiết có nút sao chép nhanh đường dẫn chia sẻ cho bạn bè và tự động gợi ý các chuyên đề liên quan ở cuối trang.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">05 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 6: HỎI ĐÁP Q&A & ĐÁNH GIÁ 5 SAO ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">05 — Tương tác học thuật</div>
+          <h2 class="s-title">Hỏi đáp trực tiếp (Q&amp;A) &amp; <em>đánh giá 5 sao</em></h2>
+        </div>
+        <div class="s-meta">Tăng tương tác với diễn giả · Minh họa trên Dark Mode</div>
+      </div>
+      <div class="s-body" style="justify-content:space-between;gap:14px">
+        <div class="cols-2">
+          <div class="info-block rust">
+            <h4>Hỏi đáp cùng Diễn giả ngay trên trang Seminar</h4>
+            <p>Sinh viên có thể gửi thắc mắc trước hoặc ngay trong lúc diễn ra hội thảo. Những người khác có thể bấm <strong>bình chọn (upvote)</strong> để đẩy các câu hỏi được quan tâm nhất lên đầu danh sách. Diễn giả và Ban tổ chức phản hồi công khai trực tiếp ngay dưới từng câu hỏi, đồng thời hỗ trợ xóa câu hỏi trùng lặp hoặc không phù hợp.</p>
+          </div>
+          <div class="info-block">
+            <h4>Khảo sát đánh giá 5 sao — chống đánh giá ảo</h4>
+            <p>Để đảm bảo phản hồi trung thực, hệ thống quy định <strong>chỉ người đã điểm danh thực tế</strong> mới được chấm điểm từ 1★ đến 5★ và gửi nhận xét (có thể cập nhật lại góp ý). Chương trình tự động tính điểm trung bình và hiển thị biểu đồ thanh phân bố theo từng mức sao giúp Khoa nắm bắt chất lượng tổ chức.</p>
+          </div>
+        </div>
+
+        <div class="cols-2">
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/05-qa.jpg" alt="Hỏi đáp Q&A" data-cap="Hình 04 — Khu vực Hỏi đáp trực tiếp cùng Diễn giả, upvote bình chọn và phản hồi công khai"></div>
+            <figcaption class="cap"><span>Đặt câu hỏi, upvote bình chọn &amp; phản hồi từ Diễn giả / BTC</span><span class="fig-no">Hình 04</span></figcaption>
+          </figure>
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/04-feedback.jpg" alt="Đánh giá 5 sao" data-cap="Hình 05 — Khối đánh giá 5 sao (4.8/5.0), biểu đồ phân bố sao và nhận xét người tham dự"></div>
+            <figcaption class="cap"><span>Thống kê điểm trung bình, phân bố 1★–5★ &amp; bình luận thực tế</span><span class="fig-no">Hình 05</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">06 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 7: VÍ VÉ QR & ĐRL (ẢNH TRÁI) ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">06 — Không gian cá nhân</div>
+          <h2 class="s-title">Ví vé QR điện tử &amp; <em>điểm rèn luyện tích lũy</em></h2>
+        </div>
+        <div class="s-meta">Trang “Seminar của tôi” &amp; Quản lý hồ sơ cá nhân</div>
+      </div>
+      <div class="s-body">
+        <div class="split img-left">
+          <div>
+            <figure class="art-fig">
+              <div class="mat"><img src="slide-assets/06-my-seminars.jpg" alt="Trang Seminar của tôi" data-cap="Hình 06 — Trang Seminar của tôi hiển thị +12 ĐRL, thanh tiến độ học kỳ 80% và danh sách vé QR"></div>
+              <figcaption class="cap"><span>Trang “Seminar của tôi” với thanh tiến độ ĐRL &amp; thẻ vé điện tử</span><span class="fig-no">Hình 06</span></figcaption>
+            </figure>
+            <div class="fig-note">
+              <strong>Tiện lợi khi dự trực tiếp:</strong> Sinh viên chỉ cần mở trang này trên điện thoại để đưa mã QR cho CTV quét trong 1 giây, hoặc tải sẵn ảnh vé về thư viện ảnh.
+            </div>
+          </div>
+
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Quản lý tập trung mọi buổi đã đăng ký &amp; đã dự</h4>
+                <p>Hệ thống tự phân tách thành hai thẻ rõ ràng gồm <em>Sắp diễn ra</em> và <em>Lịch sử đã qua</em>, kèm nhãn trạng thái cụ thể cho từng vé như Chờ điểm danh, Chờ duyệt, Hàng chờ hoặc Đã điểm danh.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Ví vé QR điện tử riêng biệt &amp; tải ảnh vé về máy</h4>
+                <p>Mỗi lượt đăng ký hợp lệ được cấp một mã vé định danh duy nhất (ví dụ <code>REG-00007</code>) kèm mã QR tương ứng để quét nhanh tại cửa hội trường mà không phải dò tên trên giấy.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Tự động cộng Điểm rèn luyện &amp; thanh tiến độ học kỳ</h4>
+                <p>Ngay khi điểm danh hợp lệ, điểm rèn luyện của buổi học được tự cộng vào hồ sơ và hiển thị trực quan qua thanh tiến độ cùng các mốc danh hiệu (Khởi động 3 ĐRL → Tích cực 8 ĐRL → Đại sứ 15 ĐRL).</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Quản lý hồ sơ cá nhân &amp; khôi phục mật khẩu</h4>
+                <p>Sinh viên chủ động cập nhật họ tên, MSSV, số điện thoại để thông tin in trên giấy chứng nhận luôn chính xác; hỗ trợ đổi mật khẩu và đặt lại mật khẩu qua email nếu quên.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">07 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 8: CHỨNG NHẬN, TRA CỨU & BẢNG KÊ ĐRL ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">07 — Minh chứng &amp; Xác thực</div>
+          <h2 class="s-title">Giấy chứng nhận QR, tra cứu &amp; <em>bảng kê ĐRL</em></h2>
+        </div>
+        <div class="s-meta">Hỗ trợ xét Điểm rèn luyện · Chống làm giả minh chứng</div>
+      </div>
+      <div class="s-body" style="justify-content:space-between;gap:16px">
+        <div class="cols-3">
+          <div class="info-block rust">
+            <h4>1. Giấy chứng nhận điện tử (PDF)</h4>
+            <p>Cấp tự động ngay sau khi điểm danh hợp lệ. Bản in/PDF hiển thị đầy đủ họ tên, MSSV, tên chuyên đề, diễn giả, ngày tổ chức, mức +ĐRL, con dấu <strong>VERIFIED</strong> cùng mã số và mã QR xác thực.</p>
+          </div>
+          <div class="info-block">
+            <h4>2. Cổng tra cứu xác thực công khai</h4>
+            <p>Cố vấn học tập, Phòng Công tác Sinh viên hoặc nhà tuyển dụng chỉ cần quét QR trên giấy chứng nhận hoặc nhập mã <code>CERT-...</code> tại trang tra cứu để kiểm tra tính hợp lệ mà không cần đăng nhập.</p>
+          </div>
+          <div class="info-block">
+            <h4>3. Bảng kê minh chứng chuẩn A4</h4>
+            <p>Chỉ với 1 nút bấm, sinh viên xuất được trang tổng hợp chuẩn mẫu Trường ĐH Trà Vinh liệt kê toàn bộ buổi đã dự, giờ điểm danh, mã chứng nhận từng buổi và tổng ĐRL để in nộp cuối học kỳ.</p>
+          </div>
+        </div>
+
+        <div class="cols-3">
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/07-certificate.jpg" alt="Giấy chứng nhận" data-cap="Hình 07 — Giấy chứng nhận tham dự Seminar (PDF) kèm mã CERT-2-00007 và mã QR xác thực"></div>
+            <figcaption class="cap"><span>Giấy chứng nhận PDF kèm QR</span><span class="fig-no">Hình 07</span></figcaption>
+          </figure>
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/08-verify.jpg" alt="Tra cứu xác thực" data-cap="Hình 08 — Cổng tra cứu công khai xác thực mã CERT-2-00007 hợp lệ trên hệ thống"></div>
+            <figcaption class="cap"><span>Cổng tra cứu xác thực mã</span><span class="fig-no">Hình 08</span></figcaption>
+          </figure>
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/09-transcript.jpg" alt="Bảng kê minh chứng A4" data-cap="Hình 09 — Mẫu in Bảng kê minh chứng tham dự Seminar chuẩn A4 Trường ĐH Trà Vinh"></div>
+            <figcaption class="cap"><span>Bảng kê ĐRL chuẩn A4 TVU</span><span class="fig-no">Hình 09</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">08 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 9: QUẢN LÝ DANH SÁCH SEMINAR (ADMIN) ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">08 — Dành cho Ban tổ chức</div>
+          <h2 class="s-title">Điều phối &amp; quản lý <em>danh sách Seminar</em></h2>
+        </div>
+        <div class="s-meta">Theo dõi tập trung · Đóng/mở 1 chạm · Nhân bản nhanh</div>
+      </div>
+      <div class="s-body">
+        <div class="split">
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Theo dõi nhanh toàn bộ chỉ số hệ thống</h4>
+                <p>Ngay đầu trang quản lý hiển thị 5 thẻ tổng quan gồm Tổng số seminar, Số buổi đang mở, Tổng lượt đăng ký, Số lượt đã điểm danh và Số buổi đã hủy giúp BTC nắm tình hình ngay lập tức.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Tìm kiếm, lọc chuyên sâu &amp; giám sát chỗ ngồi</h4>
+                <p>Lọc danh sách theo từ khóa (tên buổi, diễn giả, phòng), theo chủ đề, theo trạng thái và sắp xếp theo thời gian; từng dòng hiển thị thanh phần trăm lấp đầy hội trường cùng số người đã điểm danh.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Thao tác nhanh: Đóng/Mở, Nhân bản &amp; Xóa an toàn</h4>
+                <p>Cho phép chuyển nhanh trạng thái Đang mở / Đóng đăng ký chỉ với một cú bấm, <strong>nhân bản nhanh</strong> từ buổi cũ để tạo chuỗi chuyên đề định kỳ và yêu cầu xác nhận rõ ràng trước khi xóa.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Mở rộng sức chứa tự động đôn sinh viên hàng chờ</h4>
+                <p>Khi một chuyên đề thu hút đông sinh viên và Khoa đổi sang phòng lớn hơn, BTC chỉ cần tăng sức chứa — hệ thống tự chuyển người trong hàng chờ lên danh sách chính thức và gửi email báo.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <figure class="art-fig">
+              <div class="mat"><img src="slide-assets/10-admin-seminars.jpg" alt="Quản lý danh sách Seminar" data-cap="Hình 10 — Trang quản lý Seminar của Ban tổ chức với 5 thẻ thống kê nhanh và bộ lọc đa điều kiện"></div>
+              <figcaption class="cap"><span>Trang quản lý danh sách seminar của Ban tổ chức</span><span class="fig-no">Hình 10</span></figcaption>
+            </figure>
+            <div class="fig-note">
+              <strong>Điều hướng mạch lạc:</strong> Thanh công cụ phụ ở đầu trang quản trị giúp chuyển tức thì giữa <em>Quản lý Seminar</em>, <em>Thống kê &amp; ĐRL</em>, <em>Chủ đề</em>, <em>Người dùng</em> và <em>Nhật ký</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">09 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 10: SOẠN THẢO & CẤU HÌNH CHI TIẾT SEMINAR (NEW! ẢNH TRÁI) ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">09 — Dành cho Ban tổ chức</div>
+          <h2 class="s-title">Soạn thảo &amp; cấu hình <em>chi tiết buổi Seminar</em></h2>
+        </div>
+        <div class="s-meta">Bản nháp · Hybrid · Tài liệu slide · Giới hạn khóa MSSV</div>
+      </div>
+      <div class="s-body">
+        <div class="split img-left">
+          <div>
+            <figure class="art-fig">
+              <div class="mat"><img src="slide-assets/14-admin-form.jpg" alt="Biểu mẫu tạo và chỉnh sửa Seminar" data-cap="Hình 11 — Biểu mẫu tạo/chỉnh sửa seminar: thông tin diễn giả, chủ đề, link họp trực tuyến, ảnh bìa và slide"></div>
+              <figcaption class="cap"><span>Biểu mẫu tạo &amp; chỉnh sửa thông tin buổi seminar</span><span class="fig-no">Hình 11</span></figcaption>
+            </figure>
+            <div class="fig-note">
+              <strong>Kiểm tra dữ liệu chặt chẽ:</strong> Hệ thống tự kiểm tra giờ kết thúc phải sau giờ bắt đầu, hạn đăng ký hợp lệ và sức chứa tối thiểu để tránh nhập sai lịch.
+            </div>
+          </div>
+
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Đầy đủ thông tin diễn giả &amp; lịch trình Agenda</h4>
+                <p>Nhập tên chuyên đề, chủ đề chuyên môn, địa điểm tổ chức, diễn giả, tiểu sử công tác, mô tả mục tiêu và danh sách khung giờ nội dung (Agenda Timeline) hiển thị trực quan cho sinh viên.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Hỗ trợ Hybrid, tải lên hoặc gỡ ảnh bìa &amp; tài liệu</h4>
+                <p>Gắn link phòng họp trực tuyến (Google Meet / Zoom / Teams) cho buổi tổ chức kết hợp; tải lên hoặc đánh dấu gỡ bỏ ảnh bìa sự kiện và tệp slide đính kèm (PDF, PPTX, DOCX, ZIP).</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Thiết lập sức chứa, mức ĐRL &amp; chọn nhanh hạn ĐK</h4>
+                <p>Cài đặt số chỗ ngồi tối đa, điểm rèn luyện cộng sau khi dự và tích hợp nút chọn nhanh hạn đăng ký (<em>Trước giờ mở 2h</em> hoặc <em>Trước 1 ngày</em>) giúp nhập lịch cực nhanh.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Giới hạn khóa MSSV, phê duyệt &amp; lưu Bản nháp</h4>
+                <p>Tùy chọn chỉ mở cho sinh viên thuộc một khóa nhất định (nhập tiền tố MSSV như <code>110124</code>), bật chế độ cần BTC xét duyệt trước khi cấp vé và lưu <em>Bản nháp</em> để rà soát trước khi công bố.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">10 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 11: ĐIỂM DANH QR TẠI HỘI TRƯỜNG ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">10 — Ban tổ chức &amp; CTV Hội trường</div>
+          <h2 class="s-title">Điểm danh QR &amp; <em>quản lý người tham dự</em></h2>
+        </div>
+        <div class="s-meta">Quét camera · Phím tắt F2 · Check-in/Check-out · Duyệt hàng loạt</div>
+      </div>
+      <div class="s-body">
+        <div class="split">
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Quét mã QR bằng Camera &amp; gõ nhanh MSSV (F2)</h4>
+                <p>CTV bấm nút <em>Quét QR</em> để dùng camera điện thoại hoặc laptop đọc trực tiếp vé điện tử của sinh viên; trường hợp quên vé có thể bấm phím tắt <code>F2</code> để gõ MSSV hoặc email điểm danh ngay.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Ghi nhận đủ Check-in, Check-out &amp; hoàn tác</h4>
+                <p>Hệ thống lưu chính xác cả giờ vào và giờ ra của từng sinh viên nhằm đảm bảo tham dự trọn buổi; đồng thời trang bị nút <em>Hoàn tác</em> xử lý tức thì nếu CTV lỡ bấm nhầm người.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Ghi danh trực tiếp &amp; duyệt đăng ký hàng loạt</h4>
+                <p>Cho phép thêm sinh viên đến dự trực tiếp tại bàn đón tiếp; với các chuyên đề cần xét duyệt, BTC có thể duyệt từng trường hợp hoặc bấm <strong>Duyệt tất cả</strong> chỉ trong một thao tác.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Theo dõi tỷ lệ tham dự &amp; xuất Excel từng buổi</h4>
+                <p>Tự động cập nhật 4 thẻ thống kê trực tiếp ngay trên màn hình điểm danh (Đã đăng ký, Chỗ còn trống, Đã điểm danh thực tế, Tỷ lệ tham dự %) cùng nút xuất danh sách Excel của riêng buổi học.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <figure class="art-fig">
+              <div class="mat"><img src="slide-assets/11-admin-checkin.jpg" alt="Điểm danh QR tại hội trường" data-cap="Hình 12 — Màn hình quét QR bằng camera, nhập nhanh MSSV, nhập CSV, gửi email và ghi nhận giờ vào/ra"></div>
+              <figcaption class="cap"><span>Màn hình điểm danh QR, tỷ lệ tham dự &amp; giờ vào/ra</span><span class="fig-no">Hình 12</span></figcaption>
+            </figure>
+            <div class="fig-note">
+              <strong>Giảm ùn tắc giờ cao điểm:</strong> Tất cả công cụ quét QR, ghi danh tại chỗ, tìm lọc sinh viên, gửi email và xuất file đều nằm gọn trên cùng một giao diện.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">11 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 12: IN BIỂU MẪU GIẤY, NHẬP CSV & EMAIL TỰ ĐỘNG (NEW! ẢNH TRÁI) ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">11 — Hậu cần &amp; Truyền thông</div>
+          <h2 class="s-title">Biểu mẫu in A4, nhập CSV &amp; <em>email tự động</em></h2>
+        </div>
+        <div class="s-meta">Dự phòng in giấy chuẩn TVU · Nhập file mẫu · Nhắc lịch 24h</div>
+      </div>
+      <div class="s-body">
+        <div class="split img-left">
+          <div>
+            <figure class="art-fig">
+              <div class="mat"><img src="slide-assets/15-admin-print.jpg" alt="Danh sách điểm danh chuẩn A4" data-cap="Hình 13 — Mẫu in Danh sách điểm danh tham dự Seminar chuẩn A4 Trường ĐH Trà Vinh"></div>
+              <figcaption class="cap"><span>Mẫu in danh sách điểm danh chuẩn A4 Trường ĐH Trà Vinh</span><span class="fig-no">Hình 13</span></figcaption>
+            </figure>
+            <div class="fig-note">
+              <strong>Kết hợp linh hoạt số &amp; giấy:</strong> Khi cần lưu hồ sơ giấy cho Khoa hoặc phòng hội thảo mất kết nối mạng, BTC có thể in sẵn danh sách có cột ký tên và dòng trống dự phòng.
+            </div>
+          </div>
+
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Mẫu in Danh sách điểm danh chuẩn A4 TVU</h4>
+                <p>Xuất mẫu in hành chính đầy đủ quốc hiệu, tên chuyên đề, diễn giả, địa điểm, cột giờ đã quét QR trên web, cột <em>Ký tên xác nhận</em> và các dòng trống để ghi bổ sung khách đến trực tiếp.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Nhập danh sách sinh viên hàng loạt từ file CSV</h4>
+                <p>Khi Khoa cử nguyên lớp tham dự, BTC tải <strong>file mẫu CSV chuẩn</strong> có sẵn ngay trên hệ thống, điền danh sách và tải lên một lần để tự động tạo vé cho hàng trăm sinh viên mà không trùng lặp.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Gửi email thông báo hàng loạt theo từng nhóm</h4>
+                <p>Cho phép soạn tiêu đề, nội dung thông báo (đổi phòng học, dời lịch, gửi link slide sau buổi học) và chọn gửi riêng cho nhóm <em>Tất cả</em>, <em>Đã đăng ký</em>, <em>Chờ duyệt</em> hoặc <em>Đã điểm danh</em>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Chuỗi email tự động xuyên suốt sự kiện</h4>
+                <p>Hệ thống tự động gửi thư xác nhận ngay khi đăng ký, thư báo khi được phê duyệt hoặc đôn từ hàng chờ lên chính thức, và <strong>tự động gửi email nhắc lịch trước 24 giờ</strong> diễn ra buổi học.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">12 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 13: DASHBOARD THỐNG KÊ & XUẤT EXCEL ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">12 — Thống kê &amp; Tổng kết</div>
+          <h2 class="s-title">Dashboard biểu đồ &amp; <em>xuất báo cáo Excel</em></h2>
+        </div>
+        <div class="s-meta">Lọc theo từng kỳ · 3 mẫu CSV chuẩn Tiếng Việt</div>
+      </div>
+      <div class="s-body">
+        <div class="split">
+          <ul class="ed-list">
+            <li>
+              <span class="ed-no">01</span>
+              <div>
+                <h4>Lọc số liệu linh hoạt theo mọi kỳ tổng kết</h4>
+                <p>Ban tổ chức có thể chọn chính xác ngày bắt đầu – kết thúc của một học kỳ, hoặc bấm lọc nhanh theo <em>Tất cả thời gian</em>, <em>Tháng này</em>, <em>3 tháng gần đây</em> và <em>Cả năm</em> để đối chiếu ngay.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">02</span>
+              <div>
+                <h4>Biểu đồ xu hướng &amp; tỷ lệ tham dự thực tế</h4>
+                <p>Theo dõi song song số lượt đăng ký và số lượt điểm danh thực tế qua từng tháng, biểu đồ vòng tỷ lệ Check-in, tổng điểm rèn luyện đã cấp và điểm đánh giá trung bình của toàn kỳ.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">03</span>
+              <div>
+                <h4>Xếp hạng Chủ đề, Seminar &amp; Sinh viên tích cực</h4>
+                <p>Tự động phân tích lĩnh vực thu hút sinh viên nhất, danh sách các buổi hội thảo đông người dự nhất và bảng xếp hạng sinh viên có số buổi cùng tổng ĐRL cao nhất.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ed-no">04</span>
+              <div>
+                <h4>Xuất 3 mẫu file Excel (CSV) mở chuẩn Tiếng Việt</h4>
+                <p>Hỗ trợ xuất nhanh: (1) Danh sách chi tiết từng buổi, (2) Báo cáo tổng hợp số liệu tất cả các buổi theo kỳ lọc, và (3) <strong>Bảng tổng hợp Điểm rèn luyện sinh viên</strong> không bị lỗi font tiếng Việt trên Excel.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <figure class="art-fig">
+              <div class="mat"><img src="slide-assets/12-admin-dashboard.jpg" alt="Dashboard thống kê" data-cap="Hình 14 — Dashboard thống kê xu hướng theo tháng, tỷ lệ Check-in 51.7% và các nút xuất báo cáo CSV"></div>
+              <figcaption class="cap"><span>Dashboard thống kê xu hướng tháng, tỷ lệ Check-in &amp; xuất CSV</span><span class="fig-no">Hình 14</span></figcaption>
+            </figure>
+            <div class="fig-note">
+              <strong>Tiết kiệm công tác tổng hợp:</strong> Thay vì ghép thủ công từng file Excel mỗi cuối học kỳ, Khoa chỉ cần chọn khoảng thời gian và bấm tải bảng tổng hợp ĐRL ngay trên Dashboard.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">13 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 14: QUẢN LÝ TÀI KHOẢN, CHỦ ĐỀ & NHẬT KÝ HOẠT ĐỘNG (2 ẢNH THẬT!) ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">13 — Quản trị &amp; Minh bạch hệ thống</div>
+          <h2 class="s-title">Quản lý tài khoản, chủ đề &amp; <em>nhật ký hoạt động</em></h2>
+        </div>
+        <div class="s-meta">Phân quyền 3 cấp · Lịch sử cá nhân · Lưu vết Audit Log</div>
+      </div>
+      <div class="s-body" style="justify-content:space-between;gap:14px">
+        <div class="cols-2">
+          <div class="info-block rust">
+            <h4>Quản lý Tài khoản, Phân quyền 3 cấp &amp; Chủ đề</h4>
+            <p>Tìm nhanh theo tên, MSSV, email, SĐT; chuyển đổi vai trò giữa <strong>Ban tổ chức</strong>, <strong>CTV Check-in</strong>, <strong>Sinh viên</strong>; khóa/mở tài khoản vi phạm (chặn tự khóa tài khoản đang dùng). Bấm <em>Lịch sử</em> để xem trọn bộ các buổi đã dự và ĐRL của từng người; quản lý thêm/sửa/xóa danh mục chủ đề.</p>
+          </div>
+          <div class="info-block">
+            <h4>Nhật ký hoạt động quản trị (Audit Log)</h4>
+            <p>Mọi thao tác quan trọng như tạo/sửa/xóa seminar, phê duyệt đăng ký, điểm danh QR, hoàn tác, gửi email hàng loạt, xuất báo cáo hay đổi phân quyền đều được <strong>tự động lưu vết</strong> gồm thời gian, người thực hiện, mã hành động và nội dung chi tiết, hỗ trợ tìm kiếm lọc nhanh khi cần đối chiếu.</p>
+          </div>
+        </div>
+
+        <div class="cols-2">
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/13-admin-users.jpg" alt="Quản lý người dùng" data-cap="Hình 15 — Trang quản lý người dùng, phân quyền Admin/CTV/Sinh viên và xem lịch sử tham dự"></div>
+            <figcaption class="cap"><span>Quản lý người dùng, phân quyền &amp; hồ sơ tham dự</span><span class="fig-no">Hình 15</span></figcaption>
+          </figure>
+          <figure class="art-fig">
+            <div class="mat"><img src="slide-assets/16-admin-logs.jpg" alt="Nhật ký hoạt động" data-cap="Hình 16 — Trang Nhật ký hoạt động (Audit Log) lưu vết toàn bộ thao tác quản trị trên hệ thống"></div>
+            <figcaption class="cap"><span>Nhật ký hoạt động (Audit Log) lưu vết minh bạch</span><span class="fig-no">Hình 16</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">14 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 15: ĐÁNH GIÁ TIẾN ĐỘ & KẾ HOẠCH TIẾP THEO (NEW!) ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">14 — Tiến độ &amp; Định hướng</div>
+          <h2 class="s-title">Mức độ hoàn thiện &amp; <em>kế hoạch tiếp theo</em></h2>
+        </div>
+        <div class="s-meta">Tiến độ hiện tại: Hoàn thành đầy đủ các nhóm chức năng chính</div>
+      </div>
+      <div class="s-body" style="justify-content:space-between;gap:14px">
+        <div class="cols-2">
+          <div class="panel-box">
+            <div class="p-tag">Đã hoàn thiện &amp; kiểm thử ổn định</div>
+            <h3>Các nhóm chức năng đã xong</h3>
+            <ul class="panel-pts">
+              <li><strong>Cổng khám phá &amp; đăng ký sinh viên:</strong> Tìm kiếm <code>Ctrl + K</code>, lọc chủ đề/trạng thái, cảnh báo trùng lịch, giới hạn khóa MSSV, hàng chờ tự đôn chỗ và chế độ xét duyệt.</li>
+              <li><strong>Tương tác &amp; không gian cá nhân:</strong> Hỏi đáp Q&amp;A có upvote/phản hồi, khảo sát 5 sao chống đánh giá ảo, ví vé QR, tự động cộng ĐRL và thanh tiến độ mục tiêu.</li>
+              <li><strong>Minh chứng &amp; xác thực số:</strong> Cấp giấy chứng nhận PDF kèm mã QR, cổng tra cứu công khai không cần đăng nhập và mẫu in Bảng kê ĐRL chuẩn A4 TVU.</li>
+              <li><strong>Nghiệp vụ hội trường &amp; Ban tổ chức:</strong> Tạo/sửa/nhân bản/lưu nháp seminar, quét QR bằng camera, Check-in/Check-out, nhập CSV có file mẫu, gửi email hàng loạt và in danh sách ký tên.</li>
+              <li><strong>Thống kê &amp; quản trị:</strong> Dashboard lọc theo kỳ, xuất 3 mẫu Excel tiếng Việt, quản lý tài khoản/phân quyền 3 cấp, chủ đề, email nhắc lịch 24h và Nhật ký hoạt động.</li>
+            </ul>
+          </div>
+
+          <div class="panel-box rust">
+            <div class="p-tag">Hạng mục hoàn thiện trước khi bảo vệ</div>
+            <h3>Kế hoạch thực hiện tiếp theo</h3>
+            <ul class="panel-pts">
+              <li><strong>Kiểm thử thực tế trên nhiều thiết bị:</strong> Rà soát tốc độ quét mã QR bằng camera điện thoại trên cả Android/iOS trong điều kiện ánh sáng hội trường thực tế.</li>
+              <li><strong>Tối ưu trải nghiệm người dùng theo góp ý:</strong> Tiếp thu ý kiến chỉnh sửa từ Giảng viên hướng dẫn để tinh chỉnh giao diện, biểu mẫu in ấn và quy trình thao tác gọn hơn nữa.</li>
+              <li><strong>Chuẩn bị kịch bản Demo hoàn chỉnh:</strong> Xây dựng bộ dữ liệu minh họa đầy đủ các tình huống (hết chỗ vào hàng chờ, duyệt vé, quét QR, tra cứu chứng nhận, xuất Excel ĐRL).</li>
+              <li><strong>Hoàn thiện tài liệu &amp; quyển báo cáo:</strong> Cập nhật đầy đủ hình ảnh màn hình mới nhất, hướng dẫn sử dụng cho từng vai trò và đối chiếu đồng bộ nội dung báo cáo Đồ án Cơ sở ngành.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fig-note" style="margin-top:0">
+          <strong>Tình trạng hiện tại:</strong> Chương trình đã chạy ổn định trên môi trường máy chủ cục bộ, dữ liệu mẫu đầy đủ cho cả 3 vai trò và sẵn sàng trình diễn trực tiếp ngay trong buổi báo cáo tiến độ.
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">15 / 16</span>
+      </div>
+    </section>
+
+    <!-- ─── SLIDE 16: TỔNG KẾT & LỜI CẢM ƠN ─── -->
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="s-head">
+        <div>
+          <div class="s-kicker">15 — Tổng kết &amp; Cảm ơn</div>
+          <h2 class="s-title">Giá trị mang lại &amp; <em>lời cảm ơn</em></h2>
+        </div>
+        <div class="s-meta">Sẵn sàng Demo trực tiếp toàn bộ quy trình</div>
+      </div>
+      <div class="s-body" style="justify-content:space-between;gap:22px">
+        <div class="cols-3">
+          <div class="end-card rust">
+            <div class="ec-tag">Với Sinh viên &amp; Giảng viên</div>
+            <h4>Thuận tiện &amp; minh bạch</h4>
+            <p>Tra cứu lịch học thuật nhanh, đăng ký 1 chạm không lo trùng giờ, nhận vé QR gọn nhẹ, tương tác Q&amp;A trực tiếp và chủ động tải chứng nhận PDF cùng bảng kê ĐRL chuẩn A4.</p>
+          </div>
+          <div class="end-card">
+            <div class="ec-tag">Với CTV tại Hội trường</div>
+            <h4>Nhanh gọn &amp; chính xác</h4>
+            <p>Quét mã QR bằng camera điện thoại trong 1 giây, hỗ trợ phím tắt F2 khi cần nhập tay, ghi nhận đầy đủ giờ vào – giờ ra và hoàn tác ngay nếu bấm nhầm, hạn chế ùn tắc đầu giờ.</p>
+          </div>
+          <div class="end-card">
+            <div class="ec-tag">Với Ban tổ chức Khoa CNTT</div>
+            <h4>Tự động hóa &amp; dễ tổng kết</h4>
+            <p>Quản lý tập trung từ tạo lịch, duyệt chỗ, tự đôn hàng chờ, nhắc lịch qua email đến thống kê biểu đồ, xuất 3 mẫu Excel ĐRL không lỗi font và tra cứu xác thực chứng nhận trực tuyến.</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;padding:18px 40px 8px">
+          <div style="width:56px;height:2px;background:var(--rust);margin:0 auto 16px"></div>
+          <h3 style="font-family:var(--serif);font-size:46px;font-weight:500;font-style:italic;color:var(--navy);margin-bottom:10px">
+            Cảm ơn Thầy Cô đã lắng nghe.
+          </h3>
+          <p style="font-size:17px;color:var(--ink-soft);max-width:780px;margin:0 auto;line-height:1.58">
+            Em rất mong nhận được ý kiến đóng góp từ <strong style="color:var(--ink)">TS. Nguyễn Nhứt Lam</strong> và Quý Thầy Cô để tiếp tục hoàn thiện đề tài đầy đủ và chỉn chu hơn trước khi bảo vệ.
+          </p>
+        </div>
+
+        <div style="background:var(--paper-soft);border:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--ink-soft)">
+          <div><strong style="color:var(--ink)">Nguyễn Thống Nhứt</strong> &nbsp;·&nbsp; MSSV: 110124142 &nbsp;·&nbsp; Lớp DA24TTD &nbsp;·&nbsp; 110124142@st.tvu.edu.vn</div>
+          <div style="font-family:var(--serif);font-style:italic;color:var(--rust)">GVHD: TS. Nguyễn Nhứt Lam</div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <span>SeminarHub · Khoa Công nghệ thông tin — Trường Đại học Trà Vinh</span>
+        <span class="s-page">16 / 16</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Click-to-zoom gallery lightbox -->
+<div id="zoom">
+  <img id="zoomImg" src="" alt="">
+  <p id="zoomCap"></p>
+</div>
+
+<!-- Bottom Control Bar -->
+<div id="bar">
+  <div class="bar-row">
+    <button type="button" class="t-btn" id="prevBtn">&larr; Trước</button>
+    <button type="button" class="t-btn" id="nextBtn">Tiếp &rarr;</button>
+    <span id="counter" style="font-family:var(--serif);font-style:italic;color:#e2956c;margin-left:6px">01 / 16</span>
+  </div>
+
+  <div id="progressTrack"><div id="progressFill"></div></div>
+
+  <div class="bar-row">
+    <button type="button" class="t-btn" id="printBtn">Xuất PDF</button>
+    <button type="button" class="t-btn" id="fsBtn">Toàn màn hình</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const counter = document.getElementById('counter');
+  const fill = document.getElementById('progressFill');
+  const zoom = document.getElementById('zoom');
+  const zoomImg = document.getElementById('zoomImg');
+  const zoomCap = document.getElementById('zoomCap');
+  let cur = 0;
+
+  function fit() {
+    const scale = Math.min((window.innerWidth - 24) / 1280, (window.innerHeight - 58) / 720);
+    stage.style.transform = `scale(${Math.max(0.2, scale)})`;
+  }
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', fit);
+  fit();
+
+  function go(idx) {
+    const next = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === next));
+    cur = next;
+    counter.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    fill.style.width = `${((cur + 1) / slides.length) * 100}%`;
+    if (history.replaceState) history.replaceState(null, '', `#slide-${cur + 1}`);
+  }
+
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  go(m ? parseInt(m[1], 10) - 1 : 0);
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(cur + 1));
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  document.getElementById('fsBtn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.querySelectorAll('.mat img').forEach((img) => {
+    img.addEventListener('click', () => {
+      zoomImg.src = img.src;
+      zoomCap.textContent = img.getAttribute('data-cap') || img.alt || '';
+      zoom.classList.add('open');
+    });
+  });
+  zoom.addEventListener('click', () => zoom.classList.remove('open'));
+
+  document.addEventListener('keydown', (e) => {
+    if (zoom.classList.contains('open')) {
+      if (e.key === 'Escape' || e.key === ' ') { e.preventDefault(); zoom.classList.remove('open'); }
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') document.getElementById('fsBtn').click();
+  });
+})();
+</script>
+</body>
+</html>

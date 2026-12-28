@@ -1,0 +1,1843 @@
+/* ─── Bố cục: Thanh điều hướng, băng rôn chủ đề, Hero, thanh quản trị phụ, chân trang & thanh di động ─── */
+
+/* ─── 4. Thanh điều hướng nổi Apple Liquid Glass (phong cách macOS Tahoe) ─── */
+.navbar-custom {
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
+  padding: 0.72rem 0.75rem 0.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  pointer-events: none;
+  transition: padding 0.3s var(--ease-apple);
+}
+
+.navbar-custom > .container {
+  pointer-events: auto;
+  background: var(--glass-bg-nav);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 999px;
+  padding: 0.45rem 0.65rem 0.45rem 0.95rem;
+  box-shadow: var(--glass-shadow-nav);
+  transition:
+    background 0.3s var(--ease-apple),
+    box-shadow 0.3s var(--ease-apple),
+    transform 0.3s var(--ease-apple);
+}
+
+.navbar-custom.is-scrolled {
+  padding-top: 0.48rem;
+}
+
+.navbar-custom.is-scrolled > .container {
+  background: var(--glass-bg-nav-scrolled);
+  box-shadow:
+    0 20px 50px -12px rgba(15, 32, 68, 0.24),
+    0 0 0 0.75px rgba(15, 23, 42, 0.08),
+    var(--glass-specular-strong);
+}
+
+[data-theme="dark"] .navbar-custom.is-scrolled > .container {
+  box-shadow:
+    0 24px 56px -10px rgba(0, 0, 0, 0.80),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    var(--glass-specular-strong);
+}
+
+@media (max-width: 767.98px) {
+  .navbar-custom { padding: 0; }
+  .navbar-custom > .container {
+    border-radius: 0 0 22px 22px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    padding: 0.55rem 0.85rem;
+  }
+}
+
+.navbar-custom .navbar-brand {
+  color: var(--nav-text);
+  gap: 0.55rem;
+}
+
+.navbar-custom .brand-logo-image {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(15, 32, 68, 0.10), inset 0 1px 0 #fff;
+}
+
+[data-theme="dark"] .navbar-custom .brand-logo-image {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-custom .brand-title {
+  color: var(--nav-text);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.navbar-custom .brand-title .highlight {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.navbar-custom .brand-sub {
+  background: var(--nav-pill-bg);
+  color: var(--primary);
+  border: 1px solid var(--nav-pill-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+}
+
+.brand-uni-sub {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--nav-sub-text);
+  letter-spacing: 0.01em;
+  margin-top: 2px;
+}
+
+.navbar-custom .nav-link {
+  color: var(--nav-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.86rem;
+  border: 1px solid transparent;
+  transition: all 0.24s var(--ease-apple);
+}
+
+.navbar-custom .nav-link:hover {
+  color: var(--nav-text);
+  background: var(--nav-pill-hover);
+  border-color: var(--nav-pill-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="dark"] .navbar-custom .nav-link:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.navbar-custom .nav-link.active {
+  color: var(--nav-text);
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 4px 14px -4px rgba(15, 32, 68, 0.14), inset 0 1px 0 #ffffff;
+}
+
+[data-theme="dark"] .navbar-custom .nav-link.active {
+  color: #F8FAFC;
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.cmd-trigger-btn {
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--nav-pill-bg);
+  border: 1px solid var(--nav-pill-border);
+  color: var(--nav-text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0 0.55rem 0 0.78rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="dark"] .cmd-trigger-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.cmd-trigger-btn:hover {
+  background: var(--nav-pill-hover);
+  color: var(--nav-text);
+  box-shadow: 0 4px 14px -4px rgba(24, 22, 21, 0.16);
+}
+
+.cmd-kbd {
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(24, 22, 21, 0.08);
+  color: var(--primary);
+  font-size: 0.62rem;
+  padding: 0.08rem 0.42rem;
+}
+
+[data-theme="dark"] .cmd-kbd {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #FDBA74;
+}
+
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--nav-pill-bg);
+  border: 1px solid var(--nav-pill-border);
+  color: var(--nav-text);
+  font-size: 0.9rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.3s var(--ease-spring), background 0.2s ease;
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--nav-pill-hover);
+  transform: rotate(15deg) scale(1.08);
+}
+
+.nav-user {
+  background: var(--nav-pill-bg);
+  border: 1px solid var(--nav-pill-border);
+  padding: 0.18rem 0.24rem 0.18rem 0.72rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="dark"] .nav-user {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.nav-user:hover {
+  background: var(--nav-pill-hover);
+}
+
+.nav-user-name {
+  color: var(--nav-text);
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+
+.nav-user-avatar {
+  width: 28px;
+  height: 28px;
+  background: var(--blue-gradient);
+  color: #ffffff;
+  font-size: 0.72rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.navbar-custom .btn-primary-custom {
+  padding: 0.42rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+/* ─── 6. Dải băng rôn chủ đề mờ nhẹ (tránh lỗi vệt đen mép trái trên Chromium) ─── */
+.marquee-strip {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  margin-top: 1.25rem;
+  padding: 0.85rem 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.80), 0 4px 16px -10px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .marquee-strip {
+  background: rgba(14, 17, 24, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.marquee-track {
+  padding-right: 2.75rem;
+  will-change: transform;
+}
+
+.marquee-item {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.marquee-item i {
+  color: var(--primary);
+  font-size: 0.88rem;
+}
+
+/* ─── 7. Phần đầu trang trong suốt ở các trang nội bộ ─── */
+.event-stage-hero {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--text);
+  padding: 2.5rem 0 2.3rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .event-stage-hero {
+  background: rgba(14, 17, 24, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.event-stage-hero::after { display: none; }
+
+.stage-overlap-body {
+  margin-top: 0;
+  padding-top: 2rem;
+}
+
+.event-stage-hero .btn-ghost {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.event-stage-hero .btn-ghost:hover {
+  background: var(--glass-bg-strong);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+
+/* ─── 11. Thanh điều hướng phụ quản trị, menu thả xuống & hộp thoại kính nổi ─── */
+.admin-subnav {
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
+  padding: 0.45rem 0 0.25rem;
+}
+
+.admin-subnav-inner {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 999px;
+  padding: 0.38rem 0.55rem;
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.admin-tab-link {
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.admin-tab-link:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text);
+}
+
+.admin-tab-link.active {
+  background: rgba(255, 255, 255, 0.94);
+  color: #111827;
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px -3px rgba(15, 32, 68, 0.16), inset 0 1px 0 #ffffff;
+}
+
+[data-theme="dark"] .admin-tab-link.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.footer-custom {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 3.5rem 0 2rem;
+  margin-top: 4.5rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.80);
+}
+
+[data-theme="dark"] .footer-custom {
+  background: rgba(14, 17, 24, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.footer-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+  transform: translateX(2px);
+}
+
+.footer-bottom {
+  border-top-color: var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* 6. Viền ánh sáng nhẹ phía trên thanh điều hướng nổi */
+.navbar-custom > .container::after {
+  display: none;
+}
+
+.mobile-detail-action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid var(--border-subtle);
+  padding: 0.72rem 1rem calc(0.72rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 30px -8px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] .mobile-detail-action-bar {
+  background: rgba(14, 17, 24, 0.96);
+  border-top-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 -10px 30px -8px rgba(0, 0, 0, 0.62);
+}
+
+@media (max-width: 991.98px) {
+  body.has-mobile-detail-bar {
+    padding-bottom: 76px;
+  }
+  body.has-mobile-detail-bar .back-top-orb {
+    bottom: 5.25rem;
+  }
+}
+
+
+
+/* ─── Hero, dải chào mừng, thanh tìm kiếm, bộ lọc, chuyển động & hiệu ứng cuộn trang ─── */
+
+/* ─── 5. Khu vực Hero phong cách Apple Keynote Liquid Glass ─── */
+.hero {
+  background: transparent;
+  color: var(--text);
+  padding: 4rem 0 3.75rem;
+  border-bottom: none;
+  position: relative;
+  overflow: visible;
+}
+
+[data-theme="dark"] .hero {
+  background: transparent;
+}
+
+/* Ẩn các hiệu ứng nền neon tối cũ */
+.hero::before,
+.hero::after,
+.hero-grid-bg,
+.hero-aurora,
+.hero-stars,
+.hero-canvas,
+.hero-noise,
+.hero-scroll-cue,
+.hero-underline,
+.spotlight-ghost,
+.spotlight-float {
+  display: none !important;
+}
+
+/* Ẩn quầng sáng mờ thừa trên Hero */
+.apple-hero-glow {
+  display: none !important;
+}
+
+@keyframes appleHeroPulse {
+  0%   { transform: translateX(-50%) scale(1); opacity: 0.92; }
+  100% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+}
+
+.apple-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding: 0.38rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-sm);
+  margin-bottom: 1.45rem;
+}
+
+.apple-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.hero h1 {
+  font-size: clamp(2.55rem, 5.4vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-shadow: none;
+  margin-bottom: 1.2rem;
+}
+
+/* Tiêu đề màu cam đất sắc nét đồng bộ logo (không dùng chữ chuyển sắc) */
+.hero h1 .apple-hero-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: var(--primary);
+  animation: none;
+}
+
+[data-theme="dark"] .hero h1 .apple-hero-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: var(--primary);
+}
+
+@keyframes applePrismFlow {
+  0%   { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.hero .lead {
+  color: var(--text-secondary);
+  font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+  font-weight: 450;
+  line-height: 1.62;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.hero .lead strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Nút kêu gọi hành động dạng viên thuốc kính nổi */
+.apple-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.1rem;
+}
+
+.apple-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.78rem 1.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-gradient);
+  color: #ffffff !important;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 16px -6px rgba(24, 22, 21, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.22s var(--ease-apple), box-shadow 0.22s var(--ease-apple), background 0.2s ease;
+}
+
+.apple-btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  filter: none;
+  box-shadow: 0 10px 22px -6px rgba(24, 22, 21, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="dark"] .apple-btn-primary:hover,
+[data-theme="dark"] .btn-primary-custom:hover,
+[data-theme="dark"] .btn-blue-custom:hover {
+  background: linear-gradient(180deg, #F27B2E 0%, #D95E14 100%);
+  box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.apple-btn-primary:active { transform: scale(0.97); }
+
+/* Nút phụ dạng viên thuốc kính trong suốt */
+.apple-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text) !important;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-sm);
+  transition: transform 0.28s var(--ease-spring), background 0.22s ease, box-shadow 0.24s ease;
+}
+
+.apple-btn-secondary:hover {
+  background: var(--glass-bg-strong);
+  color: var(--primary) !important;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Viên thuốc hiển thị chỉ số thống kê kính nổi */
+.apple-metrics-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+  margin-top: 2.5rem;
+  padding: 0.95rem 2.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow);
+}
+
+.apple-metric-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.apple-metric-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.apple-metric-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Thẻ tiêu điểm sự kiện nổi bật bằng kính Liquid Glass trên Hero */
+.apple-featured-card {
+  max-width: 1000px;
+  margin: 2.25rem auto 0;
+  padding: 1.5rem 2.2rem 2rem;
+  border-radius: 32px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-lg);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.36s var(--ease-spring), box-shadow 0.34s var(--ease-apple);
+}
+
+.apple-featured-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.apple-featured-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.apple-featured-kicker-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  color: #ffffff;
+  background: var(--primary-gradient);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  flex-shrink: 0;
+}
+
+.apple-featured-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--glass-border-subtle);
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.apple-featured-more-link:hover {
+  color: var(--primary);
+  background: var(--glass-bg-strong);
+  border-color: var(--border-hover);
+}
+
+/* Bề mặt thẻ kính dịu mắt, sạch sẽ */
+.apple-featured-card::before,
+.apple-featured-card::after,
+.glass-glint-card::before,
+.glass-glint-card::after {
+  display: none !important;
+}
+
+.apple-featured-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.apple-featured-card:hover {
+  transform: translateY(-4px);
+}
+
+.apple-featured-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: var(--blue-soft);
+  color: var(--primary);
+  border: 1px solid rgba(232, 106, 23, 0.24);
+  backdrop-filter: blur(10px);
+}
+
+.apple-featured-pill-muted {
+  background: var(--glass-bg-inset);
+  color: var(--text-secondary);
+  border-color: var(--glass-border-subtle);
+}
+
+.apple-featured-pill-drl {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(29, 100, 216, 0.22);
+}
+
+.apple-featured-pill-hybrid {
+  background: var(--info-soft);
+  color: var(--info);
+  border-color: rgba(2, 132, 199, 0.22);
+}
+
+.apple-featured-title {
+  font-size: clamp(1.22rem, 2.2vw, 1.58rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+  color: var(--text);
+  margin: 0 0 0.6rem;
+}
+
+.apple-featured-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.apple-featured-title a:hover {
+  color: var(--primary);
+}
+
+.apple-featured-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 1.15rem;
+}
+
+.apple-featured-meta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.08fr) minmax(0, 0.84fr);
+  gap: 0.65rem;
+}
+
+@media (max-width: 767.98px) {
+  .apple-featured-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .apple-featured-card {
+    padding: 1.25rem 1.2rem 1.4rem;
+    border-radius: 24px;
+  }
+}
+
+.apple-featured-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.54rem 0.68rem;
+  border-radius: 16px;
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.apple-featured-meta-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.88rem;
+  background: var(--blue-soft);
+  color: var(--primary);
+}
+
+.apple-featured-meta-icon.is-indigo {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.apple-featured-meta-icon.is-teal {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.apple-featured-meta-lbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  line-height: 1.15;
+}
+
+.apple-featured-meta-val {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.apple-featured-side {
+  padding: 1.15rem 1.2rem;
+  border-radius: 22px;
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="dark"] .apple-featured-side {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.apple-featured-cd-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.apple-featured-cd-date {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.apple-featured-fallback-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  background: var(--glass-bg-thin);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.apple-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+
+.apple-cd-cell {
+  background: var(--glass-bg-inset);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 0.7rem 0.35rem;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="dark"] .apple-cd-cell {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.apple-cd-val {
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .apple-cd-val {
+  color: var(--text);
+}
+
+.apple-cd-lbl {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 0.22rem;
+}
+
+
+/* ─── 8. Thanh tìm kiếm nổi Liquid Glass, chip lọc & thanh tab phân đoạn ─── */
+.search-bar {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 28px;
+  padding: 0.72rem;
+  margin-top: 2.25rem;
+  box-shadow: var(--glass-shadow-lg);
+}
+
+.search-bar::before,
+.search-bar::after { display: none; }
+
+[data-theme="dark"] .search-bar {
+  background: var(--glass-bg);
+  background-image: var(--glass-sheen);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow);
+}
+
+.search-field {
+  height: 48px;
+  background: var(--glass-bg-input);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 2px rgba(15, 32, 68, 0.04);
+}
+
+.search-field:focus-within,
+.search-field:has(.custom-select-trigger[aria-expanded="true"]) {
+  background: var(--glass-bg-thick);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .search-field:focus-within,
+[data-theme="dark"] .search-field:has(.custom-select-trigger[aria-expanded="true"]) {
+  box-shadow: 0 0 0 3.5px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.search-submit-btn {
+  height: 48px;
+  border-radius: var(--radius-pill);
+  padding: 0 1.55rem;
+}
+
+/* Tiêu đề khu vực */
+.section-heading { margin-top: 3.1rem; }
+
+.section-eyebrow {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border-strong);
+  padding: 0.3rem 0.85rem;
+  color: var(--primary);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.section-title {
+  font-weight: 800;
+  letter-spacing: -0.036em;
+  color: var(--text);
+  margin-top: 0.55rem;
+}
+
+.text-gradient-brand {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
+}
+
+/* Các nút lọc nhanh dạng viên thuốc kính */
+.filter-chip {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.44rem 1.05rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--glass-shadow-sm);
+  transition: transform 0.26s var(--ease-spring), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-chip:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow);
+}
+
+.filter-chip.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 6px 16px -6px rgba(232, 106, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+[data-theme="dark"] .filter-chip.active {
+  background: rgba(249, 132, 56, 0.18);
+  color: #FDBA74;
+  border-color: rgba(249, 132, 56, 0.45);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.filter-chip .chip-count {
+  background: var(--glass-bg-inset);
+  color: var(--text-secondary);
+}
+
+.filter-chip.active .chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .filter-chip.active .chip-count {
+  background: rgba(249, 132, 56, 0.24);
+  color: #FFEDD5;
+}
+
+/* Thanh điều khiển phân đoạn phong cách macOS bằng kính Liquid Glass */
+.status-toolbar {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 22px;
+  padding: 0.46rem 0.65rem;
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.status-pill-tab {
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.42rem 0.92rem;
+  color: var(--text-secondary);
+  transition: all 0.24s var(--ease-apple);
+}
+
+.status-pill-tab:hover {
+  color: var(--text);
+  background: var(--glass-bg-inset);
+}
+
+.status-pill-tab.active {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1E293B;
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+}
+
+[data-theme="dark"] .status-pill-tab.active {
+  background: rgba(249, 132, 56, 0.18);
+  color: #FDBA74;
+  border: 1px solid rgba(249, 132, 56, 0.36);
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.sort-dropdown-btn {
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--glass-border);
+  font-weight: 600;
+}
+
+.sort-dropdown-btn:hover,
+.sort-dropdown-btn[aria-expanded="true"] {
+  background: var(--glass-bg-strong);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.view-toggle-group {
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.view-toggle-btn { border-radius: var(--radius-pill); }
+.view-toggle-btn.active {
+  background: var(--glass-bg-thick);
+  color: var(--text);
+  box-shadow: var(--glass-shadow-sm);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   12.6 CHUYỂN ĐỘNG APPLE KEYNOTE & TƯƠNG TÁC KÍNH KHÔNG GIAN LIQUID GLASS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Thanh chỉ báo tiến độ cuộn trang trên cùng */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 2000;
+  background: var(--primary);
+  box-shadow: none;
+  border-radius: 0 999px 999px 0;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Ẩn các luồng sáng nhân tạo thừa */
+.hero-light-shafts {
+  display: none !important;
+}
+
+.hero-shaft {
+  position: absolute;
+  top: -30%;
+  width: 24%;
+  height: 155%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(254, 215, 170, 0.18) 45%, transparent 80%);
+  filter: blur(28px);
+  transform-origin: top center;
+  opacity: 0.42;
+}
+
+[data-theme="dark"] .hero-shaft {
+  background: linear-gradient(180deg, rgba(251, 146, 60, 0.18) 0%, rgba(245, 158, 11, 0.08) 45%, transparent 80%);
+  opacity: 0.50;
+}
+
+.hero-shaft-1 { left: 10%; transform: rotate(22deg); animation: shaftBreath 11s ease-in-out infinite alternate; }
+.hero-shaft-2 { left: 46%; width: 20%; transform: rotate(-14deg); animation: shaftBreath 14s ease-in-out infinite alternate-reverse; }
+.hero-shaft-3 { right: 8%; transform: rotate(16deg); animation: shaftBreath 13s ease-in-out -4s infinite alternate; }
+
+@keyframes shaftBreath {
+  0%   { opacity: 0.24; transform: rotate(16deg) translateY(0); }
+  100% { opacity: 0.54; transform: rotate(21deg) translateY(22px); }
+}
+
+/* 4. Các widget kính nổi không gian 3D giới thiệu tính năng trên Hero (Desktop) */
+.spatial-glass-widget {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.68rem 1.05rem 0.68rem 0.72rem;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  background-image: var(--glass-sheen);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-lg);
+  text-align: left;
+  transition: transform 0.35s var(--ease-apple);
+}
+
+.spatial-widget-left {
+  top: 6.2rem;
+  left: max(1rem, calc(50% - 620px));
+  animation: spatialFloatA 7.5s ease-in-out infinite;
+}
+
+.spatial-widget-right {
+  top: 7.4rem;
+  right: max(1rem, calc(50% - 620px));
+  animation: spatialFloatB 8.5s ease-in-out -2.5s infinite;
+}
+
+@media (max-width: 1279.98px) and (min-width: 992px) {
+  .spatial-glass-widget {
+    padding: 0.52rem 0.85rem 0.52rem 0.56rem;
+    gap: 0.52rem;
+    border-radius: 18px;
+  }
+  .spatial-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 0.92rem;
+  }
+  .spatial-widget-title {
+    font-size: 0.72rem;
+  }
+  .spatial-widget-sub {
+    font-size: 0.64rem;
+  }
+  .spatial-widget-left {
+    top: 3.1rem;
+    left: 1rem;
+  }
+  .spatial-widget-right {
+    top: 3.1rem;
+    right: 1rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .spatial-glass-widget { display: none; }
+}
+
+@keyframes spatialFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  50%      { transform: translate3d(0, -14px, 0) rotate(1deg); }
+}
+
+@keyframes spatialFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(1.5deg); }
+  50%      { transform: translate3d(0, -16px, 0) rotate(-1deg); }
+}
+
+.spatial-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: #ffffff;
+  background: var(--primary);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.spatial-icon-box.is-indigo {
+  background: #1D64D8;
+}
+
+/* Ẩn dải quét laser nhân tạo */
+.spatial-qr-scan::after {
+  display: none;
+}
+
+@keyframes qrLaserSweep {
+  0%, 100% { top: 6px; opacity: 0.45; }
+  50%      { top: 32px; opacity: 1; }
+}
+
+.spatial-widget-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.spatial-widget-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* 5. Hiệu ứng ánh sáng lướt liên tục trên nút chính & thanh tìm kiếm kính */
+.apple-btn-primary,
+.btn-primary-custom {
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-btn-primary::after {
+  display: none;
+}
+
+@keyframes liquidButtonSweep {
+  0%, 62% { left: -130%; }
+  100%    { left: 165%; }
+}
+
+/* Chấm tròn ổn định trên nhãn mở đầu Hero */
+.apple-eyebrow-dot {
+  position: relative;
+}
+.apple-eyebrow-dot::after {
+  display: none;
+}
+
+@keyframes beaconRipple {
+  0%   { transform: scale(0.7); opacity: 0.8; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Thanh tiến độ sức chứa & điểm rèn luyện */
+.capacity-bar-fill,
+.drl-progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.capacity-bar-fill::after,
+.drl-progress-fill::after {
+  display: none;
+}
+
+@keyframes barShimmer {
+  0%, 40% { transform: translateX(-100%); }
+  100%    { transform: translateX(200%); }
+}
+
+/* 7. Vật lý nghiêng 3D tương tác cho thẻ kính (.js-tilt-glass) */
+.js-tilt-glass {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s var(--ease-apple), box-shadow 0.32s var(--ease-apple), background 0.28s ease;
+}
+
+/* 8. Nhấn mạnh nhịp nhảy số trên đồng hồ đếm ngược */
+.apple-cd-cell {
+  transition: transform 0.28s var(--ease-spring), border-color 0.25s ease, background 0.25s ease;
+}
+.apple-cd-cell:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--primary);
+  background: var(--glass-bg-strong);
+}
+
+/* 9. Hiệu ứng nổi & xuất hiện lệch nhịp cho biểu tượng các bước Bento */
+.bento-step-icon {
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.35s ease;
+}
+.bento-step-card:hover .bento-step-icon {
+  transform: translateY(-2px);
+  box-shadow: none !important;
+}
+
+/* Hiệu ứng rõ nét dần khi cuộn trang phong cách Apple */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.985);
+  filter: blur(6px);
+  transition:
+    opacity 0.78s var(--ease-apple),
+    transform 0.78s var(--ease-apple),
+    filter 0.78s var(--ease-apple);
+}
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.js-reveal .reveal-stagger {
+  opacity: 0;
+  transform: translateY(26px) scale(0.97);
+  filter: blur(5px);
+  transition:
+    opacity 0.72s var(--ease-apple) var(--stagger-d, 0ms),
+    transform 0.72s var(--ease-spring) var(--stagger-d, 0ms),
+    filter 0.65s var(--ease-apple) var(--stagger-d, 0ms);
+}
+.js-reveal .reveal-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Viền phản chiếu mượt trên thanh điều hướng nổi */
+.navbar-custom > .container {
+  position: relative;
+  overflow: visible;
+}
+
+/* Chuyển động nam châm mượt cho các nút viên thuốc */
+.js-magnetic {
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.28s var(--ease-apple), background 0.22s ease, filter 0.2s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   12.7 SÂN KHẤU 3D macOS TAHOE LIQUID GLASS & THẺ VÉ ĐIỆN TỬ APPLE WALLET
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 2. Hiệu ứng mở màn tiêu đề chính kiểu Apple Keynote */
+.hero-line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+}
+
+.hero-line-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  filter: blur(8px);
+  animation: appleLineRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--ld, 0.08s) forwards;
+}
+
+/* Hiệu ứng xuất hiện cho dòng tiêu đề thứ 2 (không chạy đổi màu liên tục) */
+.hero h1 .hero-line-inner.apple-hero-gradient {
+  animation: appleLineRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--ld, 0.22s) forwards;
+}
+
+@keyframes appleLineRise {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Khoảng cách Hero gọn gàng nối tiếp mượt mà xuống thanh tìm kiếm kính */
+.hero {
+  padding: 3.35rem 0 1.35rem;
+}
+
+/* Màn hình chào mừng toàn màn hình dành cho khách chưa đăng nhập */
+.hero-guest-landing {
+  min-height: calc(100vh - 96px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 0 1.75rem;
+}
+
+.guest-landing-footer {
+  margin-top: auto;
+  padding-top: 2.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+}
+
+/* Khối tiêu điểm trang chủ khi đã đăng nhập (không hiển thị banner quảng bá) */
+.auth-home-spotlight {
+  padding: 1.5rem 0 0.25rem;
+}
+
+.auth-home-spotlight .apple-featured-card {
+  max-width: 100%;
+  margin-top: 0;
+}
+
+.apple-metrics-strip {
+  margin-top: 2rem;
+  padding: 0.85rem 2rem;
+}
+
+.search-bar {
+  margin-top: 1.5rem;
+}
+
+/* 5. Hiệu ứng gợn sóng khi nhấn nút */
+.liquid-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 58%, transparent 72%);
+  transform: scale(0);
+  pointer-events: none;
+  animation: liquidRippleExpand 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes liquidRippleExpand {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+
+/* 1. Dải chào mừng cá nhân trên trang chủ khi đã đăng nhập */
+.home-greeting-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  background-image: var(--glass-sheen);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.home-greeting-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-gradient);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.home-greeting-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+
+.home-greeting-title span {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.home-greeting-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.greeting-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+}
+
+.greeting-stat-pill:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--border-hover);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.greeting-pill-sep {
+  width: 1px;
+  height: 13px;
+  background: var(--border-subtle);
+}
+
+
+
+/* ─── Khung giới thiệu & điều khiển trang Đăng nhập / Đăng ký ─── */
+
+/* ─── 10. Khung giới thiệu đăng nhập kính Liquid Glass tươi sáng tối ưu ─── */
+.auth-wrapper {
+  min-height: calc(100vh - 110px);
+  padding: 1.75rem 1rem 2.5rem;
+}
+
+.auth-wrapper::before,
+.auth-wrapper::after { display: none; }
+
+.auth-split-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  border-radius: 30px;
+  box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="dark"] .auth-split-card {
+  background: rgba(18, 22, 30, 0.86);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--glass-shadow-lg);
+}
+
+.auth-showcase-pane {
+  background: linear-gradient(155deg, #FFF7EE 0%, #FFECD8 56%, #EEF5FF 100%);
+  color: #1E293B;
+  border-right: 1px solid rgba(232, 106, 23, 0.14);
+  padding: 2.35rem 2.15rem;
+}
+
+[data-theme="dark"] .auth-showcase-pane {
+  background: linear-gradient(155deg, rgba(26, 32, 45, 0.94) 0%, rgba(15, 19, 27, 0.96) 58%, rgba(44, 24, 14, 0.84) 100%);
+  color: #F3F6FA;
+  border-right-color: rgba(255, 255, 255, 0.09);
+}
+
+.auth-showcase-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 11px;
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .auth-showcase-logo,
+[data-theme="dark"] .auth-mobile-brand img {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+}
+
+.auth-showcase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(232, 106, 23, 0.12);
+  color: #C2530E;
+  border: 1px solid rgba(232, 106, 23, 0.25);
+  font-size: 0.7rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0.32rem 0.75rem;
+}
+
+[data-theme="dark"] .auth-showcase-badge {
+  background: rgba(249, 132, 56, 0.16);
+  color: #FDBA74;
+  border-color: rgba(249, 132, 56, 0.32);
+}
+
+.auth-showcase-desc {
+  font-size: 0.87rem;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 1.65rem;
+}
+
+[data-theme="dark"] .auth-showcase-desc {
+  color: #A3B1C6;
+}
+
+.auth-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+[data-theme="dark"] .auth-feature-item {
+  color: #F1F5F9;
+}
+
+.auth-feature-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.auth-feature-icon.is-orange { background: rgba(232, 106, 23, 0.14); color: #D4590E; }
+.auth-feature-icon.is-blue   { background: rgba(29, 100, 216, 0.12); color: #1D64D8; }
+.auth-feature-icon.is-teal   { background: rgba(13, 148, 136, 0.13); color: #0D9488; }
+
+[data-theme="dark"] .auth-feature-icon.is-orange { background: rgba(251, 146, 60, 0.18); color: #FDBA74; }
+[data-theme="dark"] .auth-feature-icon.is-blue   { background: rgba(96, 165, 250, 0.18); color: #93C5FD; }
+[data-theme="dark"] .auth-feature-icon.is-teal   { background: rgba(52, 211, 153, 0.18); color: #6EE7B7; }
+
+.auth-showcase-footer {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748B;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  padding-top: 1rem;
+  margin-top: 1.75rem;
+}
+
+[data-theme="dark"] .auth-showcase-footer {
+  color: #94A3B8;
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.auth-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.auth-mobile-brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 9px;
+  background: #ffffff;
+  padding: 2px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.auth-demo-box {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+}
+
+[data-theme="dark"] .auth-demo-box {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.auth-input-group {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .auth-input-group {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(11, 14, 20, 0.72);
+}
+
+.auth-input-group:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3.5px var(--primary-glow);
+}
+
+.auth-input-group .input-group-text,
+.auth-input-group .form-control,
+.auth-input-group .btn {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.auth-input-group .input-group-text {
+  color: var(--text-muted);
+  padding-right: 0.55rem;
+}
+
+
+/* 3. Liên kết quay lại trên trang xác thực & thanh đo độ mạnh mật khẩu */
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--glass-border-subtle);
+  transition: all 0.2s ease;
+}
+
+.auth-back-link:hover {
+  color: var(--primary);
+  background: var(--blue-soft);
+  border-color: rgba(217, 90, 27, 0.24);
+}
+
+.pw-strength-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--glass-bg-inset);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.pw-strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+

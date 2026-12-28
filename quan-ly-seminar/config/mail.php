@@ -4,13 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Mailer
+    | Trình gửi Mail mặc định (Default Mailer)
     |--------------------------------------------------------------------------
     |
-    | This option controls the default mailer that is used to send all email
-    | messages unless another mailer is explicitly specified when sending
-    | the message. All additional mailers can be configured within the
-    | "mailers" array. Examples of each type of mailer are provided.
+    | Chỉ định cấu hình gửi email mặc định (trong môi trường phát triển dùng
+    | `log` để ghi nội dung email ra file log, hoặc `smtp` khi gửi mail thật).
     |
     */
 
@@ -18,20 +16,14 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Mailer Configurations
+    | Cấu hình các Mailer (Mailer Configurations)
     |--------------------------------------------------------------------------
     |
-    | Here you may configure all of the mailers used by your application plus
-    | their respective settings. Several examples have been configured for
-    | you and you are free to add your own as your application requires.
+    | Khai báo thông số máy chủ gửi thư (SMTP, SES, Resend, Sendmail, Log, Array...).
     |
-    | Laravel supports a variety of mail "transport" drivers that can be used
-    | when delivering an email. You may specify which one you're using for
-    | your mailers below. You may also add additional mailers if needed.
-    |
-    | Supported: "smtp", "sendmail", "mailgun", "ses", "ses-v2",
-    |            "postmark", "resend", "log", "array",
-    |            "failover", "roundrobin"
+    | Hỗ trợ: "smtp", "sendmail", "mailgun", "ses", "ses-v2",
+    |         "postmark", "resend", "log", "array",
+    |         "failover", "roundrobin"
     |
     */
 
@@ -101,12 +93,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Global "From" Address
+    | Địa chỉ người gửi mặc định (Global "From" Address)
     |--------------------------------------------------------------------------
     |
-    | You may wish for all emails sent by your application to be sent from
-    | the same address. Here you may specify a name and address that is
-    | used globally for all emails that are sent by your application.
+    | Tên hiển thị và địa chỉ email nguồn dùng chung cho tất cả email gửi từ hệ thống.
     |
     */
 

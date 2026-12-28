@@ -8,33 +8,34 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
+ * Factory sinh dữ liệu giả lập cho model `User` phục vụ kiểm thử tự động PHPUnit.
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
+    /** Mật khẩu băm dùng chung trong các lần tạo user giả để tăng tốc chạy test. */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * Khai báo trạng thái mặc định cho một bản ghi User giả lập.
      *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'name' => fake()->name(),                                     // Họ tên ngẫu nhiên
+            'email' => fake()->unique()->safeEmail(),                     // Email duy nhất hợp lệ
+            'email_verified_at' => now(),                                 // Đánh dấu đã xác thực email
+            'password' => static::$password ??= Hash::make('password'),   // Mật khẩu mặc định "password"
+            'remember_token' => Str::random(10),                          // Token ghi nhớ đăng nhập
+            'is_active' => true,                                          // Trạng thái tài khoản đang hoạt động
         ];
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Trạng thái tài khoản chưa xác thực địa chỉ email.
      */
     public function unverified(): static
     {

@@ -4,10 +4,13 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/**
+ * Migration khởi tạo hệ thống bảng hàng đợi nền (`jobs`, `job_batches`, `failed_jobs`).
+ */
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Tạo mới các bảng quản lý tác vụ hàng đợi.
      */
     public function up(): void
     {
@@ -48,7 +51,7 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
+     * Xóa các bảng hàng đợi khi rollback.
      */
     public function down(): void
     {

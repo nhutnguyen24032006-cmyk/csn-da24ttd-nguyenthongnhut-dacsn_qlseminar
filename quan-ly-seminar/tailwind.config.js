@@ -12,7 +12,26 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Plus Jakarta Sans', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                brand: {
+                    blue: {
+                        DEFAULT: '#1d4ed8',
+                        light: '#3b82f6',
+                        dark: '#1e40af',
+                    },
+                    orange: {
+                        DEFAULT: '#ea580c',
+                        light: '#f97316',
+                        dark: '#c2410c',
+                    },
+                    yellow: {
+                        DEFAULT: '#f59e0b',
+                        light: '#facc15',
+                        dark: '#d97706',
+                    },
+                },
             },
         },
     },

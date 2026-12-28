@@ -8,10 +8,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * Controller quản lý danh mục Chủ đề chuyên môn của các buổi seminar.
+ */
 class CategoryController extends Controller
 {
     /**
-     * Display a listing of seminar categories.
+     * Hiển thị danh sách chủ đề kèm số lượng seminar thuộc mỗi chủ đề.
      */
     public function index(): View
     {
@@ -21,7 +24,7 @@ class CategoryController extends Controller
     }
 
     /**
-     * Store a newly created category.
+     * Tạo mới một chủ đề chuyên môn (kiểm tra trùng tên).
      */
     public function store(Request $request): RedirectResponse
     {
@@ -38,10 +41,11 @@ class CategoryController extends Controller
     }
 
     /**
-     * Update the specified category.
+     * Cập nhật tên của chủ đề chuyên môn hiện có.
      */
     public function update(Request $request, Category $category): RedirectResponse
     {
+        // Bỏ qua ID của chính bản ghi đang sửa khi kiểm tra unique
         $validated = $request->validate([
             'name' => 'required|string|max:100|unique:categories,name,'.$category->id,
         ], [
@@ -55,7 +59,7 @@ class CategoryController extends Controller
     }
 
     /**
-     * Remove the specified category.
+     * Xóa một chủ đề khỏi hệ thống.
      */
     public function destroy(Category $category): RedirectResponse
     {

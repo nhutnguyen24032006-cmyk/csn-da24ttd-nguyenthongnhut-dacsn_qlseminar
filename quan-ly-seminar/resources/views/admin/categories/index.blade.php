@@ -1,19 +1,14 @@
 @extends('layouts.app')
 @section('title', 'Quản lý chủ đề seminar')
 @section('content')
-<div class="container py-4" style="max-width:960px">
-  {{-- Breadcrumb --}}
-  <nav class="mb-3">
-    <a href="{{ route('admin.seminars.index') }}" class="text-decoration-none" style="font-size:.85rem;color:var(--text-secondary)">
-      <i class="bi bi-arrow-left me-1"></i> Quay lại danh sách seminar
-    </a>
-  </nav>
-
-  {{-- Header --}}
+<div class="container py-4" style="max-width:980px">
+  {{-- Tiêu đề trang --}}
   <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
     <div>
-      <h3 style="font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem">Chủ đề & Lĩnh vực Seminar</h3>
-      <p style="color:var(--text-secondary);font-size:.875rem;margin:0">Phân loại seminar giúp sinh viên và người tham dự dễ dàng tìm kiếm theo chuyên ngành</p>
+      <h3 style="font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem">
+        <i class="bi bi-tags-fill text-primary me-2"></i>Chủ đề &amp; Lĩnh vực Seminar
+      </h3>
+      <p style="color:var(--text-secondary);font-size:.875rem;margin:0">Phân loại chuyên đề giúp sinh viên và giảng viên Khoa CNTT dễ dàng tra cứu theo hướng nghiên cứu</p>
     </div>
   </div>
 
@@ -64,7 +59,7 @@
                 <tr>
                   <td class="text-center text-muted fw-semibold" style="font-size:.8rem">{{ $index + 1 }}</td>
                   <td>
-                    {{-- Form inline to rename category --}}
+                    {{-- Form sửa tên chủ đề trực tiếp trên dòng --}}
                     <form method="post" action="{{ route('admin.categories.update', $cat) }}" class="d-flex align-items-center gap-1" id="edit-form-{{ $cat->id }}">
                       @csrf @method('PUT')
                       <input type="text" name="name" value="{{ $cat->name }}" required class="form-control form-control-sm" style="border-color:var(--border);font-weight:600">
@@ -74,7 +69,7 @@
                     </form>
                   </td>
                   <td class="text-center">
-                    <span class="badge" style="background:rgba(99,102,241,.12);color:var(--primary);font-size:.78rem;padding:.25rem .6rem">
+                    <span class="badge" style="background:var(--blue-soft);color:var(--primary);font-size:.78rem;padding:.25rem .6rem;border-radius:8px;font-weight:700">
                       {{ $cat->seminars_count }} bài
                     </span>
                   </td>

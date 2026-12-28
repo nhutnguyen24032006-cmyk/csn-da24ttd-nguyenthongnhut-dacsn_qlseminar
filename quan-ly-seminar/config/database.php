@@ -7,13 +7,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Database Connection Name
+    | Tên kết nối Cơ sở dữ liệu mặc định
     |--------------------------------------------------------------------------
     |
-    | Here you may specify which of the database connections below you wish
-    | to use as your default connection for database operations. This is
-    | the connection which will be utilized unless another connection
-    | is explicitly specified when you execute a query / statement.
+    | Chỉ định kết nối mặc định (MySQL trên môi trường Laragon, hoặc SQLite `:memory:`
+    | khi chạy PHPUnit) dùng cho toàn bộ truy vấn Eloquent & Query Builder.
     |
     */
 
@@ -21,12 +19,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Database Connections
+    | Danh sách kết nối Cơ sở dữ liệu (Database Connections)
     |--------------------------------------------------------------------------
     |
-    | Below are all of the database connections defined for your application.
-    | An example configuration is provided for each database system which
-    | is supported by Laravel. You're free to add / remove connections.
+    | Khai báo thông số kết nối cho từng hệ quản trị CSDL: SQLite, MySQL,
+    | MariaDB, PostgreSQL và SQL Server.
     |
     */
 
@@ -118,12 +115,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Migration Repository Table
+    | Bảng quản lý lịch sử Migration
     |--------------------------------------------------------------------------
     |
-    | This table keeps track of all the migrations that have already run for
-    | your application. Using this information, we can determine which of
-    | the migrations on disk haven't actually been run on the database.
+    | Bảng `migrations` lưu danh sách các tệp migration đã chạy để Laravel biết
+    | những thay đổi cấu trúc bảng nào chưa được áp dụng lên CSDL.
     |
     */
 
@@ -134,12 +130,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Redis Databases
+    | Cấu hình Redis
     |--------------------------------------------------------------------------
     |
-    | Redis is an open source, fast, and advanced key-value store that also
-    | provides a richer body of commands than a typical key-value system
-    | such as Memcached. You may define your connection settings here.
+    | Thiết lập kết nối tới máy chủ Redis dùng cho cache/queue hiệu năng cao.
     |
     */
 

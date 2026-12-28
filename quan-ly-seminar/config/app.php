@@ -4,12 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Name
+    | Tên ứng dụng (Application Name)
     |--------------------------------------------------------------------------
     |
-    | This value is the name of your application, which will be used when the
-    | framework needs to place the application's name in a notification or
-    | other UI elements where an application name needs to be displayed.
+    | Giá trị này là tên hệ thống hiển thị trong thông báo, tiêu đề email
+    | hoặc các thành phần giao diện cần gắn tên ứng dụng.
     |
     */
 
@@ -17,12 +16,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Environment
+    | Môi trường vận hành (Application Environment)
     |--------------------------------------------------------------------------
     |
-    | This value determines the "environment" your application is currently
-    | running in. This may determine how you prefer to configure various
-    | services the application utilizes. Set this in your ".env" file.
+    | Xác định môi trường hiện tại mà ứng dụng đang chạy (local, staging,
+    | production...), được cấu hình trực tiếp trong tệp `.env`.
     |
     */
 
@@ -30,12 +28,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Debug Mode
+    | Chế độ gỡ lỗi (Application Debug Mode)
     |--------------------------------------------------------------------------
     |
-    | When your application is in debug mode, detailed error messages with
-    | stack traces will be shown on every error that occurs within your
-    | application. If disabled, a simple generic error page is shown.
+    | Khi bật `true`, hệ thống sẽ hiển thị chi tiết lỗi và stack trace mỗi
+    | khi phát sinh ngoại lệ. Khi chạy thực tế (production) nên tắt `false`.
     |
     */
 
@@ -43,12 +40,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application URL
+    | Đường dẫn gốc ứng dụng (Application URL)
     |--------------------------------------------------------------------------
     |
-    | This URL is used by the console to properly generate URLs when using
-    | the Artisan command line tool. You should set this to the root of
-    | the application so that it's available within Artisan commands.
+    | URL gốc dùng để Artisan CLI và trình gửi mail tạo liên kết chính xác.
     |
     */
 
@@ -56,25 +51,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Timezone
+    | Múi giờ mặc định (Application Timezone)
     |--------------------------------------------------------------------------
     |
-    | Here you may specify the default timezone for your application, which
-    | will be used by the PHP date and date-time functions. The timezone
-    | is set to "UTC" by default as it is suitable for most use cases.
+    | Quy định múi giờ mặc định cho toàn bộ hàm ngày giờ PHP / Carbon.
+    | Dự án sử dụng `Asia/Ho_Chi_Minh` (giờ Việt Nam GMT+7).
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'Asia/Ho_Chi_Minh'),
 
     /*
     |--------------------------------------------------------------------------
-    | Application Locale Configuration
+    | Cấu hình ngôn ngữ (Locale Configuration)
     |--------------------------------------------------------------------------
     |
-    | The application locale determines the default locale that will be used
-    | by Laravel's translation / localization methods. This option can be
-    | set to any locale for which you plan to have translation strings.
+    | Thiết lập ngôn ngữ mặc định, ngôn ngữ dự phòng và ngôn ngữ sinh dữ liệu
+    | giả lập (Faker) cho toàn hệ thống.
     |
     */
 
@@ -86,12 +79,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Encryption Key
+    | Khóa mã hóa ứng dụng (Encryption Key)
     |--------------------------------------------------------------------------
     |
-    | This key is utilized by Laravel's encryption services and should be set
-    | to a random, 32 character string to ensure that all encrypted values
-    | are secure. You should do this prior to deploying the application.
+    | Chuỗi khóa bảo mật dài 32 ký tự dùng cho dịch vụ mã hóa của Laravel
+    | (cookie, session, mật khẩu khôi phục). Khởi tạo bằng `php artisan key:generate`.
     |
     */
 
@@ -107,14 +99,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Maintenance Mode Driver
+    | Cơ chế chế độ bảo trì (Maintenance Mode Driver)
     |--------------------------------------------------------------------------
     |
-    | These configuration options determine the driver used to determine and
-    | manage Laravel's "maintenance mode" status. The "cache" driver will
-    | allow maintenance mode to be controlled across multiple machines.
-    |
-    | Supported drivers: "file", "cache", "array"
+    | Quy định nơi lưu trạng thái bảo trì khi chạy `php artisan down`.
+    | Hỗ trợ các driver: "file", "cache", "array".
     |
     */
 

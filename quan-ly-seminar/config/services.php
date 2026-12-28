@@ -4,13 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Third Party Services
+    | Thông tin kết nối dịch vụ bên thứ ba (Third Party Services)
     |--------------------------------------------------------------------------
     |
-    | This file is for storing the credentials for third party services such
-    | as Resend, Postmark, AWS, and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
+    | Nơi lưu API key và token tích hợp cho các dịch vụ ngoài như Postmark,
+    | Resend, AWS SES và Slack.
     |
     */
 

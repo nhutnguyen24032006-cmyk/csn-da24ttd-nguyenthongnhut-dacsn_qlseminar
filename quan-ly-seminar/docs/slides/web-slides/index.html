@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeminarHub – Báo cáo Đồ án Cơ sở ngành | Nguyễn Thống Nhứt</title>
+<link rel="icon" type="image/png" href="../images/logo_chinh_csn-transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Strict Unified SeminarHub / TVU Editorial Master Palette */
+  --navy: #071328;
+  --navy-2: #0f2347;
+  --blue: #1d4ed8;
+  --blue-tint: #eef4fd;
+  --orange: #ea580c;
+  --orange-2: #f97316;
+  --orange-tint: #fff6f0;
+  --gold: #f59e0b;
+
+  --white: #ffffff;
+  --paper: #f7f9fc;
+  --line: #dce3ee;
+  --line-2: #c5d1e3;
+  --text: #0b1528;
+  --text-2: #334155;
+  --muted: #64748b;
+  --ok: #15803d;
+  --ok-tint: #effaf3;
+  --no: #b91c1c;
+  --no-tint: #fef2f2;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #0d1524;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+
+/* ─── Stage & Master 16:9 Theater Canvas ─── */
+.stage { position: fixed; inset: 0; display: grid; place-items: center; }
+.deck {
+  width: 1280px; height: 720px; position: relative; flex: none;
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, #10244a 0%, #071328 58%, #040b18 100%);
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  perspective: 2000px;
+  transform-style: preserve-3d;
+}
+
+/* Razor-Thin Master Progress Bar + Living Shimmer Glint */
+.prog-bar {
+  position: absolute; top: 0; left: 0; height: 3.5px; width: 0; z-index: 60;
+  background: linear-gradient(90deg, var(--blue), var(--orange), var(--gold));
+  transition: width .7s var(--ease); overflow: hidden;
+}
+.prog-bar::after {
+  content: ""; position: absolute; inset: 0; width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+  animation: barGlint 2.8s ease-in-out infinite;
+}
+@keyframes barGlint { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+
+/* ─── Cinema-Grade 3-Mode Keynote Slide Transition Engine ─── */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--white);
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  backface-visibility: hidden;
+  will-change: transform, opacity, clip-path, filter;
+}
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto; z-index: 10;
+}
+.slide.leaving {
+  opacity: 1; visibility: visible; pointer-events: none; z-index: 6;
+}
+
+/* MODE 1 (DEFAULT): BLADE 3D — 3D Depth Pull-Back + Pixel-Locked Slanted Light-Blade Clip Reveal */
+.deck[data-fx="blade"] .slide.leaving-fwd { animation: blOutFwd .78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.deck[data-fx="blade"] .slide.leaving-bwd { animation: blOutBwd .78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.deck[data-fx="blade"] .slide.entering-fwd { animation: blInFwd .76s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.deck[data-fx="blade"] .slide.entering-bwd { animation: blInBwd .76s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.deck[data-fx="blade"] .slide.entering-fwd.entering-chap { animation: blInChapFwd .94s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.deck[data-fx="blade"] .slide.entering-bwd.entering-chap { animation: blInChapBwd .94s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes blOutFwd {
+  0%   { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: brightness(1); opacity: 1; }
+  100% { transform: translate3d(-12%, 0, -240px) rotateY(20deg) scale(0.86); filter: brightness(0.42); opacity: 0.15; box-shadow: 0 40px 90px rgba(0,0,0,0.65); }
+}
+@keyframes blOutBwd {
+  0%   { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: brightness(1); opacity: 1; }
+  100% { transform: translate3d(12%, 0, -240px) rotateY(-20deg) scale(0.86); filter: brightness(0.42); opacity: 0.15; box-shadow: 0 40px 90px rgba(0,0,0,0.65); }
+}
+@keyframes blInFwd {
+  0%   { clip-path: polygon(114% 0%, 114% 0%, 102% 100%, 102% 100%); transform: translate3d(4%, 0, -60px) scale(0.96); }
+  100% { clip-path: polygon(-10% 0%, 114% 0%, 102% 100%, -22% 100%); transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes blInBwd {
+  0%   { clip-path: polygon(-4% 0%, -4% 0%, -16% 100%, -16% 100%); transform: translate3d(-4%, 0, -60px) scale(0.96); }
+  100% { clip-path: polygon(-4% 0%, 118% 0%, 106% 100%, -16% 100%); transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes blInChapFwd {
+  0%   { clip-path: polygon(116% 0%, 116% 0%, 104% 100%, 104% 100%); transform: translate3d(3%, 0, -40px) scale(0.97); }
+  42%  { clip-path: polygon(56% 0%, 116% 0%, 104% 100%, 44% 100%); transform: translate3d(1.5%, 0, -20px) scale(0.985); }
+  58%  { clip-path: polygon(54% 0%, 116% 0%, 104% 100%, 42% 100%); transform: translate3d(1.2%, 0, -16px) scale(0.988); }
+  100% { clip-path: polygon(-16% 0%, 116% 0%, 104% 100%, -28% 100%); transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes blInChapBwd {
+  0%   { clip-path: polygon(-4% 0%, -4% 0%, -16% 100%, -16% 100%); transform: translate3d(-3%, 0, -40px) scale(0.97); }
+  42%  { clip-path: polygon(-4% 0%, 54% 0%, 42% 100%, -16% 100%); transform: translate3d(-1.5%, 0, -20px) scale(0.985); }
+  58%  { clip-path: polygon(-4% 0%, 56% 0%, 44% 100%, -16% 100%); transform: translate3d(-1.2%, 0, -16px) scale(0.988); }
+  100% { clip-path: polygon(-4% 0%, 118% 0%, 106% 100%, -16% 100%); transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Lock ALL outgoing slide content 100% visible & crisp while leaving in 3D! */
+.slide.leaving .stagger > *,
+.slide.leaving .m-in,
+.slide.leaving .wm,
+.slide.leaving .hd-kicker,
+.slide.leaving .hd-brand,
+.slide.leaving ul.list li,
+.slide.leaving ul.list li::before,
+.slide.leaving .num-row,
+.slide.leaving .num-k,
+.slide.leaving .cols > .zone,
+.slide.leaving .ent,
+.slide.leaving .rel-n,
+.slide.leaving .code > div,
+.slide.leaving .meta-tbl tr,
+.slide.leaving .rm-node,
+.slide.leaving .qr-grid s,
+.slide.leaving .ch-area {
+  opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important;
+}
+.slide.leaving .rel-n { transform: translate(-50%, -50%) !important; }
+.slide.leaving .sec-h::after,
+.slide.leaving .accent-rule,
+.slide.leaving .hd::after,
+.slide.leaving .hd-kicker::before { transform: scaleX(1) !important; transition: none !important; }
+.slide.leaving .stack-seg { width: var(--w) !important; transition: none !important; }
+.slide.leaving .gantt-seg { width: var(--gw) !important; transition: none !important; }
+.slide.leaving .score-fill { width: var(--sw) !important; transition: none !important; }
+.slide.leaving .erd-path,
+.slide.leaving .ch-line,
+.slide.leaving .chk-svg path { stroke-dashoffset: 0 !important; animation: none !important; transition: none !important; }
+.slide.leaving.content::after { height: 112px !important; transition: none !important; }
+.slide.leaving .split-navy::before { height: 156px !important; transition: none !important; }
+.slide.leaving .stat-strip::after,
+.slide.leaving .roadmap-fill { width: 100% !important; transition: none !important; }
+.slide.leaving .fig img { transform: scale(1) !important; transition: none !important; }
+
+/* SeminarHub Architectural Light Blade + Chapter Bumper Overlay */
+.tr-blade {
+  position: absolute; top: -60px; bottom: -60px; left: 0; width: 108px;
+  z-index: 45; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, #071328 0%, #0f2347 50%, #071328 100%);
+  border-left: 5px solid var(--orange);
+  border-right: 4px solid var(--blue);
+  box-shadow: -14px 0 42px rgba(234, 88, 12, 0.58), 14px 0 36px rgba(29, 78, 216, 0.42);
+  display: flex; align-items: center; justify-content: center;
+  will-change: transform, opacity;
+}
+.tr-blade::before {
+  content: ""; position: absolute; inset: 0; left: 0; width: 14px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.45), transparent);
+}
+.tr-blade.chapter-bump {
+  width: 390px;
+  border-left: 6px solid var(--gold);
+  box-shadow: -20px 0 65px rgba(234, 88, 12, 0.65), 20px 0 55px rgba(7, 19, 40, 0.8);
+}
+.tr-stamp {
+  transform: skewX(12deg); text-align: center; padding: 0 28px; display: none;
+}
+.tr-blade.chapter-bump .tr-stamp { display: block; }
+.tr-stamp small {
+  display: block; font: 700 12px 'JetBrains Mono', monospace;
+  letter-spacing: .16em; color: var(--gold); text-transform: uppercase;
+}
+.tr-stamp b {
+  display: block; font: 900 26px/1.2 'Be Vietnam Pro', sans-serif;
+  color: #fff; margin-top: 6px; letter-spacing: -.02em;
+}
+.tr-stamp i {
+  display: block; width: 52px; height: 3px; margin: 10px auto 0;
+  background: linear-gradient(90deg, var(--orange), var(--gold));
+}
+.tr-blade.run-fwd { animation: bladeFwd .76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.tr-blade.run-bwd { animation: bladeBwd .76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.tr-blade.chapter-bump.run-fwd { animation: bladeBumpFwd .94s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.tr-blade.chapter-bump.run-bwd { animation: bladeBumpBwd .94s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes bladeFwd {
+  0%   { opacity: 0; transform: translate3d(1340px, 0, 0) skewX(-12deg); }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(-240px, 0, 0) skewX(-12deg); }
+}
+@keyframes bladeBwd {
+  0%   { opacity: 0; transform: translate3d(-240px, 0, 0) skewX(-12deg); }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(1340px, 0, 0) skewX(-12deg); }
+}
+@keyframes bladeBumpFwd {
+  0%   { opacity: 0; transform: translate3d(1360px, 0, 0) skewX(-12deg); }
+  10%  { opacity: 1; }
+  42%  { opacity: 1; transform: translate3d(455px, 0, 0) skewX(-12deg); }
+  58%  { opacity: 1; transform: translate3d(435px, 0, 0) skewX(-12deg); }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(-460px, 0, 0) skewX(-12deg); }
+}
+@keyframes bladeBumpBwd {
+  0%   { opacity: 0; transform: translate3d(-460px, 0, 0) skewX(-12deg); }
+  10%  { opacity: 1; }
+  42%  { opacity: 1; transform: translate3d(435px, 0, 0) skewX(-12deg); }
+  58%  { opacity: 1; transform: translate3d(455px, 0, 0) skewX(-12deg); }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(1360px, 0, 0) skewX(-12deg); }
+}
+
+/* MODE 2: CUBE 3D — True Keynote Rotating 3D Prism */
+.deck[data-fx="cube"] .slide.leaving-fwd  { transform-origin: 100% 50%; animation: cubeOutFwd .82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.deck[data-fx="cube"] .slide.entering-fwd { transform-origin: 0% 50%;   animation: cubeInFwd  .82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.deck[data-fx="cube"] .slide.leaving-bwd  { transform-origin: 0% 50%;   animation: cubeOutBwd .82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.deck[data-fx="cube"] .slide.entering-bwd { transform-origin: 100% 50%; animation: cubeInBwd  .82s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes cubeOutFwd {
+  0%   { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: brightness(1); opacity: 1; }
+  50%  { transform: translate3d(-50%, 0, -140px) rotateY(-46deg) scale(0.92); filter: brightness(0.68); opacity: 1; }
+  100% { transform: translate3d(-100%, 0, -180px) rotateY(-90deg) scale(0.88); filter: brightness(0.35); opacity: 0; }
+}
+@keyframes cubeInFwd {
+  0%   { transform: translate3d(100%, 0, -180px) rotateY(90deg) scale(0.88); filter: brightness(0.45); opacity: 0.4; }
+  50%  { transform: translate3d(50%, 0, -140px) rotateY(46deg) scale(0.92); filter: brightness(0.82); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: brightness(1); opacity: 1; }
+}
+@keyframes cubeOutBwd {
+  0%   { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: brightness(1); opacity: 1; }
+  50%  { transform: translate3d(50%, 0, -140px) rotateY(46deg) scale(0.92); filter: brightness(0.68); opacity: 1; }
+  100% { transform: translate3d(100%, 0, -180px) rotateY(90deg) scale(0.88); filter: brightness(0.35); opacity: 0; }
+}
+@keyframes cubeInBwd {
+  0%   { transform: translate3d(-100%, 0, -180px) rotateY(-90deg) scale(0.88); filter: brightness(0.45); opacity: 0.4; }
+  50%  { transform: translate3d(-50%, 0, -140px) rotateY(-46deg) scale(0.92); filter: brightness(0.82); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: brightness(1); opacity: 1; }
+}
+
+/* MODE 3: PORTAL IRIS — Optical Circular Aperture + Expanding Orange Ring */
+.deck[data-fx="iris"] .slide.leaving-fwd,
+.deck[data-fx="iris"] .slide.leaving-bwd { animation: irisOut .72s var(--ease) forwards; }
+.deck[data-fx="iris"] .slide.entering-fwd,
+.deck[data-fx="iris"] .slide.entering-bwd { animation: irisIn .78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes irisOut {
+  0%   { transform: scale(1); filter: brightness(1) blur(0); opacity: 1; }
+  100% { transform: scale(1.09); filter: brightness(0.55) blur(4px); opacity: 0; }
+}
+@keyframes irisIn {
+  0%   { clip-path: circle(0% at 50% 50%); transform: scale(0.91); filter: brightness(1.1); }
+  75%  { clip-path: circle(84% at 50% 50%); transform: scale(1); filter: brightness(1); }
+  100% { clip-path: circle(125% at 50% 50%); transform: scale(1); }
+}
+.tr-ring {
+  position: absolute; left: 50%; top: 50%; width: 120px; height: 120px;
+  margin: -60px 0 0 -60px; border-radius: 50%; z-index: 46; pointer-events: none;
+  border: 4px solid var(--orange);
+  box-shadow: 0 0 32px rgba(234, 88, 12, 0.75), inset 0 0 24px rgba(245, 158, 11, 0.55);
+  opacity: 0; transform: scale(0.1);
+}
+.tr-ring.run { animation: ringBurst .76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes ringBurst {
+  0%   { opacity: 0.95; transform: scale(0.15); border-width: 8px; }
+  65%  { opacity: 0.75; }
+  100% { opacity: 0; transform: scale(15.5); border-width: 1px; }
+}
+
+/* Toast Notification when cycling Transition Mode (T key) */
+.fx-toast {
+  position: fixed; top: 16px; left: 50%; transform: translate(-50%, -24px);
+  z-index: 98; pointer-events: none; opacity: 0;
+  background: rgba(7, 19, 40, 0.95); color: #fff;
+  border: 1px solid rgba(234, 88, 12, 0.55); border-radius: 999px;
+  padding: 7px 18px; font: 600 12px 'Be Vietnam Pro', sans-serif;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.38);
+  transition: opacity .28s var(--ease), transform .32s var(--ease);
+}
+.fx-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.fx-toast b { color: var(--gold); font-family: 'JetBrains Mono', monospace; }
+
+/* Unified Architectural Left Spine + Animated Glow Pulse on Entry */
+.slide.content::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 9px;
+  background: var(--navy); z-index: 15;
+}
+.slide.content::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 9px; height: 0;
+  background: linear-gradient(180deg, var(--orange), var(--gold)); z-index: 16;
+  transition: height .88s var(--ease) .08s;
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.45);
+}
+.slide.content.active::after { height: 112px; }
+
+/* Oversized Subtle Architectural Watermark Numeral (Slow Parallax Drift) */
+.wm {
+  position: absolute; right: 46px; top: 14px; z-index: 0; pointer-events: none;
+  font: 900 132px/1 'Be Vietnam Pro', sans-serif; letter-spacing: -.06em;
+  color: rgba(7, 19, 40, 0.036);
+  transform: translate3d(26px, 14px, 0) scale(0.92); opacity: 0;
+  transition: transform 1s var(--ease) .14s, opacity 1s ease .14s;
+}
+.slide.active .wm { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+
+/* Masked Keynote Title Glide (extra padding prevents Vietnamese diacritic clipping) */
+.m-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 6px 0 4px; margin: -6px 0 -4px; }
+.m-in { display: inline-block; transform: translateY(115%) rotate(1.2deg); opacity: 0; }
+.slide.active .m-in { animation: titleLift .74s cubic-bezier(0.22, 1, 0.36, 1) var(--td, 0s) forwards; }
+@keyframes titleLift { to { transform: translateY(0) rotate(0deg); opacity: 1; } }
+
+/* Clean Choreographed Stagger Entrance */
+.stagger > * { opacity: 0; transform: translateY(20px) scale(0.985); }
+.slide.active .stagger > * { animation: riseIn .65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide.active .stagger > *:nth-child(1) { animation-delay: .06s; }
+.slide.active .stagger > *:nth-child(2) { animation-delay: .15s; }
+.slide.active .stagger > *:nth-child(3) { animation-delay: .24s; }
+.slide.active .stagger > *:nth-child(4) { animation-delay: .33s; }
+.slide.active .stagger > *:nth-child(5) { animation-delay: .42s; }
+.slide.active .stagger > *:nth-child(6) { animation-delay: .51s; }
+@keyframes riseIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* ─── Consistent Master Header & Footer (Animated Draw-In) ─── */
+.hd {
+  position: relative; z-index: 2;
+  padding: 25px 52px 15px 58px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  flex-shrink: 0;
+}
+.hd::after {
+  content: ""; position: absolute; left: 9px; right: 0; bottom: 0; height: 1px;
+  background: var(--line); transform: scaleX(0); transform-origin: left;
+  transition: transform .85s var(--ease) .1s;
+}
+.slide.active .hd::after { transform: scaleX(1); }
+.hd-kicker {
+  font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateX(-14px);
+}
+.slide.active .hd-kicker { animation: kickerIn .55s var(--ease) .05s forwards; }
+@keyframes kickerIn { to { opacity: 1; transform: translateX(0); } }
+.hd-kicker::before {
+  content: ""; width: 16px; height: 2px; background: var(--orange);
+  transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease) .18s;
+}
+.slide.active .hd-kicker::before { transform: scaleX(1); }
+.hd-title {
+  font-size: 26px; font-weight: 800; color: var(--navy); letter-spacing: -.022em; line-height: 1.2;
+}
+.hd-brand {
+  display: flex; align-items: center; gap: 9px; flex-shrink: 0; padding-bottom: 2px;
+  opacity: 0; transform: translateX(14px);
+}
+.slide.active .hd-brand { animation: brandIn .55s var(--ease) .16s forwards; }
+@keyframes brandIn { to { opacity: 1; transform: translateX(0); } }
+.hd-brand img { width: 24px; height: 24px; object-fit: contain; }
+.hd-brand b { font-size: 12px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+.hd-brand span { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+.bd {
+  position: relative; z-index: 2; flex: 1;
+  padding: 20px 52px 16px 58px;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 16px;
+  overflow: hidden;
+}
+
+.ft {
+  position: relative; z-index: 2;
+  height: 38px; padding: 0 52px 0 58px; flex-shrink: 0;
+  border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11.2px; color: var(--muted);
+}
+.ft-nav { display: flex; align-items: center; gap: 14px; }
+.ft-nav button {
+  background: none; border: none; padding: 3px 0; cursor: pointer; position: relative;
+  font: 600 10.8px 'Be Vietnam Pro', sans-serif; color: var(--muted); transition: color .2s;
+}
+.ft-nav button:hover { color: var(--navy); }
+.ft-nav button.on { color: var(--navy); font-weight: 800; }
+.ft-nav button.on::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: var(--orange); border-radius: 1px;
+}
+.ft-pg { font: 700 11.5px 'JetBrains Mono', monospace; color: var(--navy); }
+
+/* ─── Unified Split Master for Cover (01) & Closing (18) ─── */
+.split-master { flex: 1; display: grid; grid-template-columns: 435px 1fr; height: 100%; }
+.split-navy {
+  background: var(--navy); color: #fff;
+  padding: 44px 38px 36px 46px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+/* Subtle architectural blueprint lines inside Navy master panel */
+.split-navy::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 90% 80% at 25% 30%, #000 30%, transparent 100%);
+}
+.split-navy::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 9px; height: 0;
+  background: linear-gradient(180deg, var(--orange), var(--gold)); z-index: 3;
+  transition: height .95s var(--ease) .1s;
+}
+.slide.active .split-navy::before { height: 156px; }
+.split-navy > * { position: relative; z-index: 2; }
+
+.navy-glow {
+  position: absolute; right: -120px; bottom: -120px; width: 340px; height: 340px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.28), rgba(29, 78, 216, 0.18) 50%, transparent 72%);
+  animation: breathe 7s ease-in-out infinite alternate; pointer-events: none; z-index: 1 !important;
+}
+@keyframes breathe { to { transform: translate(-28px, -22px) scale(1.22); } }
+.navy-net {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1 !important; opacity: 0.72;
+}
+.logo-halo {
+  animation: logoPulse 3.6s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(234, 88, 12, 0); }
+}
+
+.split-white {
+  background: var(--white); color: var(--text);
+  padding: 42px 52px 34px 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative;
+}
+.accent-rule {
+  width: 68px; height: 4px; background: linear-gradient(90deg, var(--orange), var(--gold));
+  margin: 14px 0 16px; transform: scaleX(0); transform-origin: left;
+  transition: transform .8s var(--ease) .3s;
+}
+.slide.active .accent-rule { transform: scaleX(1); }
+
+.meta-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.meta-tbl tr { opacity: 0; transform: translateX(-14px); }
+.slide.active .meta-tbl tr { animation: metaIn .52s var(--ease) forwards; }
+.slide.active .meta-tbl tr:nth-child(1) { animation-delay: .18s; }
+.slide.active .meta-tbl tr:nth-child(2) { animation-delay: .26s; }
+.slide.active .meta-tbl tr:nth-child(3) { animation-delay: .34s; }
+.slide.active .meta-tbl tr:nth-child(4) { animation-delay: .42s; }
+.slide.active .meta-tbl tr:nth-child(5) { animation-delay: .50s; }
+@keyframes metaIn { to { opacity: 1; transform: translateX(0); } }
+.meta-tbl td {
+  padding: 8.5px 0; font-size: 13.5px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.meta-tbl tr:last-child td { border-bottom: none; }
+.meta-tbl td:first-child { color: #94b6e3; width: 122px; font-weight: 500; }
+.meta-tbl td:last-child { color: #fff; font-weight: 700; }
+
+/* ─── Self-Drawing Architectural Headings & Dividers ─── */
+.sec-h {
+  position: relative; font-size: 15.5px; font-weight: 800; color: var(--navy);
+  padding-bottom: 8px; margin-bottom: 12px;
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.sec-h::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--navy); transform: scaleX(0); transform-origin: left;
+  transition: transform .75s var(--ease) .15s;
+}
+.sec-h.orange::after { background: var(--orange); }
+.sec-h.blue::after { background: var(--blue); }
+.slide.active .sec-h::after { transform: scaleX(1); }
+.sec-h small { font: 600 11px 'JetBrains Mono', monospace; color: var(--muted); }
+
+.cols { display: grid; gap: 26px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+
+.col-div { display: grid; grid-template-columns: 1fr 1fr; }
+.col-div > div:first-child { padding-right: 30px; border-right: 1px solid var(--line); }
+.col-div > div:last-child { padding-left: 30px; }
+
+.zone {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 5px;
+  padding: 13px 16px; transition: border-color .25s, transform .3s var(--ease), box-shadow .3s var(--ease), opacity .45s var(--ease);
+}
+.zone:hover { border-color: var(--line-2); transform: translateY(-3px) !important; box-shadow: 0 10px 22px rgba(7, 19, 40, 0.08); transition-delay: 0s !important; }
+.zone.ln { border-left: 4px solid var(--navy); }
+.zone.lb { border-left: 4px solid var(--blue); }
+.zone.lo { border-left: 4px solid var(--orange); background: var(--orange-tint); border-color: #f4d4be; }
+.cols > .zone { opacity: 0; transform: translateY(18px) scale(0.97); }
+.slide.active .cols > .zone { opacity: 1; transform: translateY(0) scale(1); }
+.slide.active .cols > .zone:nth-child(1) { transition-delay: .10s; }
+.slide.active .cols > .zone:nth-child(2) { transition-delay: .20s; }
+.slide.active .cols > .zone:nth-child(3) { transition-delay: .30s; }
+.slide.active .cols > .zone:nth-child(4) { transition-delay: .40s; }
+
+.note {
+  background: var(--paper); border-left: 3px solid var(--navy);
+  padding: 10px 15px; font-size: 13.3px; color: var(--text-2); line-height: 1.48;
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.note:hover { transform: translateX(3px); }
+.note.orange { background: var(--orange-tint); border-left-color: var(--orange); }
+.note b { color: var(--navy); }
+
+/* Clean Bullets & Editorial Numbered Rows — Individual Cascading Spring Entrance! */
+ul.list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+ul.list li {
+  position: relative; padding-left: 16px;
+  font-size: 14.2px; line-height: 1.5; color: var(--text-2);
+  opacity: 0; transform: translateX(-14px);
+}
+.slide.active ul.list li { animation: bulletSlide .52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide.active ul.list li:nth-child(1) { animation-delay: .14s; }
+.slide.active ul.list li:nth-child(2) { animation-delay: .22s; }
+.slide.active ul.list li:nth-child(3) { animation-delay: .30s; }
+.slide.active ul.list li:nth-child(4) { animation-delay: .38s; }
+.slide.active ul.list li:nth-child(5) { animation-delay: .46s; }
+@keyframes bulletSlide { to { opacity: 1; transform: translateX(0); } }
+ul.list li::before {
+  content: ""; position: absolute; left: 0; top: 8px;
+  width: 6px; height: 6px; background: var(--orange);
+  transform: scale(0);
+}
+.slide.active ul.list li::before { animation: dotSpring .45s cubic-bezier(0.34, 1.56, 0.64, 1) .28s forwards; }
+@keyframes dotSpring { to { transform: scale(1); } }
+ul.list.blue li::before { background: var(--blue); }
+ul.list li b { color: var(--navy); font-weight: 700; }
+
+.num-list { display: flex; flex-direction: column; gap: 9px; position: relative; }
+.num-row {
+  display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start;
+  padding-bottom: 9px; border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .5s var(--ease), transform .5s cubic-bezier(0.22, 1, 0.36, 1), background .22s, box-shadow .22s;
+}
+.slide.active .num-row { opacity: 1; transform: translateY(0); }
+.slide.active .num-row:nth-child(1) { transition-delay: .10s; }
+.slide.active .num-row:nth-child(2) { transition-delay: .18s; }
+.slide.active .num-row:nth-child(3) { transition-delay: .26s; }
+.slide.active .num-row:nth-child(4) { transition-delay: .34s; }
+.slide.active .num-row:nth-child(5) { transition-delay: .42s; }
+.slide.active .num-row:nth-child(6) { transition-delay: .50s; }
+.num-row.ag-item:hover { background: var(--paper); transform: translateX(6px); box-shadow: inset 3px 0 0 var(--orange); transition-delay: 0s !important; }
+.num-row:last-child { border-bottom: none; padding-bottom: 0; }
+.num-k {
+  font: 700 13px 'JetBrains Mono', monospace; color: var(--orange); padding-top: 2px;
+  transform: scale(0.65); opacity: 0;
+}
+.slide.active .num-k { animation: badgePop .48s cubic-bezier(0.34, 1.56, 0.64, 1) .26s forwards; }
+@keyframes badgePop { to { transform: scale(1); opacity: 1; } }
+.num-row b { color: var(--navy); font-size: 14.2px; }
+.num-row p { font-size: 13.2px; color: var(--text-2); line-height: 1.46; margin-top: 2px; }
+
+/* Interactive Hover-Highlight Academic Tables */
+table.t {
+  width: 100%; border-collapse: collapse; font-size: 13px; background: var(--white);
+  border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy);
+}
+table.t th {
+  background: var(--navy); color: #fff; font-weight: 700; text-align: left;
+  padding: 9px 12px; font-size: 12.5px;
+}
+table.t th.em { background: var(--orange); }
+table.t td {
+  padding: 8.5px 12px; border-bottom: 1px solid var(--line);
+  color: var(--text-2); line-height: 1.42; vertical-align: top; transition: background .2s;
+}
+table.t tbody tr { transition: background .2s, box-shadow .2s; }
+.slide.active table.t tbody tr { animation: rowFade .45s var(--ease) both; }
+.slide.active table.t tbody tr:nth-child(1) { animation-delay: .08s; }
+.slide.active table.t tbody tr:nth-child(2) { animation-delay: .12s; }
+.slide.active table.t tbody tr:nth-child(3) { animation-delay: .16s; }
+.slide.active table.t tbody tr:nth-child(4) { animation-delay: .20s; }
+.slide.active table.t tbody tr:nth-child(5) { animation-delay: .24s; }
+.slide.active table.t tbody tr:nth-child(6) { animation-delay: .28s; }
+.slide.active table.t tbody tr:nth-child(7) { animation-delay: .32s; }
+.slide.active table.t tbody tr:nth-child(8) { animation-delay: .36s; }
+@keyframes rowFade { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+table.t tbody tr:nth-child(even) td { background: var(--paper); }
+table.t tbody tr:hover td, table.t tbody tr.row-hi td { background: var(--blue-tint) !important; }
+table.t tbody tr.row-hi td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
+table.t tbody tr:last-child td { border-bottom: none; }
+table.t td.em { background: var(--orange-tint) !important; color: var(--navy); font-weight: 600; }
+table.t td b { color: var(--navy); }
+table.t td.c-ok, .c-ok { color: var(--ok) !important; font-weight: 700; }
+table.t td.c-no, .c-no { color: var(--no) !important; font-weight: 600; }
+table.t tfoot td { background: var(--paper); border-top: 2px solid var(--navy); padding: 8px 12px; font-weight: 700; color: var(--navy); }
+
+/* Clickable Agenda Item Hover */
+.ag-item {
+  cursor: pointer; border-radius: 5px; padding: 7px 12px !important; margin: 0 -12px;
+  transition: background .25s, transform .25s var(--ease), box-shadow .25s;
+}
+.ag-item:hover { background: var(--paper); transform: translateX(5px); box-shadow: inset 3px 0 0 var(--orange); }
+.ag-pg {
+  float: right; font: 700 10.5px 'JetBrains Mono', monospace; color: var(--blue);
+  background: var(--blue-tint); padding: 2px 7px; border-radius: 3px;
+}
+
+/* Inline Score & 8-Week Gantt Bars */
+.score-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 5px; }
+.score-fill { height: 100%; width: 0; border-radius: 3px; transition: width 1s var(--ease) .3s; }
+.slide.active .score-fill { width: var(--sw); }
+
+.gantt-cell { position: relative; height: 14px; background: #eef2f7; border-radius: 3px; overflow: hidden; }
+.gantt-seg {
+  position: absolute; top: 2px; bottom: 2px; left: var(--gl); width: 0; border-radius: 2px;
+  background: var(--gc, var(--navy)); transition: width .8s cubic-bezier(0.22, 1, 0.36, 1) var(--gd, .2s);
+  overflow: hidden;
+}
+.gantt-seg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: translateX(-100%); animation: barGlint 3.2s ease-in-out infinite;
+}
+.slide.active .gantt-seg { width: var(--gw); }
+
+/* Live Synchronized MVC Stage Wave (Slide 7) */
+.mvc-stage {
+  background: #fff; border: 1.5px solid var(--navy); border-radius: 5px; padding: 7px 8px;
+  position: relative; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s;
+}
+.mvc-stage:hover { transform: translateY(-2px); }
+.slide.active .mvc-stage { animation: mvcWave 3.2s ease-in-out var(--md, 0s) infinite; }
+@keyframes mvcWave {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(234,88,12,0); transform: translateY(0); }
+  12% { box-shadow: 0 0 0 3px rgba(234,88,12,0.28), 0 8px 18px rgba(7,19,40,0.12); transform: translateY(-2.5px); }
+  26% { box-shadow: 0 0 0 0 rgba(234,88,12,0); transform: translateY(0); }
+}
+
+/* Animated Live Status Pulse Dot (Slide 15 & 17) */
+.ok-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+  margin-right: 6px; vertical-align: middle; position: relative;
+  box-shadow: 0 0 0 0 rgba(21,128,61,0.55); animation: pulseGreen 2.1s infinite;
+}
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 0 0 rgba(21,128,61,0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(21,128,61,0); }
+  100% { box-shadow: 0 0 0 0 rgba(21,128,61,0); }
+}
+
+/* Before -> After Transformation Strip (Slide 3) */
+.xfer-bar {
+  display: grid; grid-template-columns: 1fr 78px 1.25fr; align-items: center; gap: 14px;
+  background: var(--navy); color: #fff; border-radius: 6px; padding: 12px 20px;
+  position: relative; overflow: hidden;
+}
+.xfer-bar::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(245,158,11,0.12), transparent);
+  animation: barGlint 4.2s ease-in-out infinite; pointer-events: none;
+}
+
+/* Animated Proportional Stacked Bar (Slide 8) */
+.stack-bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; gap: 2px; background: var(--paper); }
+.stack-seg {
+  height: 100%; width: 0; cursor: pointer; position: relative; overflow: hidden;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1) var(--sd, .2s), filter .2s;
+}
+.stack-seg:hover { filter: brightness(1.15); }
+.slide.active .stack-seg { width: var(--w); }
+
+/* Clean Light-Theme Interactive Code Listing + Line Cascade & Active Step Timer */
+.code-frame {
+  border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden;
+  display: flex; flex-direction: column; background: var(--paper); position: relative;
+}
+.code-head {
+  background: var(--navy); color: #fff; padding: 9px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.code-head span { font: 600 11.5px 'JetBrains Mono', monospace; color: #cbd5e1; }
+.code-tabs { display: flex; gap: 5px; }
+.code-tab {
+  padding: 4px 9px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08); color: #e2e8f0; position: relative; overflow: hidden;
+  font: 600 11px 'Be Vietnam Pro', sans-serif; cursor: pointer; transition: .2s;
+}
+.code-tab:hover { background: rgba(255,255,255,0.18); color: #fff; }
+.code-tab.on { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 3px 10px rgba(234,88,12,0.4); }
+.code-prog { height: 2px; background: rgba(234,88,12,0.15); overflow: hidden; }
+.code-prog-in { height: 100%; width: 0; background: linear-gradient(90deg, var(--orange), var(--gold)); }
+.code-prog-in.run { animation: stepRun 2.8s linear infinite; }
+@keyframes stepRun { from { width: 0%; } to { width: 100%; } }
+.code {
+  background: var(--paper); border: 1px solid var(--line-2); border-left: 4px solid var(--navy);
+  border-radius: 4px; padding: 12px 14px;
+  font: 500 12px/1.64 'JetBrains Mono', monospace; font-variant-ligatures: none; color: var(--navy);
+}
+.code-frame .code { border: none; border-radius: 0; flex: 1; padding: 13px 14px; }
+.code > div {
+  white-space: pre; padding: 1px 6px; border-radius: 3px;
+  transition: background .28s, box-shadow .28s, transform .28s;
+  opacity: 0; transform: translateX(-8px);
+}
+.slide.active .code > div { animation: codeIn .36s var(--ease) forwards; }
+.slide.active .code > div:nth-child(1)  { animation-delay: .06s; }
+.slide.active .code > div:nth-child(2)  { animation-delay: .10s; }
+.slide.active .code > div:nth-child(3)  { animation-delay: .14s; }
+.slide.active .code > div:nth-child(4)  { animation-delay: .18s; }
+.slide.active .code > div:nth-child(5)  { animation-delay: .22s; }
+.slide.active .code > div:nth-child(6)  { animation-delay: .26s; }
+.slide.active .code > div:nth-child(7)  { animation-delay: .30s; }
+.slide.active .code > div:nth-child(8)  { animation-delay: .34s; }
+.slide.active .code > div:nth-child(9)  { animation-delay: .38s; }
+.slide.active .code > div:nth-child(10) { animation-delay: .42s; }
+.slide.active .code > div:nth-child(11) { animation-delay: .46s; }
+.slide.active .code > div:nth-child(12) { animation-delay: .50s; }
+.slide.active .code > div:nth-child(13) { animation-delay: .54s; }
+.slide.active .code > div:nth-child(14) { animation-delay: .58s; }
+.slide.active .code > div:nth-child(15) { animation-delay: .62s; }
+.slide.active .code > div:nth-child(16) { animation-delay: .66s; }
+@keyframes codeIn { to { opacity: 1; transform: translateX(0); } }
+.code > div.hl-line { background: #ffedd5; box-shadow: inset 3px 0 0 var(--orange); transform: translateX(3px) !important; }
+.code > div.hl-err { background: #fee2e2; box-shadow: inset 3px 0 0 var(--no); transform: translateX(3px) !important; }
+.code > div.hl-ok { background: #dcfce7; box-shadow: inset 3px 0 0 var(--ok); transform: translateX(3px) !important; }
+.code .cm { color: #64748b; font-style: italic; }
+.code .kw { color: var(--orange); font-weight: 700; }
+.code .fn { color: var(--blue); font-weight: 600; }
+.code .st { color: #15803d; }
+
+/* Interactive Phase Switcher Tabs (Slide 10 & 11) */
+.step-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.step-btn {
+  padding: 5px 11px; border-radius: 4px; border: 1px solid var(--line-2);
+  background: var(--white); color: var(--text-2);
+  font: 600 11.5px 'Be Vietnam Pro', sans-serif; cursor: pointer; transition: .2s;
+}
+.step-btn:hover { border-color: var(--navy); color: var(--navy); }
+.step-btn.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.step-btn.on-or { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+/* Live Capacity Bar (Slide 10) */
+.cap-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 11px 14px; }
+.cap-track { height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 7px 0; }
+.cap-bar { height: 100%; width: 95%; background: var(--orange); transition: width .55s var(--ease), background .35s; }
+
+/* Interactive Live QR Boarding Pass (Slide 11) */
+.qr-demo {
+  background: var(--white); border: 1.5px solid var(--navy); border-radius: 6px;
+  padding: 13px 16px; display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center;
+}
+.qr-box {
+  width: 104px; height: 104px; padding: 6px; border: 1px solid var(--line-2);
+  position: relative; overflow: hidden; background: #fff;
+}
+.qr-grid { display: grid; grid-template-columns: repeat(13, 1fr); width: 100%; height: 100%; }
+.qr-grid s { background: var(--navy); opacity: 0; transform: scale(0.4); }
+.slide.active .qr-grid s { animation: qrBit .32s var(--ease) var(--qd, 0s) forwards; }
+@keyframes qrBit { to { opacity: 1; transform: scale(1); } }
+.qr-grid s.w { background: transparent; }
+.qr-laser {
+  position: absolute; left: 0; right: 0; height: 2px; background: var(--orange);
+  box-shadow: 0 0 10px 2px rgba(234,88,12,0.85), 0 8px 18px 4px rgba(234,88,12,0.22);
+  animation: qrSweep 2.1s ease-in-out infinite alternate; z-index: 3;
+}
+@keyframes qrSweep { from { top: 4px; } to { top: calc(100% - 6px); } }
+.qr-res {
+  margin-top: 8px; padding: 6px 10px; border-radius: 4px; font: 600 11.8px 'JetBrains Mono', monospace;
+  background: var(--ok-tint); color: var(--ok); border-left: 3px solid var(--ok); transition: .25s;
+}
+.qr-res.err { background: var(--no-tint); color: var(--no); border-left-color: var(--no); }
+.qr-box.flash-ok { animation: qrFlashOk .5s ease-out; border-color: var(--ok); }
+.qr-box.flash-err { animation: qrFlashErr .5s ease-out; border-color: var(--no); }
+@keyframes qrFlashOk { 0% { box-shadow: 0 0 0 0 rgba(21,128,61,0.55); } 100% { box-shadow: 0 0 0 16px rgba(21,128,61,0); } }
+@keyframes qrFlashErr { 0% { box-shadow: 0 0 0 0 rgba(185,28,28,0.55); } 100% { box-shadow: 0 0 0 16px rgba(185,28,28,0); } }
+
+/* Interactive Blueprint ERD (Radial Pop + Self-Drawing + Hover Subgraph Isolation!) */
+.erd {
+  position: relative; flex: 1; background-color: var(--paper);
+  background-image: radial-gradient(rgba(7, 19, 40, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+}
+.erd svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.erd-path {
+  fill: none; stroke: var(--navy); stroke-width: 1.5;
+  stroke-dasharray: 520; stroke-dashoffset: 520;
+  animation: erdDraw 1.05s var(--ease) var(--ed, .18s) forwards;
+  transition: opacity .3s, stroke .3s, stroke-width .3s;
+}
+.erd-edge.hi .erd-path { stroke: var(--orange); stroke-width: 2.3; }
+@keyframes erdDraw { from { stroke-dashoffset: 520; } to { stroke-dashoffset: 0; } }
+.ent {
+  position: absolute; background: var(--white); border: 1.5px solid var(--navy); border-radius: 4px;
+  font: 400 11px 'JetBrains Mono', monospace; overflow: hidden; cursor: pointer;
+  opacity: 0; transform: scale(0.88) translateY(10px);
+  transition: opacity .52s var(--ease) var(--ep, .05s), transform .58s cubic-bezier(0.22, 1, 0.36, 1) var(--ep, .05s), box-shadow .3s, border-color .3s;
+}
+.slide.active .ent { opacity: 1; transform: scale(1) translateY(0); }
+.ent.main { border-color: var(--orange); }
+.slide.active .erd.focus .ent { opacity: 0.22; transition-delay: 0s; }
+.slide.active .erd.focus .ent.lit {
+  opacity: 1; transform: translateY(-3px) scale(1.02); transition-delay: 0s;
+  box-shadow: 0 12px 28px rgba(7, 19, 40, 0.16);
+}
+.ent h4 {
+  background: var(--navy); color: #fff; padding: 5px 9px; font-size: 11.8px; font-weight: 700;
+  display: flex; justify-content: space-between;
+}
+.ent.main h4 { background: var(--orange); }
+.ent div { padding: 6px 9px; line-height: 1.46; color: var(--text-2); }
+.pk { color: var(--orange); font-weight: 700; }
+.fk { color: var(--blue); font-weight: 700; }
+.uq { color: var(--navy); font-weight: 700; text-decoration: underline; }
+.rel-n {
+  position: absolute; transform: translate(-50%, -50%) scale(0); z-index: 4;
+  background: var(--white); border: 1px solid var(--navy); color: var(--navy);
+  font: 700 10px 'JetBrains Mono', monospace; padding: 0 4px; transition: opacity .3s;
+  animation: relBounce .42s cubic-bezier(0.34, 1.56, 0.64, 1) var(--rd, .55s) forwards;
+}
+@keyframes relBounce { to { transform: translate(-50%, -50%) scale(1); } }
+
+/* Interactive Zoomable Screenshot Figure + Diagonal Glass Sheen Sweep */
+.fig {
+  border: 1px solid var(--line-2); border-radius: 5px; overflow: hidden; background: var(--white);
+  position: relative; cursor: zoom-in;
+  box-shadow: 0 10px 28px rgba(7, 19, 40, 0.08);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.fig::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -80%; width: 55%;
+  background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.42) 50%, transparent 80%);
+  transform: skewX(-18deg); pointer-events: none; z-index: 3;
+}
+.slide.active .fig::after { animation: figSheen 1.25s var(--ease) .45s forwards; }
+.fig:hover::after { animation: figSheen .85s var(--ease) forwards; }
+@keyframes figSheen { from { left: -80%; } to { left: 140%; } }
+.fig:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(7, 19, 40, 0.16); }
+.fig img { display: block; width: 100%; transform: scale(1.06); transition: transform .9s var(--ease); }
+.slide.active .fig img { transform: scale(1); }
+.fig figcaption {
+  padding: 7px 12px; font-size: 12px; color: var(--navy); font-weight: 700;
+  background: var(--paper); border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; position: relative; z-index: 2;
+}
+.fig figcaption span { color: var(--muted); font-weight: 500; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+/* Economist-Style Editorial Trend Chart (Slide 13 — Animated Re-Drawable Curve + Live Pulse Dot) */
+.chart-svg { width: 100%; height: 118px; display: block; overflow: visible; }
+.ch-line {
+  fill: none; stroke: var(--orange); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 640; stroke-dashoffset: 640;
+}
+.slide.active .ch-line { animation: drawCurve 1.25s var(--ease) .18s forwards; }
+@keyframes drawCurve { from { stroke-dashoffset: 640; } to { stroke-dashoffset: 0; } }
+.ch-area { opacity: 0; }
+.slide.active .ch-area { animation: areaFade .9s ease .42s forwards; }
+@keyframes areaFade { to { opacity: 1; } }
+.ch-ring { fill: none; stroke: #ea580c; stroke-width: 1.8; transform-box: fill-box; transform-origin: center; animation: chartPing 2s ease-out infinite; }
+@keyframes chartPing { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(3); opacity: 0; } }
+
+/* Editorial Odometer KPI Strip (direct child > span fixes nested counter span bug!) */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--navy); border-bottom: 1px solid var(--line);
+  padding: 13px 0; background: var(--paper); position: relative;
+}
+.stat-strip::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--ok), var(--blue), var(--orange));
+  transition: width 1.1s var(--ease) .25s;
+}
+.slide.active .stat-strip::after { width: 100%; }
+.stat-cell { padding: 0 20px; border-right: 1px solid var(--line); }
+.stat-cell:last-child { border-right: none; }
+.stat-cell b { display: block; font: 800 30px/1.08 'JetBrains Mono', monospace; color: var(--navy); }
+.stat-cell b.or { color: var(--orange); }
+.stat-cell b.bl { color: var(--blue); }
+.stat-cell b.ok { color: var(--ok); }
+.stat-cell > span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+/* Evolution Roadmap Strip (Slide 17) */
+.roadmap-bar {
+  position: relative; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 6px; padding: 14px 20px;
+}
+.roadmap-track {
+  position: absolute; left: 40px; right: 40px; top: 27px; height: 2px; background: var(--line);
+}
+.roadmap-fill {
+  height: 100%; width: 0; background: linear-gradient(90deg, var(--navy), var(--blue), var(--orange));
+  transition: width 1.1s var(--ease) .3s;
+}
+.slide.active .roadmap-fill { width: 100%; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; z-index: 2; }
+.rm-node { display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(12px); }
+.slide.active .rm-node { animation: rmRise .52s var(--ease) forwards; }
+@keyframes rmRise { to { opacity: 1; transform: translateY(0); } }
+.slide.active .rm-node:nth-child(1) { animation-delay: .30s; }
+.slide.active .rm-node:nth-child(2) { animation-delay: .52s; }
+.slide.active .rm-node:nth-child(3) { animation-delay: .74s; }
+.slide.active .rm-node:nth-child(4) { animation-delay: .96s; }
+.rm-dot {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 10px 'JetBrains Mono', monospace; color: #fff; background: var(--navy);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.rm-dot.now { background: var(--ok); animation: pulseGreen 2.2s infinite; }
+.rm-dot.or { background: var(--orange); }
+.rm-dot.bl { background: var(--blue); }
+
+/* Spring Zoom-In for Lightbox & Overview Modal */
+.lb-modal.open > div, .ov.open .ov-box { animation: modalPop .34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes modalPop { from { opacity: 0; transform: scale(0.93) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* Self-Drawing Checkmark */
+.chk-svg path { stroke-dasharray: 28; stroke-dashoffset: 28; transition: stroke-dashoffset .65s var(--ease) var(--cd, .3s); }
+.slide.active .chk-svg path { stroke-dashoffset: 0; }
+
+/* Lightbox Screenshot Zoom Modal */
+.lb-modal {
+  position: fixed; inset: 0; z-index: 95; background: rgba(7, 19, 40, 0.92);
+  backdrop-filter: blur(8px); display: none; place-items: center; padding: 34px; cursor: zoom-out;
+}
+.lb-modal.open { display: grid; }
+.lb-modal img { max-width: 90vw; max-height: 80vh; border-radius: 8px; box-shadow: 0 30px 90px #000; border: 2px solid rgba(255,255,255,0.2); display: block; margin: 0 auto; }
+.lb-cap {
+  margin-top: 12px; color: #e2e8f0; font: 600 13.5px 'Be Vietnam Pro', sans-serif;
+  text-align: center; letter-spacing: .01em;
+}
+
+/* Presenter Laser Pointer (Toggle with L key) */
+.laser-dot {
+  position: fixed; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 0 4px rgba(234,88,12,0.28), 0 0 18px 4px rgba(234,88,12,0.85);
+  pointer-events: none; z-index: 100; display: none;
+}
+body.laser-on { cursor: none; }
+body.laser-on .laser-dot { display: block; }
+
+/* Quiet Top-Right Presenter Controls (invisible at rest so white corners stay spotless) */
+.ctrl {
+  position: fixed; right: 12px; top: 8px; z-index: 70;
+  display: flex; gap: 4px; background: rgba(7, 19, 40, 0.94);
+  padding: 5px 7px; border-radius: 6px; opacity: 0; transition: opacity .25s;
+}
+.ctrl:hover { opacity: 1; }
+.ctrl button {
+  background: transparent; border: none; color: #fff; cursor: pointer;
+  padding: 4px 8px; font: 600 11.5px 'JetBrains Mono', monospace; border-radius: 4px;
+}
+.ctrl button:hover { background: var(--orange); }
+
+/* Slide Index Modal (Press G) */
+.ov {
+  position: fixed; inset: 0; z-index: 90; background: rgba(7, 19, 40, 0.88);
+  backdrop-filter: blur(8px); display: none; place-items: center; padding: 32px;
+}
+.ov.open { display: grid; }
+.ov-box { width: min(1080px, 94vw); background: #fff; border-radius: 8px; padding: 24px 28px; }
+.ov-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 16px; }
+.ov-btn {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+  padding: 10px 11px; text-align: left; cursor: pointer; color: var(--navy); transition: .2s;
+}
+.ov-btn:hover, .ov-btn.cur { border-color: var(--orange); background: var(--orange-tint); }
+.ov-btn small { display: block; font: 700 10px 'JetBrains Mono', monospace; color: var(--orange); margin-bottom: 3px; }
+.ov-btn b { font-size: 12px; line-height: 1.3; display: block; }
+
+@media print {
+  html, body { overflow: visible; height: auto; background: #fff; }
+  .stage { position: static; display: block; }
+  .deck { width: 1280px; height: auto; box-shadow: none; transform: none !important; }
+  .slide { position: relative; width: 1280px; height: 720px; opacity: 1 !important; visibility: visible !important; transform: none !important; page-break-after: always; }
+  .stagger > *, .m-in, .wm, ul.list li, .num-row, .num-k, .ent, .rel-n, .code > div, .meta-tbl tr, .cols > .zone, .rm-node, .hd-kicker, .hd-brand, .qr-grid s { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .navy-net { display: none !important; }
+  .ctrl, .ov, .lb-modal, .laser-dot, .prog-bar, .tr-blade, .tr-ring, .fx-toast { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="laser-dot" id="laserDot"></div>
+<div class="fx-toast" id="fxToast"></div>
+
+<div class="stage">
+  <div class="deck" id="deck" data-fx="blade">
+    <div class="prog-bar" id="progBar"></div>
+    <div class="tr-blade" id="trBlade"><div class="tr-stamp"><small id="trChTag"></small><b id="trChTitle"></b><i></i></div></div>
+    <div class="tr-ring" id="trRing"></div>
+
+    <!-- ================= SLIDE 01: COVER ================= -->
+    <section class="slide active" data-title="Trang bìa đề tài">
+      <div class="split-master">
+        <div class="split-navy">
+          <canvas class="navy-net"></canvas>
+          <div class="navy-glow"></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+              <img class="logo-halo" src="../images/logo_chinh_csn-transparent.png" alt="Logo" style="width:48px;height:48px;object-fit:contain;background:rgba(255,255,255,.1);padding:5px;border-radius:8px;border:1px solid rgba(255,255,255,.16)" onerror="this.style.display='none'">
+              <div>
+                <div style="font-size:11px;color:#93b4e0;font-weight:700;letter-spacing:.06em">TRƯỜNG ĐẠI HỌC TRÀ VINH</div>
+                <div style="font-size:14px;font-weight:800;margin-top:2px">KHOA CÔNG NGHỆ THÔNG TIN</div>
+              </div>
+            </div>
+            <div style="font:600 11px 'JetBrains Mono',monospace;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase">
+              Trường Kỹ thuật và Công nghệ · ISO 9001:2015
+            </div>
+            <div style="width:44px;height:3px;background:var(--orange);margin:14px 0 22px"></div>
+
+            <table class="meta-tbl">
+              <tr><td>Sinh viên</td><td>Nguyễn Thống Nhứt</td></tr>
+              <tr><td>MSSV</td><td class="mono">110124142</td></tr>
+              <tr><td>Lớp</td><td class="mono">DA24TTD</td></tr>
+              <tr><td>GV hướng dẫn</td><td>TS. Nguyễn Nhứt Lam</td></tr>
+              <tr><td>Thời gian</td><td>12/10 – 06/12/2026</td></tr>
+            </table>
+          </div>
+
+          <div style="font-size:12px;color:#93b4e0;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;display:flex;justify-content:space-between">
+            <span>Vĩnh Long, năm 2026</span>
+            <span class="mono" style="color:#f59e0b">SEMINARHUB</span>
+          </div>
+        </div>
+
+        <div class="split-white stagger">
+          <div>
+            <div style="font:700 12px 'JetBrains Mono',monospace;color:var(--orange);letter-spacing:.1em;text-transform:uppercase">
+              Báo cáo Thực tập Đồ án Cơ sở ngành
+            </div>
+            <h1 data-mask style="font-size:38px;font-weight:900;color:var(--navy);line-height:1.16;letter-spacing:-.028em;margin-top:10px">
+              Xây dựng Website Quản lý và Đăng ký Seminar Học thuật
+            </h1>
+            <div class="accent-rule"></div>
+            <p style="font-size:14.8px;color:var(--text-2);line-height:1.58">
+              Hệ thống <b>SeminarHub</b> phát triển trên nền tảng <b>Laravel 13.38 (PHP 8.3.33)</b> và <b>MySQL 8.4.3</b> — số hóa trọn vẹn quy trình thông báo, đăng ký chống quá tải, điểm danh mã QR, tích lũy điểm rèn luyện và xuất báo cáo chuẩn Excel.
+            </p>
+          </div>
+
+          <figure class="fig js-tilt" onclick="openZoom('img/home.jpg', 'Giao diện Trang chủ SeminarHub — Spotlight đếm ngược & số liệu thực từ MySQL (GET /)')" style="margin:10px 0">
+            <img src="img/home.jpg" alt="Trang chủ SeminarHub" style="max-height:275px;object-fit:cover;object-position:top">
+            <figcaption>Giao diện Trang chủ thực tế của SeminarHub (nhấn để phóng to) <span>Laravel 13 · MySQL 8.4 · Bootstrap 5.3</span></figcaption>
+          </figure>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--navy);padding-top:12px">
+            <div><b class="mono" style="font-size:20px;color:var(--navy)"><span data-count="7">0</span> Bảng</b><div style="font-size:11.5px;color:var(--muted)">CSDL chuẩn 3NF</div></div>
+            <div><b class="mono" style="font-size:20px;color:var(--blue)"><span data-count="58">0</span> Routes</b><div style="font-size:11.5px;color:var(--muted)">4 tác nhân · 15 UC</div></div>
+            <div><b class="mono" style="font-size:20px;color:var(--orange)"><span data-count="38">0</span> / 38</b><div style="font-size:11.5px;color:var(--muted)">PHPUnit (191 ktra)</div></div>
+            <div><b class="mono" style="font-size:20px;color:var(--navy)"><span data-count="100">0</span>%</b><div style="font-size:11.5px;color:var(--muted)">Đúng tiến độ 8 tuần</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 02: AGENDA ================= -->
+    <section class="slide content" data-title="Nội dung trình bày">
+      <div class="wm">00</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Cấu trúc báo cáo</div>
+          <div class="hd-title" data-mask>Nội dung trình bày gồm 5 chương</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="col-div" style="flex:1">
+          <div class="num-list" style="justify-content:space-between">
+            <div class="num-row ag-item" onclick="go(2)"><div class="num-k">01</div><div><span class="ag-pg">Slide 03–05</span><b>Mở đầu &amp; Chương 1: Tổng quan đề tài</b><p>Lý do chọn đề tài, hiện trạng thủ công tại Khoa, 3 mục tiêu, phạm vi nghiên cứu; khảo sát so sánh Google Forms, Eventbrite, Luma; tổng quan SeminarHub và kế hoạch 8 tuần.</p></div></div>
+            <div class="num-row ag-item" onclick="go(5)"><div class="num-k">02</div><div><span class="ag-pg">Slide 06–07</span><b>Chương 2: Cơ sở lý thuyết</b><p>Quy trình phát triển lặp tăng trưởng &amp; chuẩn PSR-12, kiến trúc MVC trên Laravel 13.38 (PHP 8.3.33), Eloquent phòng lỗi N+1, chuẩn hóa MySQL 3NF, khóa dòng InnoDB và bảo mật OWASP Top 10.</p></div></div>
+            <div class="num-row ag-item" onclick="go(7)"><div class="num-k">03</div><div><span class="ag-pg">Slide 08–09</span><b>Chương 3: Phân tích &amp; Thiết kế hệ thống</b><p>Đặc tả 4 tác nhân, ma trận phân quyền, 15 Use Case (UC01–UC15), phân nhóm 58 định tuyến (Routes) theo Middleware và sơ đồ thực thể kết hợp ERD 7 bảng.</p></div></div>
+          </div>
+          <div class="num-list" style="justify-content:space-between">
+            <div class="num-row ag-item" onclick="go(9)"><div class="num-k">04</div><div><span class="ag-pg">Slide 10–14</span><b>Chương 3 (tiếp): Hiện thực hóa &amp; Giao diện</b><p>Thuật toán đăng ký khóa dòng (<span class="mono">lockForUpdate</span>), tự đôn hàng chờ FIFO, điểm danh QR chống chéo buổi, giao diện Người dùng &amp; Ban tổ chức, xuất CSV 3 cấp và 8 tính năng mở rộng.</p></div></div>
+            <div class="num-row ag-item" onclick="go(14)"><div class="num-k">05</div><div><span class="ag-pg">Slide 15–16</span><b>Chương 4: Kiểm thử phần mềm</b><p>Kết quả 38/38 ca kiểm thử tự động PHPUnit 12.5.40 (191 assertions), 5/5 luồng kiểm thử thực nghiệm trên Chrome + MySQL 8.4.3 và bảng tổng hợp 6 nhóm lỗi phát hiện – khắc phục.</p></div></div>
+            <div class="num-row ag-item" onclick="go(16)"><div class="num-k">06</div><div><span class="ag-pg">Slide 17–18</span><b>Chương 5: Kết luận &amp; Hướng phát triển</b><p>Đối chiếu kết quả hoàn thành 100% kế hoạch 8 tuần và 4 hướng mở rộng: SSO <span class="mono">@st.tvu.edu.vn</span>, SMTP &amp; Zalo/Telegram, PWA điểm danh ngoại tuyến và mã QR xác thực trên PDF.</p></div></div>
+          </div>
+        </div>
+        <div class="note" style="padding:9px 14px;font-size:12.6px"><b>Điều hướng nhanh:</b> Nhấn trực tiếp vào bất kỳ mục nào ở trên hoặc dùng thanh chương ở chân trang (phím <span class="mono">G</span> mở toàn bộ 18 slide · phím <span class="mono">L</span> bật bút Laser).</div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">02 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 03: PROBLEM & OBJECTIVES ================= -->
+    <section class="slide content" data-title="Đặt vấn đề & Mục tiêu">
+      <div class="wm">01</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Mở đầu &amp; Chương 1 · Đặt vấn đề</div>
+          <div class="hd-title" data-mask>Hiện trạng quản lý seminar thủ công &amp; Mục tiêu đề tài</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="col-div" style="flex:1">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="sec-h orange">Thực trạng công tác tổ chức thủ công <small>4 bất cập chính</small></div>
+            <ul class="list">
+              <li><b>Thông báo phân mảnh:</b> Đăng tải rời rạc trên nhóm Zalo, Facebook, email theo mẫu không thống nhất khiến sinh viên khó theo dõi lịch trình tổng thể và dễ bỏ lỡ chuyên đề phù hợp.</li>
+              <li><b>Biểu mẫu Google Form độc lập:</b> Khó tự động dừng nhận đăng ký chính xác khi hết sức chứa, dễ trùng thông tin và thiếu cơ chế lọc sinh viên theo khóa/lớp (MSSV).</li>
+              <li><b>Không có danh sách chờ (Waitlist):</b> Khi sinh viên hủy sát giờ, chỗ trống bị bỏ phí trong khi người có nhu cầu không đăng ký thay thế được.</li>
+              <li><b>Điểm danh giấy &amp; tổng hợp ĐRL thủ công:</b> Ban tổ chức phải nhập tay phiếu ký tên giấy rồi ghép thủ công với danh sách đăng ký để tổng hợp điểm rèn luyện cuối kỳ.</li>
+            </ul>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="sec-h blue">Mục tiêu &amp; Phương pháp nghiên cứu <small>3 mục tiêu cụ thể</small></div>
+            <ul class="list blue">
+              <li><b>Mục tiêu 1 – Quản trị tập trung:</b> Cho phép Ban tổ chức tạo lập, cập nhật, phân loại chủ đề, gắn diễn giả, tài liệu, sức chứa, ĐRL và điều kiện khóa học cho toàn bộ seminar.</li>
+              <li><b>Mục tiêu 2 – Đăng ký trực tuyến thuận tiện:</b> Giao diện thân thiện cho sinh viên, giảng viên tìm kiếm, lọc theo nhiều tiêu chí, đăng ký 1 chạm và nhận vé điện tử QR.</li>
+              <li><b>Mục tiêu 3 – Điểm danh nhanh &amp; Báo cáo chuẩn Excel:</b> Điểm danh trực tiếp bằng mã QR hoặc MSSV tại hội trường, thống kê theo khoảng thời gian và xuất CSV 3 cấp chuẩn UTF-8 BOM.</li>
+            </ul>
+            <div class="note" style="margin-top:auto"><b>Phương pháp:</b> Khảo sát thực tế → Phân tích thiết kế (Use Case, Sequence, State, ERD) → Lập trình lặp tăng trưởng song song kiểm thử PHPUnit &amp; Chrome + MySQL.</div>
+          </div>
+        </div>
+
+        <!-- Executive Before -> After Transformation Strip -->
+        <div class="xfer-bar">
+          <div>
+            <div class="mono" style="font-size:10px;color:#93b4e0;letter-spacing:.08em">TRƯỚC ĐÂY · THỦ CÔNG</div>
+            <div style="font-size:12.8px;color:#e2e8f0;margin-top:3px">Zalo/Facebook phân mảnh · Google Form dễ quá chỗ · Điểm danh giấy · Ghép ĐRL tay</div>
+          </div>
+          <div style="display:grid;place-items:center">
+            <svg width="74" height="24" viewBox="0 0 74 24" style="overflow:visible">
+              <line x1="2" y1="12" x2="64" y2="12" stroke="rgba(245,158,11,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+              <path d="M58 6L66 12L58 18" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle r="3.5" fill="#ea580c"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 2 12 L 62 12"/></circle>
+              <circle r="2.5" fill="#f59e0b" opacity="0.8"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M 2 12 L 62 12"/></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="mono" style="font-size:10px;color:#f59e0b;letter-spacing:.08em">SEMINARHUB · KHOA CNTT – TVU</div>
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-top:3px">1 Cổng tập trung · Khóa dòng InnoDB &amp; Waitlist FIFO · Quét QR trực tiếp · Xuất CSV 3 cấp</div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">03 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 04: SURVEY (TABLE 1.2) ================= -->
+    <section class="slide content" data-title="Khảo sát hệ thống tương tự">
+      <div class="wm">01</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 1 · Khảo sát hệ thống tương tự (Bảng 1.2)</div>
+          <div class="hd-title" data-mask>Đối chiếu các nền tảng quản lý sự kiện với yêu cầu tại Khoa</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <table class="t">
+          <thead>
+            <tr>
+              <th style="width:19%">Tiêu chí so sánh</th>
+              <th style="width:19%">Google Forms + Sheets</th>
+              <th style="width:17%">Eventbrite</th>
+              <th style="width:17%">Luma (lu.ma)</th>
+              <th class="em" style="width:28%">SeminarHub (Đề xuất)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Chi phí &amp; Chủ quyền dữ liệu</b></td><td>Miễn phí; lưu trên Google Drive cá nhân</td><td>Nền tảng thương mại, tính phí theo vé</td><td class="c-no">SaaS đóng, máy chủ nước ngoài</td><td class="em">Mã nguồn mở nội bộ, CSDL MySQL do Khoa tự chủ hoàn toàn</td></tr>
+            <tr><td><b>Quản lý MSSV &amp; Khóa/lớp</b></td><td class="c-no">Nhập tay tự do, dễ sai định dạng</td><td class="c-no">Không hỗ trợ</td><td class="c-no">Không hỗ trợ</td><td class="em">Chuẩn hóa <span class="mono">student_code</span>, tự lọc theo tiền tố <span class="mono">target_cohort</span></td></tr>
+            <tr><td><b>Vé QR &amp; Điểm danh tại chỗ</b></td><td class="c-no">Không có sẵn</td><td class="c-ok">Có (ứng dụng riêng)</td><td class="c-ok">Có hỗ trợ</td><td class="em">Tích hợp trực tiếp trên web (<span class="mono">qrcode.min.js</span> + <span class="mono">html5-qrcode</span>)</td></tr>
+            <tr><td><b>Danh sách chờ &amp; Phê duyệt</b></td><td class="c-no">Không hỗ trợ</td><td>Hạn chế ở gói trả phí</td><td class="c-ok">Có hỗ trợ</td><td class="em">Tự động đôn FIFO theo thời gian &amp; hỗ trợ duyệt tay</td></tr>
+            <tr><td><b>Tích lũy ĐRL &amp; Chứng nhận</b></td><td class="c-no">Phải làm thủ công</td><td class="c-no">Không hỗ trợ</td><td class="c-no">Không hỗ trợ</td><td class="em">Tự động cộng ĐRL sau điểm danh &amp; cấp Giấy chứng nhận</td></tr>
+            <tr><td><b>Báo cáo CSV chuẩn Excel</b></td><td>Xuất thủ công từng form</td><td>Rời rạc theo sự kiện</td><td>Theo từng sự kiện</td><td class="em">Xuất 3 cấp (từng buổi, tổng hợp seminar, tổng hợp SV &amp; ĐRL) kèm UTF-8 BOM</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Mức đáp ứng nghiệp vụ Khoa</td>
+              <td><span class="mono" style="color:var(--muted)"><span data-count="1">0</span> / 6 tiêu chí</span><div class="score-bar"><div class="score-fill" style="--sw:17%;background:#94a3b8"></div></div></td>
+              <td><span class="mono" style="color:var(--muted)"><span data-count="1">0</span> / 6 tiêu chí</span><div class="score-bar"><div class="score-fill" style="--sw:17%;background:#94a3b8"></div></div></td>
+              <td><span class="mono" style="color:var(--blue)"><span data-count="2">0</span> / 6 tiêu chí</span><div class="score-bar"><div class="score-fill" style="--sw:33%;background:#1d4ed8"></div></div></td>
+              <td class="em"><span class="mono" style="color:var(--orange)"><span data-count="6">0</span> / 6 · Đáp ứng <span data-count="100">0</span>%</span><div class="score-bar"><div class="score-fill" style="--sw:100%;background:linear-gradient(90deg,var(--orange),var(--gold))"></div></div></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="note orange" style="margin-top:auto">
+          <b>Kết luận khảo sát:</b> Các nền tảng thương mại thiếu nghiệp vụ đặc thù đại học (MSSV, giới hạn khóa học, giờ vào/ra, điểm rèn luyện, phiếu ký tên hành chính). Tự xây dựng <b>SeminarHub</b> bằng Laravel + MySQL đáp ứng trọn vẹn bài toán thực tế.
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">04 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 05: OVERVIEW & 8-WEEK PLAN ================= -->
+    <section class="slide content" data-title="Tổng quan & Kế hoạch 8 tuần">
+      <div class="wm">01</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 1 · Tổng quan hệ thống &amp; Tiến độ (Bảng 1.3)</div>
+          <div class="hd-title" data-mask>Quy trình vận hành 3 giai đoạn &amp; Kế hoạch thực hiện 8 tuần</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="cols c3" style="gap:16px">
+          <div class="zone ln" style="padding:11px 14px">
+            <div style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:3px">1. Giai đoạn chuẩn bị</div>
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.44">Đăng bài kèm chủ đề, diễn giả, tiểu sử, lịch trình, ảnh bìa, tài liệu, sức chứa, ĐRL và đối tượng khóa học.</p>
+          </div>
+          <div class="zone lb" style="padding:11px 14px">
+            <div style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:3px">2. Tiếp nhận đăng ký</div>
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.44">Lọc đa tiêu chí, đăng ký khóa dòng chống vượt chỗ, gửi email xác nhận + vé QR và nhắc lịch tự động -24h.</p>
+          </div>
+          <div class="zone lo" style="padding:11px 14px">
+            <div style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:3px">3. Tổ chức &amp; Điểm danh</div>
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.44">Quét QR bằng camera web hoặc nhập MSSV, ghi giờ vào/ra, mẫu in giấy dự phòng &amp; thống kê báo cáo CSV.</p>
+          </div>
+        </div>
+
+        <table class="t" style="font-size:12.1px">
+          <thead>
+            <tr><th style="width:6%">Tuần</th><th style="width:13%">Thời gian</th><th style="width:15%">Tiến độ (T1 → T8)</th><th style="width:39%">Nội dung công việc thực hiện</th><th style="width:27%">Sản phẩm đầu ra đạt được</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono"><b>01</b></td><td class="mono">12/10–18/10</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:0%;--gw:12.5%;--gc:#071328;--gd:.12s"></div></div></td><td>Tìm hiểu bài toán, khảo sát hệ thống tương tự, chọn Laravel + MySQL</td><td>Đặc tả yêu cầu, môi trường Laragon sẵn sàng</td></tr>
+            <tr><td class="mono"><b>02</b></td><td class="mono">19/10–25/10</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:12.5%;--gw:12.5%;--gc:#0f2347;--gd:.18s"></div></div></td><td>Phân tích nghiệp vụ, xây dựng Use Case, Sequence, State và ERD</td><td>Bộ sơ đồ thiết kế &amp; ERD 7 bảng chuẩn 3NF</td></tr>
+            <tr><td class="mono"><b>03</b></td><td class="mono">26/10–01/11</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:25%;--gw:12.5%;--gc:#1d4ed8;--gd:.24s"></div></div></td><td>Tạo Migrations MySQL; lập trình đăng ký, đăng nhập, quên MK, RBAC</td><td>Phân hệ xác thực &amp; phân quyền 3 vai trò ổn định</td></tr>
+            <tr><td class="mono"><b>04</b></td><td class="mono">02/11–08/11</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:37.5%;--gw:12.5%;--gc:#1d4ed8;--gd:.30s"></div></div></td><td>Lập trình phân hệ Ban tổ chức: CRUD seminar, chủ đề, tài liệu, trạng thái</td><td>Phân hệ quản trị bài seminar hoàn chỉnh</td></tr>
+            <tr><td class="mono"><b>05</b></td><td class="mono">09/11–15/11</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:50%;--gw:12.5%;--gc:#1d4ed8;--gd:.36s"></div></div></td><td>Lập trình phân hệ Người dùng: danh sách, tìm kiếm, lọc đa tiêu chí, chi tiết</td><td>Cổng tra cứu &amp; chi tiết seminar hiển thị chính xác</td></tr>
+            <tr><td class="mono"><b>06</b></td><td class="mono">16/11–22/11</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:62.5%;--gw:12.5%;--gc:#ea580c;--gd:.42s"></div></div></td><td>Lập trình đăng ký khóa dòng, Waitlist, vé QR, điểm danh, Dashboard &amp; CSV</td><td>Hoàn thành luồng đăng ký, điểm danh &amp; thống kê</td></tr>
+            <tr><td class="mono"><b>07</b></td><td class="mono">23/11–29/11</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:75%;--gw:12.5%;--gc:#ea580c;--gd:.48s"></div></div></td><td>Kiểm thử toàn diện (PHPUnit + Chrome trên MySQL), rà soát và sửa 6 lỗi</td><td>38/38 ca PHPUnit đạt, 5/5 luồng Chrome ổn định</td></tr>
+            <tr><td class="mono"><b>08</b></td><td class="mono">30/11–06/12</td><td><div class="gantt-cell"><div class="gantt-seg" style="--gl:87.5%;--gw:12.5%;--gc:#15803d;--gd:.54s"></div></div></td><td>Chuẩn hóa mã nguồn PSR-12 (Pint), viết báo cáo &amp; chuẩn bị slide bảo vệ</td><td>Mã nguồn sạch, quyển báo cáo &amp; slide hoàn chỉnh</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">05 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 06: TECH STACK (TABLE 2.1) ================= -->
+    <section class="slide content" data-title="Công nghệ & Thư viện">
+      <div class="wm">02</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 2 · Cơ sở lý thuyết (Bảng 2.1)</div>
+          <div class="hd-title" data-mask>Tổng hợp Công nghệ, Thư viện và Phiên bản sử dụng</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <table class="t">
+          <thead>
+            <tr><th style="width:19%">Lớp kiến trúc</th><th style="width:24%">Công nghệ / Thư viện</th><th style="width:14%">Phiên bản</th><th style="width:43%">Vai trò chính trong hệ thống SeminarHub</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Ngôn ngữ Backend</b></td><td><b>PHP</b></td><td class="mono">8.3.33</td><td>Xử lý nghiệp vụ máy chủ với khai báo kiểu tường minh (<span class="mono">View, RedirectResponse, StreamedResponse</span>)</td></tr>
+            <tr><td><b>Web Framework</b></td><td><b>Laravel Framework</b></td><td class="mono">13.38.0</td><td>Kiến trúc MVC, Routing, Middleware, Eloquent ORM, Validation, Mail, Scheduler</td></tr>
+            <tr><td><b>Cơ sở dữ liệu</b></td><td><b>MySQL (InnoDB)</b></td><td class="mono">8.4.3</td><td>CSDL <span class="mono">quan_ly_seminar</span> (<span class="mono">utf8mb4_unicode_ci</span>), giao dịch ACID &amp; khóa dòng</td></tr>
+            <tr><td><b>Giao diện Frontend</b></td><td><b>Blade, Bootstrap, Icons</b></td><td class="mono">5.3.3 / 1.11.3</td><td>Bố cục responsive, hệ màu thương hiệu TVU, chuyển Sáng/Tối chống FOUC</td></tr>
+            <tr><td><b>Xử lý mã QR</b></td><td><b>qrcode.min.js, html5-qrcode</b></td><td class="mono">2.3.8</td><td>Sinh mã QR vé điện tử cho sinh viên &amp; quét mã QR trực tiếp qua camera trình duyệt</td></tr>
+            <tr><td><b>Kiểm thử &amp; Chuẩn mã</b></td><td><b>PHPUnit, Laravel Pint</b></td><td class="mono">12.5.40 / 1.27</td><td>Kiểm thử tích hợp hồi quy tự động (<span class="mono">SQLite :memory:</span>) &amp; chuẩn hóa mã <b>PSR-12</b></td></tr>
+            <tr><td><b>Môi trường cục bộ</b></td><td><b>Laragon (Windows)</b></td><td class="mono">Localhost</td><td>Môi trường vận hành PHP 8.3, dịch vụ MySQL 8.4 và máy chủ phát triển</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cols c3" style="gap:16px">
+          <div class="note"><b>Chống lỗi truy vấn N+1:</b> Toàn bộ danh sách và Dashboard áp dụng Eager Loading (<span class="mono">with, withCount, withAvg</span>).</div>
+          <div class="note"><b>Quản lý lược đồ:</b> 7 tệp Migration tuần tự + Seeder dùng <span class="mono">firstOrCreate</span> tránh trùng bản ghi khi chạy lại.</div>
+          <div class="note orange"><b>Chuẩn tệp mở:</b> Xuất CSV dạng luồng (<span class="mono">stream</span>) kèm UTF-8 BOM &amp; tệp lịch chuẩn <b>RFC 5545 (.ics)</b>.</div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">06 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 07: MVC LIVE FLOW & OWASP ================= -->
+    <section class="slide content" data-title="Kiến trúc MVC & Bảo mật OWASP">
+      <div class="wm">02</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 2 · Kiến trúc phần mềm &amp; Bảo mật (Bảng 2.2)</div>
+          <div class="hd-title" data-mask>Vòng đời Request trong MVC Laravel 13 &amp; Phòng vệ OWASP Top 10</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <!-- Visible Bidirectional Architectural Signal Track (Request top orange -> / <- Response bottom blue) -->
+        <div style="background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 18px;display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="mono" style="font-size:10px;font-weight:700;color:var(--orange);width:108px">HTTP REQUEST →</span>
+            <svg style="flex:1;height:10px;overflow:visible" viewBox="0 0 1000 10" preserveAspectRatio="none">
+              <line x1="0" y1="5" x2="1000" y2="5" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle r="4" fill="#ea580c"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 0 5 L 1000 5"/></circle>
+              <circle r="3" fill="#f59e0b" opacity="0.65"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M 0 5 L 1000 5"/></circle>
+            </svg>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;text-align:center">
+            <div class="mvc-stage" style="--md:0s"><b style="font-size:12.5px;color:var(--navy)">1. Router</b><div class="mono" style="font-size:10px;color:var(--muted)">58 Routes · 404 Binding</div></div>
+            <div class="mvc-stage" style="--md:.64s;border-color:var(--orange)"><b style="font-size:12.5px;color:var(--orange)">2. Middleware</b><div class="mono" style="font-size:10px;color:var(--muted)">auth · CSRF · RBAC</div></div>
+            <div class="mvc-stage" style="--md:1.28s"><b style="font-size:12.5px;color:var(--navy)">3. Controller</b><div class="mono" style="font-size:10px;color:var(--muted)">9 lớp · Validate · Mail</div></div>
+            <div class="mvc-stage" style="--md:1.92s;border-color:var(--blue)"><b style="font-size:12.5px;color:var(--blue)">4. Model ORM</b><div class="mono" style="font-size:10px;color:var(--muted)">7 bảng · Eager Load</div></div>
+            <div class="mvc-stage" style="--md:2.56s;background:var(--navy);color:#fff"><b style="font-size:12.5px">5. View / MySQL</b><div class="mono" style="font-size:10px;color:#93b4e0">Blade · CSV · JSON</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="mono" style="font-size:10px;font-weight:700;color:var(--blue);width:108px">← RESPONSE</span>
+            <svg style="flex:1;height:10px;overflow:visible" viewBox="0 0 1000 10" preserveAspectRatio="none">
+              <line x1="0" y1="5" x2="1000" y2="5" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle r="4" fill="#1d4ed8"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 1000 5 L 0 5"/></circle>
+              <circle r="3" fill="#60a5fa" opacity="0.65"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M 1000 5 L 0 5"/></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="col-div" style="flex:1">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="sec-h">Tổ chức phân lớp &amp; Hiệu năng <small>PHP 8.3 + Laravel 13</small></div>
+            <ul class="list blue">
+              <li><b>Implicit Route Model Binding:</b> Tự động truy vấn thực thể theo tham số <span class="mono">{seminar}, {registration}, {user}</span> và trả mã <span class="mono">404 Not Found</span> nếu không hợp lệ.</li>
+              <li><b>Validation tập trung:</b> Ràng buộc logic thời gian (<span class="mono">ends_at after:starts_at</span>, <span class="mono">register_until &lt;= ends_at</span>), định dạng ảnh/CSV và báo lỗi tiếng Việt.</li>
+              <li><b>Triệt tiêu lỗi N+1:</b> Áp dụng đồng nhất <span class="mono">with('category')</span>, <span class="mono">withCount()</span>, <span class="mono">withAvg()</span> trên trang chủ, quản trị và Dashboard.</li>
+              <li><b>Chuẩn mã nguồn PSR-12:</b> Định dạng toàn dự án bằng <b>Laravel Pint 1.27</b>, khai báo kiểu trả về tường minh (<span class="mono">View, RedirectResponse, StreamedResponse</span>).</li>
+            </ul>
+            <div class="note" style="margin-top:auto"><b>Phân tách trách nhiệm sạch:</b> Tách biệt tuyến công khai, xác thực người dùng, nhóm điểm danh hiện trường (<span class="mono">StaffOrAdmin</span>) và quản trị (<span class="mono">AdminOnly</span>).</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="sec-h orange">6 Biện pháp phòng vệ OWASP Top 10 <small>Bảng 2.2</small></div>
+            <table class="t" style="font-size:12px">
+              <thead><tr><th style="width:27%">Nguy cơ bảo mật</th><th>Giải pháp áp dụng trong SeminarHub</th></tr></thead>
+              <tbody>
+                <tr><td><b>1. SQL Injection</b></td><td>100% truy vấn qua Eloquent ORM / Prepared Statement.</td></tr>
+                <tr><td><b>2. CSRF</b></td><td>Bắt buộc thẻ <span class="mono">@csrf</span> trên mọi form POST / PUT / PATCH / DELETE.</td></tr>
+                <tr><td><b>3. XSS</b></td><td>Blade <span class="mono">{{ }}</span> tự động mã hóa thực thể HTML trước khi xuất.</td></tr>
+                <tr><td><b>4. Mật khẩu &amp; Phiên</b></td><td>Băm <b>Bcrypt</b>; <span class="mono">regenerate()</span> khi đăng nhập &amp; <span class="mono">invalidate()</span> khi thoát.</td></tr>
+                <tr><td><b>5. Phân quyền RBAC</b></td><td>Middleware <span class="mono">AdminOnly / StaffOrAdmin</span> &amp; chặn tài khoản <span class="mono">is_active = false</span>.</td></tr>
+                <tr><td><b>6. Truy vết Audit</b></td><td>Ghi nhận hành động nhạy cảm vào <span class="mono">activity_logs</span> kèm địa chỉ IP.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">07 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 08: ACTORS, RBAC & 58 ROUTES ================= -->
+    <section class="slide content" data-title="Phân quyền & 58 Định tuyến">
+      <div class="wm">03</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 3 · Đặc tả yêu cầu &amp; Định tuyến (Bảng 3.1 &amp; 3.17)</div>
+          <div class="hd-title" data-mask>4 Tác nhân hệ thống, 15 Use Case &amp; Phân nhóm 58 Routes</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <!-- Animated Proportional Route Breakdown Bar (Interactive Hover/Click sync with table) -->
+        <div>
+          <div style="display:flex;justify-content:space-between;font:600 11px 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:6px">
+            <span>PHÂN BỔ 58 ĐỊNH TUYẾN THEO LỚP BẢO VỆ MIDDLEWARE (RÊ CHUỘT ĐỂ LỌC NHÓM)</span>
+            <span id="routeHint" style="color:var(--navy)">5 Công khai · 8 Guest · 12 User · 8 Staff · 25 Admin</span>
+          </div>
+          <div class="stack-bar" onmouseleave="hiRoute(-1)">
+            <div class="stack-seg" style="--w:8.6%;--sd:.10s;background:#94a3b8" onmouseenter="hiRoute(0,true)" onclick="hiRoute(0,true)" title="5 Công khai (8.6%)"></div>
+            <div class="stack-seg" style="--w:13.8%;--sd:.22s;background:#60a5fa" onmouseenter="hiRoute(1,true)" onclick="hiRoute(1,true)" title="8 Guest (13.8%)"></div>
+            <div class="stack-seg" style="--w:20.7%;--sd:.34s;background:#1d4ed8" onmouseenter="hiRoute(2,true)" onclick="hiRoute(2,true)" title="12 User (20.7%)"></div>
+            <div class="stack-seg" style="--w:13.8%;--sd:.46s;background:#0f2347" onmouseenter="hiRoute(3,true)" onclick="hiRoute(3,true)" title="8 StaffOrAdmin (13.8%)"></div>
+            <div class="stack-seg" style="--w:43.1%;--sd:.58s;background:#ea580c" onmouseenter="hiRoute(4,true)" onclick="hiRoute(4,true)" title="25 AdminOnly (43.1%)"></div>
+          </div>
+        </div>
+
+        <div class="cols c4" style="gap:12px">
+          <div class="zone ln" style="padding:10px 12px;cursor:pointer" onmouseenter="hiRoute(0)" onmouseleave="hiRoute(-1)"><div style="font-weight:800;font-size:13.2px;color:var(--navy)">1. Khách vãng lai</div><p style="font-size:12px;color:var(--text-2);margin-top:3px">Tra cứu, lọc, tải lịch <span class="mono">.ics</span>, xác thực CC, API v1.</p></div>
+          <div class="zone lb" style="padding:10px 12px;cursor:pointer" onmouseenter="hiRoute(2)" onmouseleave="hiRoute(-1)"><div style="font-weight:800;font-size:13.2px;color:var(--navy)">2. Sinh viên / GV (user)</div><p style="font-size:12px;color:var(--text-2);margin-top:3px">Đăng ký/hủy, vé QR, ĐRL, chứng nhận, Q&amp;A, chấm sao.</p></div>
+          <div class="zone ln" style="padding:10px 12px;cursor:pointer" onmouseenter="hiRoute(3)" onmouseleave="hiRoute(-1)"><div style="font-weight:800;font-size:13.2px;color:var(--navy)">3. CTV Điểm danh (staff)</div><p style="font-size:12px;color:var(--text-2);margin-top:3px">Quét QR/MSSV, check-in/out, in phiếu &amp; CSV buổi.</p></div>
+          <div class="zone lo" style="padding:10px 12px;cursor:pointer" onmouseenter="hiRoute(4)" onmouseleave="hiRoute(-1)"><div style="font-weight:800;font-size:13.2px;color:var(--navy)">4. Ban tổ chức (admin)</div><p style="font-size:12px;color:var(--text-2);margin-top:3px">Toàn quyền CRUD, duyệt/import CSV, bulk mail, user, log.</p></div>
+        </div>
+
+        <div class="cols" style="grid-template-columns:1.52fr 0.78fr;gap:18px;align-items:stretch;flex:1">
+          <table class="t" id="routeTbl" style="font-size:12.4px">
+            <thead>
+              <tr><th style="width:22%">Nhóm 58 Routes</th><th style="width:20%">Middleware</th><th style="width:7%;text-align:center">SL</th><th>Phạm vi chức năng (UC01 – UC15)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Công khai</b></td><td class="mono">Không</td><td class="mono" style="text-align:center"><b>5</b></td><td>Trang chủ, chi tiết seminar, tải <span class="mono">.ics</span>, xác thực CC, REST API v1</td></tr>
+              <tr><td><b>Khách (Auth)</b></td><td class="mono">guest</td><td class="mono" style="text-align:center"><b>8</b></td><td>Đăng nhập, đăng ký tài khoản, quên &amp; đặt lại mật khẩu</td></tr>
+              <tr><td><b>Người dùng</b></td><td class="mono">auth</td><td class="mono" style="text-align:center"><b>12</b></td><td>Seminar của tôi, hồ sơ, đăng ký/hủy, chứng nhận, Q&amp;A, đánh giá</td></tr>
+              <tr><td><b>Hiện trường</b></td><td class="mono">auth, StaffOrAdmin</td><td class="mono" style="text-align:center"><b>8</b></td><td>Quản lý buổi, xuất CSV/in phiếu, quét QR, check-in/out/hoàn tác</td></tr>
+              <tr><td class="em"><b>Quản trị</b></td><td class="em mono">auth, AdminOnly</td><td class="em mono" style="text-align:center"><b>25</b></td><td class="em">Dashboard &amp; 2 CSV tổng hợp, CRUD/nhân bản, duyệt, import CSV, bulk mail, user &amp; log</td></tr>
+            </tbody>
+          </table>
+
+          <div class="code" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="cm">// Middleware/AdminOnly.php</div>
+            <div><span class="kw">public function</span> <span class="fn">handle</span>($req, $next) {</div>
+            <div>  <span class="fn">abort_unless</span>(</div>
+            <div>    $req->user() &amp;&amp;</div>
+            <div>    $req->user()->role === <span class="st">'admin'</span>,</div>
+            <div>    403, <span class="st">'Chỉ BTC truy cập.'</span></div>
+            <div>  );</div>
+            <div>  <span class="kw">return</span> $next($req);</div>
+            <div>}</div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">08 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 09: INTERACTIVE BLUEPRINT ERD ================= -->
+    <section class="slide content" data-title="Thiết kế CSDL ERD 7 bảng">
+      <div class="wm">03</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 3 · Thiết kế cơ sở dữ liệu (Bảng 3.10 – 3.16)</div>
+          <div class="hd-title" data-mask>Sơ đồ ERD 7 bảng chuẩn 3NF (<span class="mono" style="font-size:21px;color:var(--blue)">quan_ly_seminar</span>)</div>
+        </div>
+        <div class="hd-brand"><span class="mono" style="font-size:11px;color:var(--muted)">Rê chuột lên bảng để lọc quan hệ · <b class="pk">PK</b> · <b class="fk">FK</b> · <b class="uq">UQ</b></span></div>
+      </div>
+      <div class="bd stagger" style="gap:11px">
+        <div class="erd" id="erdBox">
+          <svg id="erdSvg"></svg>
+
+          <div class="ent" id="t-users" data-rel="t-sem,t-reg,t-logs" style="--ep:.18s;left:24px;top:26px;width:268px">
+            <h4><span>users</span><span>Tài khoản</span></h4>
+            <div><span class="pk">PK</span> id<br>name · email <span class="uq">UQ</span> · password<br>role (admin/staff/user)<br>student_code · phone · is_active</div>
+          </div>
+
+          <div class="ent" id="t-logs" data-rel="t-users" style="--ep:.36s;left:24px;top:290px;width:268px">
+            <h4><span>activity_logs</span><span>Nhật ký</span></h4>
+            <div><span class="pk">PK</span> id · <span class="fk">FK</span> user_id (SET NULL)<br>action · description<br>subject_type · subject_id<br>ip_address · created_at</div>
+          </div>
+
+          <div class="ent main" id="t-sem" data-rel="t-users,t-cat,t-reg,t-fb,t-qa" style="--ep:.04s;left:378px;top:24px;width:386px">
+            <h4><span>seminars</span><span>Trung tâm</span></h4>
+            <div><span class="pk">PK</span> id · <span class="fk">FK</span> category_id · <span class="fk">FK</span> created_by<br>title · description · agenda · speaker · speaker_bio<br>location · meeting_url · banner_path · attachment<br>starts_at · ends_at · register_until · capacity<br>training_points · target_cohort · requires_approval · status</div>
+          </div>
+
+          <div class="ent main" id="t-reg" data-rel="t-users,t-sem" style="--ep:.14s;left:378px;top:290px;width:386px">
+            <h4><span>registrations</span><span>Đăng ký &amp; Điểm danh</span></h4>
+            <div><span class="pk">PK</span> id · <span class="fk">FK</span> user_id · <span class="fk">FK</span> seminar_id <span class="uq">UQ</span><br>status (registered / waitlist / pending)<br>checked_in_at · checked_out_at<br>reminder_sent_at · timestamps</div>
+          </div>
+
+          <div class="ent" id="t-cat" data-rel="t-sem" style="--ep:.22s;left:856px;top:24px;width:292px">
+            <h4><span>categories</span><span>Chủ đề</span></h4>
+            <div><span class="pk">PK</span> id · name · timestamps</div>
+          </div>
+
+          <div class="ent" id="t-fb" data-rel="t-sem" style="--ep:.28s;left:856px;top:144px;width:292px">
+            <h4><span>feedbacks</span><span>Đánh giá</span></h4>
+            <div><span class="pk">PK</span> id · <span class="fk">FK</span> seminar_id · <span class="fk">FK</span> user_id <span class="uq">UQ</span><br>rating (1–5 sao) · comment · timestamps</div>
+          </div>
+
+          <div class="ent main" id="t-qa" data-rel="t-sem" style="--ep:.34s;left:856px;top:290px;width:292px">
+            <h4><span>seminar_questions</span><span>Hỏi đáp Q&amp;A</span></h4>
+            <div><span class="pk">PK</span> id · <span class="fk">FK</span> seminar_id · <span class="fk">FK</span> user_id<br>question · answer · answered_at<br>upvotes · timestamps</div>
+          </div>
+        </div>
+
+        <div class="note" style="padding:8px 14px;font-size:12.6px">
+          <b>Ràng buộc toàn vẹn:</b> Engine <b>InnoDB</b> (<span class="mono">utf8mb4_unicode_ci</span>); khóa ghép <span class="mono">UNIQUE(user_id, seminar_id)</span> trên <span class="mono">registrations</span> và <span class="mono">feedbacks</span> chống trùng bản ghi; xóa <span class="mono">category</span> áp dụng <span class="mono">SET NULL</span> bảo toàn dữ liệu seminar.
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">09 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 10: INTERACTIVE CODE + WAITLIST SIM ================= -->
+    <section class="slide content" data-title="Đăng ký khóa dòng & Waitlist">
+      <div class="wm">03</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 3 · Hiện thực nghiệp vụ cốt lõi (3.4.3 &amp; 3.4.4)</div>
+          <div class="hd-title" data-mask>Đăng ký khóa dòng InnoDB &amp; Tự động đôn Hàng chờ FIFO</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="cols" style="grid-template-columns:1.12fr 0.88fr;gap:24px;flex:1">
+          <div class="code-frame">
+            <div class="code-head">
+              <span>SeminarController::register()</span>
+              <div class="code-tabs" id="codeTabs">
+                <button class="code-tab on" onclick="setCodeStep(0)">1. Khóa dòng</button>
+                <button class="code-tab" onclick="setCodeStep(1)">2. Lọc MSSV</button>
+                <button class="code-tab" onclick="setCodeStep(2)">3. Waitlist</button>
+                <button class="code-tab" onclick="setCodeStep(3)">4. Đôn FIFO</button>
+              </div>
+            </div>
+            <div class="code-prog"><div class="code-prog-in run" id="codeProg"></div></div>
+            <div class="code" id="regCode" style="display:flex;flex-direction:column;justify-content:center">
+              <div class="cm">// app/Http/Controllers/SeminarController.php</div>
+              <div><span class="fn">DB</span>::<span class="fn">transaction</span>(<span class="kw">function</span> () <span class="kw">use</span> ($seminar, $user) {</div>
+              <div class="hl-line" data-cs="0">  $s = <span class="fn">Seminar</span>::<span class="fn">lockForUpdate</span>()->findOrFail($seminar->id);</div>
+              <div data-cs="0">  <span class="kw">if</span> ($s->status !== <span class="st">'open'</span> || now()->gte($s->register_until))</div>
+              <div data-cs="0">    <span class="kw">return</span> <span class="st">'Seminar này đã đóng đăng ký.'</span>;</div>
+              <div>  <span class="kw">if</span> ($s->registrations()->where(<span class="st">'user_id'</span>, $user->id)->exists())</div>
+              <div>    <span class="kw">return</span> <span class="st">'Bạn đã đăng ký seminar này rồi.'</span>;</div>
+              <div data-cs="1">  <span class="kw">if</span> (! $s->matchesTargetCohort($user->student_code))</div>
+              <div data-cs="1">    <span class="kw">return</span> <span class="st">'Giới hạn khóa/lớp: '</span> . $s->target_cohort;</div>
+              <div data-cs="2">  <span class="kw">if</span> ($s->requires_approval) { $status = <span class="st">'pending'</span>; }</div>
+              <div data-cs="2">  <span class="kw">else</span> {</div>
+              <div data-cs="2">    $full = $s->activeRegistrations()->count() >= $s->capacity;</div>
+              <div data-cs="2">    $status = $full ? <span class="st">'waitlist'</span> : <span class="st">'registered'</span>;</div>
+              <div data-cs="2">  }</div>
+              <div data-cs="3">  <span class="kw">return</span> $s->registrations()->create([<span class="st">'user_id'</span>=>$user->id, <span class="st">'status'</span>=>$status]);</div>
+              <div>});</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <!-- Interactive State Bar synced with code tabs -->
+            <div class="cap-wrap">
+              <div style="display:flex;justify-content:space-between;font:700 11.8px 'JetBrains Mono',monospace">
+                <span style="color:var(--navy)" id="simTitle">MÔ PHỎNG: KHÓA DÒNG INNODB (FOR UPDATE)</span>
+                <span style="color:var(--orange)" id="simCap">39 / 40 CHỖ</span>
+              </div>
+              <div class="cap-track"><div class="cap-bar" id="simBar" style="width:97%"></div></div>
+              <div style="font-size:12.4px;color:var(--text-2);line-height:1.45" id="simMsg">Giao dịch giữ khóa ghi độc quyền trên dòng seminar, tuần tự hóa lượt đăng ký cuối cùng.</div>
+            </div>
+
+            <div>
+              <div class="sec-h blue">1. Chống tranh chấp đồng thời (Race Condition)</div>
+              <ul class="list blue">
+                <li><b><span class="mono">lockForUpdate()</span></b> đảm bảo số người đăng ký chính thức không bao giờ vượt <span class="mono">capacity</span>.</li>
+                <li>Lọc đối tượng theo tiền tố MSSV (<span class="mono">target_cohort</span>) &amp; <b>cảnh báo trùng giờ</b> seminar khác.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="sec-h orange">2. Hủy đăng ký &amp; Tự động đôn Waitlist (FIFO)</div>
+              <ul class="list">
+                <li>Chặn hủy ở tầng server khi đã điểm danh (<span class="mono">isCheckedIn()</span>) hoặc quá giờ khai mạc.</li>
+                <li>Khi có người hủy hoặc Admin tăng sức chứa, tự đôn <span class="mono">oldest()</span> lên <span class="mono">registered</span> và gửi <b><span class="mono">WaitlistPromotedMail</span></b>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">10 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 11: INTERACTIVE QR CHECK-IN DEMO ================= -->
+    <section class="slide content" data-title="Vé QR & Điểm danh nhanh">
+      <div class="wm">03</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 3 · Hiện thực điểm danh QR (3.4.5)</div>
+          <div class="hd-title" data-mask>Quy trình Vé điện tử QR, Chống điểm danh chéo &amp; Ghi nhận ĐRL</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="col-div" style="flex:1">
+          <div style="display:flex;flex-direction:column;justify-content:space-between">
+            <div class="sec-h">Luồng xử lý khép kín 6 bước <small>Trước – Trong – Sau buổi</small></div>
+            <div class="num-list" style="flex:1;justify-content:space-between">
+              <div class="num-row"><div class="num-k">B1</div><div><b>Cấp vé điện tử QR</b><p>Sinh mã chuẩn <span class="mono">SEMINAR:{id}:REG:{id}</span> và gửi <span class="mono">SeminarRegisteredMail</span>.</p></div></div>
+              <div class="num-row"><div class="num-k">B2</div><div><b>Nhắc lịch tự động -24h</b><p>Tác vụ Artisan quét buổi sắp diễn ra, gửi mail nhắc &amp; lưu <span class="mono">reminder_sent_at</span>.</p></div></div>
+              <div class="num-row"><div class="num-k">B3</div><div><b>Quét Camera trình duyệt / MSSV</b><p>CTV dùng <span class="mono">html5-qrcode</span> trên web hoặc nhập MSSV/Email tại <span class="mono">quickCheckIn</span>.</p></div></div>
+              <div class="num-row"><div class="num-k">B4</div><div><b>Xác thực chống điểm danh chéo</b><p>Tách Regex kiểm tra <span class="mono">$qrSeminarId === $seminar->id</span>, chặn vé của seminar khác.</p></div></div>
+              <div class="num-row"><div class="num-k">B5</div><div><b>Ghi nhận Check-in / Check-out</b><p>Lưu <span class="mono">checked_in_at</span>, <span class="mono">checked_out_at</span>, hỗ trợ hoàn tác &amp; bản in giấy dự phòng (<span class="mono">/print</span>).</p></div></div>
+              <div class="num-row"><div class="num-k">B6</div><div><b>Cộng ĐRL &amp; Cấp Chứng nhận</b><p>Tự cộng điểm rèn luyện, mở đánh giá 1–5★ và in Giấy chứng nhận trực tuyến.</p></div></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <!-- Live Interactive QR Validator right on the slide (3 cases synced to PHP lines below!) -->
+            <div class="qr-demo">
+              <div class="qr-box" id="qrBox">
+                <div class="qr-laser"></div>
+                <div class="qr-grid" id="qrGrid"></div>
+              </div>
+              <div>
+                <div style="font:700 10.8px 'JetBrains Mono',monospace;color:var(--orange)">DEMO KIỂM TRA VÉ QR TẠI BUỔI #2</div>
+                <div style="font-size:13.4px;font-weight:800;color:var(--navy);margin:2px 0 7px">Nguyễn Thống Nhứt · <span class="mono">110124142</span></div>
+                <div class="step-tabs">
+                  <button class="step-btn on" id="qBtn0" onclick="testQr(0)">Hợp lệ (#2)</button>
+                  <button class="step-btn" id="qBtn1" onclick="testQr(1)">Sai buổi (#5)</button>
+                  <button class="step-btn" id="qBtn2" onclick="testQr(2)">Vé Waitlist</button>
+                </div>
+                <div class="qr-res" id="qrRes">✓ Hợp lệ — Đã điểm danh buổi #2 lúc 14:02 (+3 ĐRL)</div>
+              </div>
+            </div>
+
+            <div class="code" id="qrCode">
+              <div class="cm">// Admin/RegistrationController::quickCheckIn()</div>
+              <div><span class="kw">if</span> (<span class="fn">preg_match</span>(<span class="st">'/^SEMINAR:(\d+):REG:(\d+)$/i'</span>, $id, $m)) {</div>
+              <div data-qr="1">  <span class="kw">if</span> ((int) $m[1] !== $seminar->id)</div>
+              <div data-qr="1">    <span class="kw">return</span> back()->with(<span class="st">'err'</span>, <span class="st">'Vé không thuộc buổi này.'</span>);</div>
+              <div class="hl-ok" data-qr="0">  $reg = $seminar->registrations()->find((int) $m[2]);</div>
+              <div>}</div>
+              <div data-qr="2"><span class="kw">if</span> ($reg->status !== <span class="st">'registered'</span>)</div>
+              <div data-qr="2">  <span class="kw">return</span> back()->with(<span class="st">'err'</span>, <span class="st">'Vé ở danh sách chờ / chờ duyệt.'</span>);</div>
+              <div class="hl-ok" data-qr="0">$reg->update([<span class="st">'checked_in_at'</span> => now()]);</div>
+            </div>
+
+            <div class="note orange" style="margin-top:auto"><b>Bảo vệ bổ sung:</b> Từ chối điểm danh với trạng thái <span class="mono">waitlist / pending</span>; cảnh báo giờ đã quét nếu quét lặp lần 2; sẵn mẫu phiếu in giấy có cột ký tên hành chính.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">11 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 12: REAL USER UI (CLICK TO ZOOM) ================= -->
+    <section class="slide content" data-title="Giao diện Phân hệ Người dùng">
+      <div class="wm">03</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 3 · Giao diện thực tế Phân hệ Người dùng</div>
+          <div class="hd-title" data-mask>Cổng tra cứu Seminar, Trang chi tiết &amp; Tiện ích Sinh viên</div>
+        </div>
+        <div class="hd-brand" style="gap:10px">
+          <button class="step-btn" onclick="openZoom('img/login.jpg', 'Giao diện Đăng nhập 3 vai trò mẫu (Admin · Staff · Sinh viên) — GET /login')">Xem ảnh Đăng nhập /login ↗</button>
+        </div>
+      </div>
+      <div class="bd stagger">
+        <div class="cols c2" style="gap:20px">
+          <figure class="fig js-tilt" onclick="openZoom('img/home.jpg', '1. Trang chủ SeminarHub — Spotlight đếm ngược & Thống kê trực tiếp từ MySQL (GET /)')">
+            <img src="img/home.jpg" alt="Trang chủ SeminarHub">
+            <figcaption>1. Trang chủ — Spotlight đếm ngược &amp; Thống kê trực tiếp <span>GET / · Nhấn phóng to</span></figcaption>
+          </figure>
+          <figure class="fig js-tilt" onclick="openZoom('img/detail.jpg', '2. Trang chi tiết Seminar — Thông tin diễn giả, lịch trình, Q&A & tải lịch .ics (GET /seminars/{id})')">
+            <img src="img/detail.jpg" alt="Trang chi tiết Seminar">
+            <figcaption>2. Chi tiết Seminar — Diễn giả, Nội dung &amp; Lịch .ics <span>GET /seminars/{id}</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="zone ln" style="padding:12px 18px">
+          <div class="cols c3" style="gap:20px">
+            <ul class="list" style="gap:5px">
+              <li><b>Tìm nhanh (<span class="mono">Ctrl+K</span>) &amp; Lọc:</b> Từ khóa, chủ đề, trạng thái mở/sắp đầy/đã qua.</li>
+              <li><b>Đếm ngược thời gian thực:</b> Hiển thị số chỗ còn lại &amp; mức cộng ĐRL.</li>
+            </ul>
+            <ul class="list blue" style="gap:5px">
+              <li><b>Seminar của tôi (<span class="mono">/my-seminars</span>):</b> Quản lý vé QR, lịch tham dự &amp; bảng điểm ĐRL.</li>
+              <li><b>Đồng bộ lịch cá nhân:</b> Tải tệp <span class="mono">.ics</span> hoặc thêm Google Calendar 1 chạm.</li>
+            </ul>
+            <ul class="list" style="gap:5px">
+              <li><b>Tương tác học thuật:</b> Đặt câu hỏi Q&amp;A, bình chọn (1 lần/người) &amp; chấm 1–5★.</li>
+              <li><b>Chứng nhận &amp; Xác thực:</b> In chứng nhận &amp; tra cứu mã tại <span class="mono">/verify-certificate</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">12 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 13: ADMIN & ANIMATED ANALYTICS + CSV ================= -->
+    <section class="slide content" data-title="Phân hệ Ban tổ chức & Báo cáo CSV">
+      <div class="wm">03</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 3 · Phân hệ Ban tổ chức &amp; Báo cáo (3.4.6)</div>
+          <div class="hd-title" data-mask>Quản trị tập trung, Dashboard lọc thời gian &amp; Xuất CSV 3 cấp</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="col-div" style="flex:1">
+          <div style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="sec-h">Chức năng điều hành của Ban tổ chức <small>Admin &amp; Staff</small></div>
+              <ul class="list blue">
+                <li><b>Quản lý Seminar:</b> Tạo, sửa, xóa, đóng/mở nhanh; <b>nhân bản thành bản nháp</b> đồng thời tách biệt tệp ảnh bìa &amp; tài liệu tránh xóa chéo.</li>
+                <li><b>Ghi danh &amp; Phê duyệt:</b> Duyệt từng người hoặc <b>duyệt tất cả 1 chạm</b>, thêm tay, tải mẫu &amp; <b>nhập danh sách từ CSV</b>.</li>
+                <li><b>Điểm danh &amp; In phiếu:</b> Quét QR/MSSV, check-out giờ ra, hoàn tác và in mẫu phiếu điểm danh giấy.</li>
+                <li><b>Truyền thông Bulk Mail:</b> Gửi email hàng loạt tới danh sách chính thức (tự loại trừ nhóm <span class="mono">pending</span>).</li>
+                <li><b>Quản trị hệ thống:</b> Chủ đề, phân quyền User/Staff/Admin, khóa tài khoản (buộc đăng xuất ngay) &amp; nhật ký <span class="mono">activity_logs</span>.</li>
+              </ul>
+            </div>
+            <div class="note"><b>Tối ưu hiệu năng:</b> Dashboard tổng hợp từ 1 truy vấn lọc ngày duy nhất; xuất CSV dùng <span class="mono">response()->stream()</span> tiết kiệm RAM.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="zone" style="padding:12px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+                <b style="font-size:12.6px;color:var(--navy);white-space:nowrap" id="dashTitle">Dashboard lọc thời gian</b>
+                <div class="step-tabs" id="dashTabs" style="flex-wrap:nowrap;flex-shrink:0">
+                  <button class="step-btn on" style="padding:3px 9px;font-size:10.5px;white-space:nowrap" onclick="setDashRange(0)">Tháng này (Bảng 4.2)</button>
+                  <button class="step-btn" style="padding:3px 9px;font-size:10.5px;white-space:nowrap" onclick="setDashRange(1)">6 Tháng (Minh họa)</button>
+                </div>
+              </div>
+              <svg class="chart-svg" id="dashSvg" viewBox="0 0 460 112" style="height:112px">
+                <defs>
+                  <linearGradient id="edFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(234,88,12,0.22)"/><stop offset="100%" stop-color="rgba(234,88,12,0)"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="22" x2="460" y2="22" stroke="#e2e8f0"/>
+                <line x1="0" y1="56" x2="460" y2="56" stroke="#e2e8f0"/>
+                <line x1="0" y1="90" x2="460" y2="90" stroke="#cbd5e1"/>
+                <path class="ch-area" id="chArea" d="M 24,78 C 80,76 112,56 154,54 C 198,52 240,36 292,28 C 344,20 392,16 438,14 L 438,90 L 24,90 Z" fill="url(#edFill)"/>
+                <path class="ch-line" id="chLine" d="M 24,78 C 80,76 112,56 154,54 C 198,52 240,36 292,28 C 344,20 392,16 438,14"/>
+                <g id="chDots" fill="#071328"><circle cx="24" cy="78" r="3.5"/><circle cx="154" cy="54" r="3.5"/><circle cx="292" cy="28" r="3.5"/><circle class="ch-ring" cx="438" cy="14" r="4.5"/><circle cx="438" cy="14" r="4.2" fill="#ea580c"/></g>
+                <g id="chLbls" font-family="JetBrains Mono" font-size="10" fill="#64748b" text-anchor="middle">
+                  <text x="24" y="106">Tuần 1</text><text x="154" y="106">Tuần 2</text><text x="292" y="106">Tuần 3</text><text x="438" y="106">Tuần 4</text>
+                </g>
+              </svg>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11px">
+                <div><b class="mono" style="color:var(--navy);font-size:13.5px" id="dm1">4</b><div style="color:var(--muted)">Seminar lọc</div></div>
+                <div><b class="mono" style="color:var(--blue);font-size:13.5px" id="dm2">13</b><div style="color:var(--muted)">Đăng ký</div></div>
+                <div><b class="mono" style="color:var(--ok);font-size:13.5px" id="dm3">38.5%</b><div style="color:var(--muted)">Điểm danh</div></div>
+                <div><b class="mono" style="color:var(--orange);font-size:13.5px" id="dm4">+20 ĐRL</b><div style="color:var(--muted)">Tổng điểm</div></div>
+              </div>
+            </div>
+
+            <div style="margin-top:auto">
+              <div class="sec-h orange">3 Cấp xuất báo cáo CSV chuẩn Excel <small>UTF-8 BOM (\xEF\xBB\xBF)</small></div>
+              <table class="t" style="font-size:12.4px">
+                <thead><tr><th style="width:30%">Chế độ xuất CSV</th><th>Nội dung tệp không lỗi dấu tiếng Việt</th></tr></thead>
+                <tbody>
+                  <tr><td><b>1. Từng buổi</b></td><td>Họ tên, MSSV, trạng thái vé, giờ check-in &amp; check-out.</td></tr>
+                  <tr><td><b>2. Tổng hợp Seminar</b></td><td>Số đăng ký, tỷ lệ lấp đầy, điểm danh &amp; sao TB theo kỳ lọc.</td></tr>
+                  <tr><td class="em"><b>3. Tổng hợp SV &amp; ĐRL</b></td><td class="em">Tổng số buổi tham dự &amp; tổng điểm rèn luyện xét cuối kỳ.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">13 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 14: 8 EXTRA FEATURES ================= -->
+    <section class="slide content" data-title="8 Tính năng mở rộng">
+      <div class="wm">03</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 3 · Tính năng bổ sung ngoài đề cương</div>
+          <div class="hd-title" data-mask>8 Tính năng mở rộng nâng cao giá trị triển khai thực tế</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="col-div" style="flex:1">
+          <div class="num-list" style="justify-content:space-between">
+            <div class="num-row"><div class="num-k">01</div><div><b>Danh sách chờ (Waitlist) tự động đôn FIFO</b><p>Tự xếp vào hàng chờ khi hết chỗ; khi có người hủy hoặc Admin tăng sức chứa, tự nâng hạng theo <span class="mono">oldest()</span> và gửi email thông báo.</p></div></div>
+            <div class="num-row"><div class="num-k">02</div><div><b>Kiểm soát đối tượng theo khóa/lớp (<span class="mono">target_cohort</span>)</b><p>Giới hạn seminar chuyên sâu cho từng khóa sinh viên thông qua kiểm tra tiền tố MSSV trong hồ sơ.</p></div></div>
+            <div class="num-row"><div class="num-k">03</div><div><b>Chế độ phê duyệt đăng ký (<span class="mono">requires_approval</span>)</b><p>Hỗ trợ các hội thảo giới hạn đại biểu: đơn vào trạng thái <span class="mono">pending</span>, Admin duyệt từng lượt hoặc duyệt toàn bộ 1 chạm.</p></div></div>
+            <div class="num-row"><div class="num-k">04</div><div><b>Hỏi đáp tương tác Q&amp;A &amp; Bình chọn câu hỏi</b><p>Sinh viên đặt câu hỏi trực tuyến và bình chọn câu hỏi hay (giới hạn 1 lần/người) để diễn giả ưu tiên giải đáp.</p></div></div>
+          </div>
+          <div class="num-list" style="justify-content:space-between">
+            <div class="num-row"><div class="num-k">05</div><div><b>Đánh giá chất lượng 1–5 sao sau buổi seminar</b><p>Chỉ mở khóa cho người tham dự đã check-in hợp lệ, tổng hợp điểm đánh giá trung bình trực tiếp trên Dashboard.</p></div></div>
+            <div class="num-row"><div class="num-k">06</div><div><b>Lệnh nhắc lịch tự động trước 24 giờ</b><p>Tác vụ Artisan định kỳ gửi email nhắc lịch kèm thời gian, địa điểm; đánh dấu <span class="mono">reminder_sent_at</span> chống gửi lặp.</p></div></div>
+            <div class="num-row"><div class="num-k">07</div><div><b>Cổng xác thực Chứng nhận &amp; Nhật ký hoạt động</b><p>Trang <span class="mono">/verify-certificate</span> tra cứu tính hợp lệ mã chứng nhận (<span class="mono">CERT-3-00013</span>); <span class="mono">activity_logs</span> truy vết hành động + IP.</p></div></div>
+            <div class="num-row"><div class="num-k">08</div><div><b>Public REST API v1, PWA &amp; Chế độ Sáng/Tối</b><p>Cung cấp endpoint JSON <span class="mono">/api/v1/seminars</span> tích hợp ngoài, hỗ trợ PWA manifest và lưu Dark/Light Mode không chớp FOUC.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">14 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 15: TESTING RESULTS ================= -->
+    <section class="slide content" data-title="Kết quả Kiểm thử">
+      <div class="wm">04</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 4 · Kiểm thử phần mềm (Bảng 4.1 &amp; 4.2)</div>
+          <div class="hd-title" data-mask>Kết quả Kiểm thử Tự động PHPUnit &amp; Thực nghiệm Chrome + MySQL</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="stat-strip">
+          <div class="stat-cell"><b class="or"><span data-count="38">0</span> / 38</b><span>Ca kiểm thử PHPUnit 12.5.40 đạt</span></div>
+          <div class="stat-cell"><b class="bl" data-count="191">0</b><span>Lệnh kiểm tra (Assertions) đạt</span></div>
+          <div class="stat-cell"><b class="ok"><span data-count="5">0</span> / 5</b><span>Luồng thực nghiệm Chrome + MySQL</span></div>
+          <div class="stat-cell"><b><span data-count="6">0</span> / 6</b><span>Nhóm lỗi phát hiện đã khắc phục</span></div>
+        </div>
+
+        <table class="t" style="font-size:12.4px">
+          <thead>
+            <tr><th style="width:6%;text-align:center">STT</th><th style="width:24%">Luồng kiểm thử (Bảng 4.2)</th><th style="width:55%">Dữ liệu &amp; Hành vi xác minh thực tế trên MySQL 8.4.3</th><th style="width:15%;text-align:center">Kết quả</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono" style="text-align:center">1</td><td><b>Trang chủ &amp; Chi tiết</b><br><span class="mono">/, /seminars/4</span></td><td>Số liệu trực tiếp từ MySQL (5 mở, 26 đăng ký, 8 diễn giả), khung nổi bật, đếm ngược, Agenda, Q&amp;A, footer đúng Trường &amp; Khoa.</td><td class="c-ok" style="text-align:center"><i class="ok-dot"></i>HTTP 200 · Đạt</td></tr>
+            <tr><td class="mono" style="text-align:center">2</td><td><b>Đăng nhập Admin</b><br><span class="mono">/login</span></td><td>Hộp tài khoản mẫu đủ 3 vai trò; đăng nhập <span class="mono">admin@seminar.test</span> chuyển đúng về <span class="mono">/admin/dashboard</span>.</td><td class="c-ok" style="text-align:center"><i class="ok-dot"></i>Đúng · Đạt</td></tr>
+            <tr><td class="mono" style="text-align:center">3</td><td><b>Dashboard &amp; Dark Mode</b><br><span class="mono">/admin/dashboard</span></td><td>Bấm lọc <i>Tháng này</i>: tự tính lại số liệu (4 seminar, 13 đăng ký, 38.5% / +20 ĐRL), URL &amp; link CSV mang đúng <span class="mono">from/to</span>.</td><td class="c-ok" style="text-align:center"><i class="ok-dot"></i>Hiển thị rõ · Đạt</td></tr>
+            <tr><td class="mono" style="text-align:center">4</td><td><b>Quản trị &amp; Bản in</b><br><span class="mono">/admin/seminars/3, /print</span></td><td>Badge MSSV &amp; hộp thoại ghi danh rõ nét ở Dark Mode; bản in hiển thị đúng tiêu đề Trường &amp; Khoa kèm cột ký tên.</td><td class="c-ok" style="text-align:center"><i class="ok-dot"></i>Chuẩn in · Đạt</td></tr>
+            <tr><td class="mono" style="text-align:center">5</td><td><b>Sinh viên &amp; Chứng nhận</b><br><span class="mono">/my-seminars, /certificate</span></td><td><span class="mono">sinhvien@seminar.test</span> hiển thị 6 đăng ký, 3 đã điểm danh, +12 ĐRL, vé QR và chứng nhận mã <span class="mono">CERT-3-00013</span>.</td><td class="c-ok" style="text-align:center"><i class="ok-dot"></i>HTTP 200 · Đạt</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          <b>Kiểm thử hồi quy PHPUnit 12.5.40:</b> 38 ca kiểm thử tích hợp chạy trên <span class="mono">SQLite :memory:</span> kèm <span class="mono">Mail::fake()</span> xác minh đầy đủ phân quyền, khóa dòng chống quá tải, tự đôn Waitlist, chống quét chéo QR, chứng nhận và xuất CSV UTF-8 BOM.
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">15 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 16: BUGS FIXED (TABLE 4.3) ================= -->
+    <section class="slide content" data-title="Tổng hợp lỗi phát hiện & Khắc phục">
+      <div class="wm">04</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 4 · Rà soát &amp; Khắc phục lỗi (Bảng 4.3)</div>
+          <div class="hd-title" data-mask>6 Nhóm lỗi phát hiện trong kiểm thử &amp; Giải pháp xử lý triệt để</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <table class="t" style="font-size:12.6px">
+          <thead>
+            <tr><th style="width:5%;text-align:center">STT</th><th style="width:27%">Vấn đề / Lỗi phát hiện</th><th style="width:26%">Nguyên nhân gốc</th><th style="width:42%">Giải pháp khắc phục áp dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono" style="text-align:center"><b>1</b></td><td>Mặc định chạy SQLite thay vì MySQL như đề cương</td><td>Tệp <span class="mono">.env</span> chưa bật cấu hình <span class="mono">mysql</span></td><td>Tạo CSDL <span class="mono">quan_ly_seminar</span> trên MySQL 8.4.3, chuyển <span class="mono">.env</span>, chạy <span class="mono">migrate:fresh --seed</span> và kiểm chứng.</td></tr>
+            <tr><td class="mono" style="text-align:center"><b>2</b></td><td>Người đã điểm danh vẫn gửi được yêu cầu hủy trước <span class="mono">starts_at</span></td><td><span class="mono">SeminarController::cancel()</span> thiếu kiểm tra <span class="mono">isCheckedIn()</span></td><td>Bổ sung chặn hủy ở tầng server khi đã điểm danh và thêm ca kiểm thử hồi quy <b>TC22</b>.</td></tr>
+            <tr><td class="mono" style="text-align:center"><b>3</b></td><td>Thanh viền màu trên ô thống kê không hiện; tụt <span class="mono">z-index</span> ô tìm kiếm</td><td>Thiếu biến <span class="mono">--warm-gradient</span>; lớp CSS sau ghi đè <span class="mono">z-index: 5</span></td><td>Định nghĩa đủ <span class="mono">--warm-gradient</span> cho Light/Dark Mode và khôi phục <span class="mono">z-index: 30</span>.</td></tr>
+            <tr><td class="mono" style="text-align:center"><b>4</b></td><td>Chữ khó đọc ở Dark Mode (MSSV, bảng sinh viên Dashboard, nút Hủy)</td><td>Biến chữ tối trùng nền hoặc thiếu lớp <span class="mono">.table-custom</span></td><td>Chuẩn hóa <span class="mono">color: var(--text)</span>, áp dụng <span class="mono">.table-custom</span>, nâng sáng màu chữ và viền nút.</td></tr>
+            <tr><td class="mono" style="text-align:center"><b>5</b></td><td>Menu dropdown bị cắt trong bảng; bộ đếm ngược không dừng khi về 0</td><td>Thuộc tính <span class="mono">overflow</span> của bảng; thiếu <span class="mono">clearInterval()</span></td><td>Cấu hình Popper <span class="mono">strategy: "fixed"</span> cho dropdown và giải phóng bộ đếm khi <span class="mono">diff &lt;= 0</span>.</td></tr>
+            <tr><td class="mono" style="text-align:center"><b>6</b></td><td>Bấm nhãn biểu mẫu (<span class="mono">label</span>) chưa trỏ vào ô nhập liệu</td><td>Một số thẻ <span class="mono">label</span> chưa gắn <span class="mono">for</span> trùng <span class="mono">id</span></td><td>Bổ sung đầy đủ <span class="mono">for/id</span> và <span class="mono">autocomplete</span> cho trang đăng nhập và bộ lọc.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note orange">
+          <b>Bài học kỹ thuật:</b> Kết hợp kiểm thử tự động hồi quy PHPUnit với kiểm thử thực nghiệm trực tiếp trên Chrome (cả Light &amp; Dark Mode) giúp phát hiện sớm các lỗi biên và bảo đảm chất lượng vận hành.
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">16 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 17: CONCLUSION & FUTURE ================= -->
+    <section class="slide content" data-title="Kết luận & Hướng phát triển">
+      <div class="wm">05</div>
+      <div class="hd">
+        <div>
+          <div class="hd-kicker">Chương 5 · Kết luận &amp; Hướng phát triển (5.1 &amp; 5.2)</div>
+          <div class="hd-title" data-mask>Kết quả hoàn thành sau 8 tuần &amp; 4 Hướng mở rộng tiếp theo</div>
+        </div>
+        <div class="hd-brand"><img src="../images/logo_chinh_csn-transparent.png" alt="" onerror="this.style.display='none'"><b>SEMINARHUB</b><span>· Khoa CNTT – TVU</span></div>
+      </div>
+      <div class="bd stagger">
+        <div class="col-div" style="flex:1">
+          <div>
+            <div class="sec-h">Kết luận — Đạt 100% mục tiêu đề cương <small>Mục 5.1</small></div>
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <div style="display:flex;gap:10px;align-items:flex-start"><svg class="chk-svg" width="18" height="18" viewBox="0 0 24 24" style="flex:none;margin-top:2px"><path style="--cd:.2s" d="M5 13l4 4L19 7" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="font-size:13.8px;color:var(--text-2);line-height:1.48"><b>Hoàn thiện nền tảng:</b> Website <b>SeminarHub</b> trên <b>Laravel 13.38.0 (PHP 8.3.33)</b> và <b>MySQL 8.4.3</b> gồm 7 bảng chuẩn 3NF, 58 routes, chuẩn mã PSR-12.</p></div>
+              <div style="display:flex;gap:10px;align-items:flex-start"><svg class="chk-svg" width="18" height="18" viewBox="0 0 24 24" style="flex:none;margin-top:2px"><path style="--cd:.35s" d="M5 13l4 4L19 7" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="font-size:13.8px;color:var(--text-2);line-height:1.48"><b>Đầy đủ 2 phân hệ:</b> Phân hệ Người dùng (tra cứu, đăng ký khóa dòng, vé QR, ĐRL, chứng nhận) &amp; Ban tổ chức (CRUD, RBAC 3 vai trò, quét QR/MSSV, Dashboard lọc ngày, CSV 3 cấp UTF-8 BOM).</p></div>
+              <div style="display:flex;gap:10px;align-items:flex-start"><svg class="chk-svg" width="18" height="18" viewBox="0 0 24 24" style="flex:none;margin-top:2px"><path style="--cd:.5s" d="M5 13l4 4L19 7" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="font-size:13.8px;color:var(--text-2);line-height:1.48"><b>Mở rộng 8 tính năng thực tiễn:</b> Waitlist FIFO, lọc <span class="mono">target_cohort</span>, phê duyệt, Q&amp;A, đánh giá sao, nhắc lịch 24h, nhật ký hoạt động &amp; Public REST API v1.</p></div>
+              <div style="display:flex;gap:10px;align-items:flex-start"><svg class="chk-svg" width="18" height="18" viewBox="0 0 24 24" style="flex:none;margin-top:2px"><path style="--cd:.65s" d="M5 13l4 4L19 7" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="font-size:13.8px;color:var(--text-2);line-height:1.48"><b>Chất lượng kiểm chứng:</b> Đạt <b>38/38 ca PHPUnit (191 assertions)</b> và <b>5/5 luồng kiểm thử thực nghiệm Chrome + MySQL</b>.</p></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-h orange">4 Hướng phát triển tiếp theo <small>Mục 5.2</small></div>
+            <div class="num-list" style="gap:8px">
+              <div class="num-row"><div class="num-k">01</div><div><b>Tích hợp đăng nhập một lần (SSO) <span class="mono">@st.tvu.edu.vn</span></b><p>Cho phép sinh viên và giảng viên đăng nhập bằng tài khoản trường, tự đồng bộ họ tên, MSSV, lớp và khoa.</p></div></div>
+              <div class="num-row"><div class="num-k">02</div><div><b>Triển khai SMTP thật &amp; Thông báo đa kênh</b><p>Kết nối máy chủ SMTP của trường, chạy Queue Worker nền và mở rộng nhắc lịch qua <b>Zalo OA / Telegram Bot</b>.</p></div></div>
+              <div class="num-row"><div class="num-k">03</div><div><b>Ứng dụng di động / PWA điểm danh ngoại tuyến</b><p>Hỗ trợ cộng tác viên quét vé QR ngay cả khi hội trường mất mạng, lưu đệm cục bộ và tự động đồng bộ lại.</p></div></div>
+              <div class="num-row"><div class="num-k">04</div><div><b>Mã QR xác thực trực tiếp trên Giấy chứng nhận PDF</b><p>Gắn mã QR xác thực trên bản PDF giúp Phòng CTSV hoặc đơn vị tiếp nhận quét kiểm tra hợp lệ trực tuyến.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Animated Evolution Roadmap Strip -->
+        <div class="roadmap-bar">
+          <div class="roadmap-track"><div class="roadmap-fill"></div></div>
+          <div class="roadmap-grid">
+            <div class="rm-node">
+              <div class="rm-dot now">✓</div>
+              <b style="font-size:12.5px;color:var(--ok)">V1.0 · Hiện tại (Hoàn thành)</b>
+              <span style="font-size:11.5px;color:var(--text-2)">Laravel 13 · MySQL 8.4 · 38/38 Test</span>
+            </div>
+            <div class="rm-node">
+              <div class="rm-dot">01</div>
+              <b style="font-size:12.5px;color:var(--navy)">V1.1 · SSO Đại học Trà Vinh</b>
+              <span style="font-size:11.5px;color:var(--text-2)">Đồng bộ <span class="mono">@st.tvu.edu.vn</span> &amp; MSSV</span>
+            </div>
+            <div class="rm-node">
+              <div class="rm-dot bl">02</div>
+              <b style="font-size:12.5px;color:var(--navy)">V1.2 · SMTP &amp; Đa kênh</b>
+              <span style="font-size:11.5px;color:var(--text-2)">Queue Worker · Zalo OA · Telegram</span>
+            </div>
+            <div class="rm-node">
+              <div class="rm-dot or">03</div>
+              <b style="font-size:12.5px;color:var(--navy)">V2.0 · Offline &amp; Xác thực PDF</b>
+              <span style="font-size:11.5px;color:var(--text-2)">PWA quét QR ngoại tuyến &amp; QR PDF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>SeminarHub · Báo cáo Đồ án Cơ sở ngành</span><span>Nguyễn Thống Nhứt · 110124142 · DA24TTD</span><span class="ft-pg">17 / 18</span></div>
+    </section>
+
+    <!-- ================= SLIDE 18: CLOSING ================= -->
+    <section class="slide" data-title="Lời cảm ơn & Hỏi đáp">
+      <div class="split-master">
+        <div class="split-navy">
+          <canvas class="navy-net"></canvas>
+          <div class="navy-glow"></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+              <img class="logo-halo" src="../images/logo_chinh_csn-transparent.png" alt="Logo" style="width:48px;height:48px;object-fit:contain;background:rgba(255,255,255,.1);padding:5px;border-radius:8px;border:1px solid rgba(255,255,255,.16)" onerror="this.style.display='none'">
+              <div>
+                <div style="font-size:11px;color:#93b4e0;font-weight:700;letter-spacing:.06em">TRƯỜNG ĐẠI HỌC TRÀ VINH</div>
+                <div style="font-size:14px;font-weight:800;margin-top:2px">KHOA CÔNG NGHỆ THÔNG TIN</div>
+              </div>
+            </div>
+            <div style="width:44px;height:3px;background:var(--orange);margin:10px 0 22px"></div>
+            <table class="meta-tbl">
+              <tr><td>Đề tài</td><td>SeminarHub – Quản lý &amp; Đăng ký Seminar Học thuật</td></tr>
+              <tr><td>Sinh viên</td><td>Nguyễn Thống Nhứt</td></tr>
+              <tr><td>MSSV – Lớp</td><td class="mono">110124142 · DA24TTD</td></tr>
+              <tr><td>GV hướng dẫn</td><td>TS. Nguyễn Nhứt Lam</td></tr>
+            </table>
+          </div>
+          <div style="font:500 11px 'JetBrains Mono',monospace;color:#93b4e0;border-top:1px solid rgba(255,255,255,.14);padding-top:14px">
+            Phím [G] Mục lục · [T] Đổi chuyển cảnh · [L] Laser · [Ctrl+P] PDF
+          </div>
+        </div>
+
+        <div class="split-white stagger" style="justify-content:center">
+          <div>
+            <div style="font:700 12px 'JetBrains Mono',monospace;color:var(--orange);letter-spacing:.1em;text-transform:uppercase">
+              Kết thúc phần trình bày
+            </div>
+            <h1 data-mask style="font-size:54px;font-weight:900;color:var(--navy);letter-spacing:-.03em;margin-top:8px">
+              Xin trân trọng cảm ơn!
+            </h1>
+            <div class="accent-rule"></div>
+            <p style="font-size:16.5px;color:var(--text-2);line-height:1.65;max-width:650px">
+              Em xin gửi lời cảm ơn chân thành đến <b>TS. Nguyễn Nhứt Lam</b> cùng Quý Thầy Cô trong Hội đồng chấm đồ án đã lắng nghe. Em rất mong nhận được ý kiến góp ý của Quý Thầy Cô để hệ thống <b>SeminarHub</b> ngày càng hoàn thiện hơn.
+            </p>
+            <div style="margin-top:26px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="step-btn on" onclick="toggleOv()" style="padding:8px 16px">Mục lục 18 slide (G)</button>
+              <button class="step-btn" onclick="go(8)" style="padding:8px 14px">ERD 7 Bảng</button>
+              <button class="step-btn" onclick="go(9)" style="padding:8px 14px">Code Khóa dòng</button>
+              <button class="step-btn" onclick="go(10)" style="padding:8px 14px">Demo Quét QR</button>
+              <button class="step-btn" onclick="go(14)" style="padding:8px 14px">Kiểm thử 38/38</button>
+              <button class="step-btn" onclick="go(15)" style="padding:8px 14px">6 Lỗi đã sửa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Lightbox Zoom for Real Screenshots -->
+<div class="lb-modal" id="lbModal" onclick="this.classList.remove('open')">
+  <div>
+    <img id="lbImg" src="" alt="Phóng to giao diện">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<!-- Discrete Top-Right Presenter Controls -->
+<div class="ctrl">
+  <button id="prevBtn" title="Slide trước (←)">←</button>
+  <button id="nextBtn" title="Slide sau (→)">→</button>
+  <button id="fxBtn" onclick="cycleFx()" title="Đổi hiệu ứng chuyển slide (T)">FX: Blade 3D</button>
+  <button onclick="toggleLaser()" title="Bút Laser chỉ dẫn (L)">Laser</button>
+  <button onclick="toggleOv()" title="Danh sách 18 slide (G)">G</button>
+  <button onclick="toggleFs()" title="Toàn màn hình (F)">F</button>
+  <button onclick="window.print()" title="In / Lưu PDF">PDF</button>
+</div>
+
+<!-- 18-Slide Index Modal -->
+<div class="ov" id="ov" onclick="if(event.target===this)toggleOv()">
+  <div class="ov-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="font-size:17px;color:var(--navy)">Mục lục 18 Slide Báo cáo (Nhấn phím G để đóng/mở)</b>
+      <button onclick="toggleOv()" style="background:var(--navy);color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;font-weight:700">Đóng</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+</div>
+
+<script>
+const deck = document.getElementById('deck');
+const slides = [...document.querySelectorAll('.slide')];
+const progBar = document.getElementById('progBar');
+const ov = document.getElementById('ov');
+const ovGrid = document.getElementById('ovGrid');
+const lbModal = document.getElementById('lbModal');
+const lbImg = document.getElementById('lbImg');
+const laserDot = document.getElementById('laserDot');
+
+/* 1. Masked Keynote Title Reveal */
+document.querySelectorAll('[data-mask]').forEach(el => {
+  let k = 0;
+  const wrap = node => {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement('span'); w.className = 'm-wrap';
+        const i = document.createElement('span'); i.className = 'm-in';
+        i.style.setProperty('--td', `${(k++ * 0.028).toFixed(3)}s`);
+        i.textContent = part; w.appendChild(i); frag.appendChild(w);
+      });
+      return frag;
+    }
+    if (node.nodeType === 1) {
+      const c = node.cloneNode(true), w = document.createElement('span');
+      w.className = 'm-wrap'; c.classList.add('m-in');
+      c.style.setProperty('--td', `${(k++ * 0.028).toFixed(3)}s`);
+      w.appendChild(c); return w;
+    }
+    return node.cloneNode(true);
+  };
+  const nodes = [...el.childNodes].map(wrap); el.innerHTML = ''; nodes.forEach(n => el.appendChild(n));
+});
+
+/* 2. Fit 16:9 Stage */
+let cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function fit() { deck.style.transform = `scale(${Math.min(window.innerWidth / 1280, window.innerHeight / 720)})`; }
+window.addEventListener('resize', fit); fit();
+
+/* 3. Overview Index, Page Numbers & Interactive Master Footer Chapter Rail */
+const chapters = [
+  { label: 'Mở đầu', start: 1, end: 1 },
+  { label: 'Ch.1 Tổng quan', start: 2, end: 4 },
+  { label: 'Ch.2 Lý thuyết', start: 5, end: 6 },
+  { label: 'Ch.3 Thiết kế & HT', start: 7, end: 13 },
+  { label: 'Ch.4 Kiểm thử', start: 14, end: 15 },
+  { label: 'Ch.5 Kết luận', start: 16, end: 17 }
+];
+slides.forEach((sl, idx) => {
+  const ft = sl.querySelector('.ft');
+  if (ft) {
+    ft.innerHTML = `
+      <span>SeminarHub · Nguyễn Thống Nhứt (<span class="mono">110124142</span>)</span>
+      <nav class="ft-nav">${chapters.map(c => `<button class="${idx >= c.start && idx <= c.end ? 'on' : ''}" onclick="go(${c.start})">${c.label}</button>`).join('')}</nav>
+      <span class="ft-pg">${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span>
+    `;
+  }
+  const btn = document.createElement('button');
+  btn.className = 'ov-btn';
+  btn.innerHTML = `<small>SLIDE ${String(idx + 1).padStart(2, '0')}</small><b>${sl.dataset.title || ''}</b>`;
+  btn.onclick = () => go(idx);
+  ovGrid.appendChild(btn);
+});
+
+/* 4. Odometer Counter Animation */
+function countUp(el) {
+  const to = +el.dataset.count, t0 = performance.now();
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / 850);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+const trBlade = document.getElementById('trBlade');
+const trRing = document.getElementById('trRing');
+const trChTag = document.getElementById('trChTag');
+const trChTitle = document.getElementById('trChTitle');
+const fxToast = document.getElementById('fxToast');
+const fxBtn = document.getElementById('fxBtn');
+
+const fxModes = [
+  { id: 'blade', name: 'Blade 3D' },
+  { id: 'cube',  name: 'Cube 3D' },
+  { id: 'iris',  name: 'Portal Iris' }
+];
+let fxIdx = 0, toastTimer = null, transTimer = null, booted = false;
+
+function cycleFx() {
+  fxIdx = (fxIdx + 1) % fxModes.length;
+  const m = fxModes[fxIdx];
+  deck.dataset.fx = m.id;
+  if (fxBtn) fxBtn.textContent = `FX: ${m.name}`;
+  fxToast.innerHTML = `Hiệu ứng chuyển slide: <b>${m.name}</b> · Nhấn phím <b>T</b> để đổi kiểu`;
+  fxToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => fxToast.classList.remove('show'), 2000);
+}
+
+const chapterInfo = [
+  { tag: 'MỞ ĐẦU', title: 'Báo cáo Đồ án CSN', start: 0, end: 1 },
+  { tag: 'CHƯƠNG 01', title: 'Tổng quan đề tài', start: 2, end: 4 },
+  { tag: 'CHƯƠNG 02', title: 'Cơ sở lý thuyết', start: 5, end: 6 },
+  { tag: 'CHƯƠNG 03', title: 'Thiết kế & Hiện thực', start: 7, end: 13 },
+  { tag: 'CHƯƠNG 04', title: 'Kiểm thử phần mềm', start: 14, end: 15 },
+  { tag: 'CHƯƠNG 05', title: 'Kết luận & Mở rộng', start: 16, end: 17 }
+];
+const getChap = idx => chapterInfo.find(c => idx >= c.start && idx <= c.end) || chapterInfo[0];
+
+function go(n) {
+  const next = Math.max(0, Math.min(slides.length - 1, n));
+  const prev = cur;
+  const changed = booted && next !== prev;
+  const dir = next >= prev ? 'fwd' : 'bwd';
+  cur = next;
+
+  clearTimeout(transTimer);
+  slides.forEach((s, idx) => {
+    s.classList.remove('leaving', 'leaving-fwd', 'leaving-bwd', 'entering-fwd', 'entering-bwd', 'entering-chap');
+    if (changed && idx !== prev && idx !== cur) s.classList.remove('active');
+  });
+  trBlade.classList.remove('run-fwd', 'run-bwd', 'chapter-bump');
+  trRing.classList.remove('run');
+
+  if (changed) {
+    const oldS = slides[prev], newS = slides[cur];
+    const oldCh = getChap(prev), newCh = getChap(cur);
+    const crossChap = oldCh !== newCh;
+
+    oldS.classList.remove('active');
+    oldS.classList.add('leaving', `leaving-${dir}`);
+    newS.classList.add('active', `entering-${dir}`);
+
+    const fx = deck.dataset.fx || 'blade';
+    if (fx === 'blade') {
+      if (crossChap) {
+        trChTag.textContent = newCh.tag;
+        trChTitle.textContent = newCh.title;
+        trBlade.classList.add('chapter-bump');
+        newS.classList.add('entering-chap');
+      }
+      void trBlade.offsetWidth;
+      trBlade.classList.add(`run-${dir}`);
+    } else if (fx === 'iris') {
+      void trRing.offsetWidth;
+      trRing.classList.add('run');
+    }
+
+    transTimer = setTimeout(() => {
+      oldS.classList.remove('leaving', 'leaving-fwd', 'leaving-bwd');
+      newS.classList.remove('entering-fwd', 'entering-bwd', 'entering-chap');
+      trBlade.classList.remove('run-fwd', 'run-bwd', 'chapter-bump');
+      trRing.classList.remove('run');
+    }, crossChap && fx === 'blade' ? 1020 : 880);
+  } else {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+  }
+
+  booted = true;
+  [...ovGrid.children].forEach((b, idx) => b.classList.toggle('cur', idx === cur));
+  progBar.style.width = `${((cur + 1) / slides.length) * 100}%`;
+  history.replaceState(null, '', `#${cur + 1}`);
+  ov.classList.remove('open');
+  lbModal.classList.remove('open');
+  slides[cur].querySelectorAll('[data-count]').forEach(countUp);
+  if (slides[cur].querySelector('#erdBox')) requestAnimationFrame(drawErd);
+}
+
+function toggleOv() { ov.classList.toggle('open'); }
+function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+function toggleLaser() { document.body.classList.toggle('laser-on'); }
+function openZoom(src, cap = '') {
+  lbImg.src = src;
+  document.getElementById('lbCap').textContent = cap || 'Nhấn bất kỳ đâu hoặc phím ESC để đóng';
+  lbModal.classList.add('open');
+}
+
+document.getElementById('prevBtn').onclick = () => go(cur - 1);
+document.getElementById('nextBtn').onclick = () => go(cur + 1);
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { ov.classList.remove('open'); lbModal.classList.remove('open'); document.body.classList.remove('laser-on'); return; }
+  if (e.key === 'g' || e.key === 'G') { toggleOv(); return; }
+  if (e.key === 'f' || e.key === 'F') { toggleFs(); return; }
+  if (e.key === 'l' || e.key === 'L') { toggleLaser(); return; }
+  if (e.key === 't' || e.key === 'T') { cycleFx(); return; }
+  if (ov.classList.contains('open') || lbModal.classList.contains('open')) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+});
+
+let tx = 0;
+window.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+window.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+/* 5. Smooth Lerped Tilt on Cover Preview + Laser Pointer Tracking */
+let mx = innerWidth * 0.5, my = innerHeight * 0.5, lx = mx, ly = my;
+window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; laserDot.style.left = mx + 'px'; laserDot.style.top = my + 'px'; });
+(function lerpLoop() {
+  lx += (mx - lx) * 0.08; ly += (my - ly) * 0.08;
+  const nx = (lx / innerWidth - 0.5) * 2, ny = (ly / innerHeight - 0.5) * 2;
+  slides[cur].querySelectorAll('.js-tilt').forEach(el => {
+    el.style.transform = `perspective(1200px) rotateY(${nx * 3.5}deg) rotateX(${-ny * 2.8}deg)`;
+  });
+  requestAnimationFrame(lerpLoop);
+})();
+
+/* 6. Interactive Step-Through Code + Waitlist Simulator (Slide 10) */
+const codeStates = [
+  { t: 'MÔ PHỎNG: KHÓA DÒNG INNODB (FOR UPDATE)', c: '39 / 40 CHỖ', w: '97%', col: '#ea580c', m: 'Giao dịch giữ khóa ghi độc quyền trên dòng seminar, tuần tự hóa lượt đăng ký chỗ cuối cùng.' },
+  { t: 'MÔ PHỎNG: LỌC ĐỐI TƯỢNG KHÓA / LỚP', c: 'MSSV 110124...', w: '97%', col: '#1d4ed8', m: 'Đối chiếu tiền tố student_code với target_cohort; chặn đúng nếu sai khóa/lớp được chỉ định.' },
+  { t: 'MÔ PHỎNG: HẾT CHỖ → XẾP HÀNG CHỜ FIFO', c: '40 / 40 (+1 CHỜ)', w: '100%', col: '#f59e0b', m: 'activeRegistrations() >= capacity → Tự động tạo bản ghi status = waitlist cho SV B.' },
+  { t: 'MÔ PHỎNG: HỦY CHỖ → TỰ ĐÔN + GỬI MAIL', c: '40 / 40 · ĐÃ ĐÔN', w: '100%', col: '#15803d', m: 'SV A hủy → oldest() tự nâng hạng SV B lên registered và gửi ngay WaitlistPromotedMail!' }
+];
+let csIdx = 0, csManual = false;
+function setCodeStep(k, auto = false) {
+  csIdx = k;
+  if (!auto) {
+    csManual = true;
+    const cp = document.getElementById('codeProg');
+    if (cp) cp.classList.remove('run');
+  }
+  document.querySelectorAll('#codeTabs .code-tab').forEach((b, i) => b.classList.toggle('on', i === k));
+  document.querySelectorAll('#regCode > div').forEach(l => l.classList.toggle('hl-line', l.dataset.cs === String(k)));
+  const st = codeStates[k];
+  document.getElementById('simTitle').textContent = st.t;
+  document.getElementById('simCap').textContent = st.c;
+  const bar = document.getElementById('simBar'); bar.style.width = st.w; bar.style.background = st.col;
+  document.getElementById('simMsg').textContent = st.m;
+}
+setInterval(() => { if (cur === 9 && !csManual) setCodeStep((csIdx + 1) % 4, true); }, 2800);
+
+/* 6b. Interactive 58-Routes Bar <-> Table Sync + Gentle Auto-Spotlight (Slide 8) */
+const routeLabels = [
+  '5 Công khai (8.6%) — Không yêu cầu đăng nhập',
+  '8 Khách Auth (13.8%) — Middleware guest',
+  '12 Người dùng (20.7%) — Middleware auth',
+  '8 Hiện trường (13.8%) — Middleware auth, StaffOrAdmin',
+  '25 Quản trị (43.1%) — Middleware auth, AdminOnly'
+];
+let routeAutoIdx = 0, routeManual = false;
+function hiRoute(idx, manual = false) {
+  if (manual) routeManual = true;
+  const rows = document.querySelectorAll('#routeTbl tbody tr');
+  rows.forEach((r, i) => r.classList.toggle('row-hi', i === idx));
+  const hint = document.getElementById('routeHint');
+  if (hint) hint.textContent = idx >= 0 ? routeLabels[idx] : '5 Công khai · 8 Guest · 12 User · 8 Staff · 25 Admin';
+}
+setInterval(() => {
+  if (cur === 7 && !routeManual) {
+    hiRoute(routeAutoIdx);
+    routeAutoIdx = (routeAutoIdx + 1) % 5;
+  }
+}, 2200);
+
+/* 6c. Interactive Dashboard Date-Filter Switcher (Replays Curve-Draw + Live Pulse Ring!) */
+const dashModes = [
+  {
+    title: 'Dashboard lọc thời gian',
+    line: 'M 24,78 C 80,76 112,56 154,54 C 198,52 240,36 292,28 C 344,20 392,16 438,14',
+    area: 'M 24,78 C 80,76 112,56 154,54 C 198,52 240,36 292,28 C 344,20 392,16 438,14 L 438,90 L 24,90 Z',
+    dots: [[24,78],[154,54],[292,28],[438,14]],
+    lbls: [[24,'Tuần 1'],[154,'Tuần 2'],[292,'Tuần 3'],[438,'Tuần 4']],
+    kpis: ['4', '13', '38.5%', '+20 ĐRL']
+  },
+  {
+    title: 'Xu hướng 6 tháng (Minh họa)',
+    line: 'M 18,80 C 65,78 86,58 112,60 C 146,62 166,68 198,62 C 236,55 256,34 288,33 C 324,32 346,20 374,18 C 406,16 426,11 444,10',
+    area: 'M 18,80 C 65,78 86,58 112,60 C 146,62 166,68 198,62 C 236,55 256,34 288,33 C 324,32 346,20 374,18 C 406,16 426,11 444,10 L 444,90 L 18,90 Z',
+    dots: [[18,80],[112,60],[198,62],[288,33],[374,18],[444,10]],
+    lbls: [[18,'T07'],[112,'T08'],[198,'T09'],[288,'T10'],[374,'T11'],[444,'T12']],
+    kpis: ['5 mở', '26', '8 diễn giả', 'CSV 3 cấp']
+  }
+];
+function setDashRange(idx) {
+  const d = dashModes[idx];
+  document.querySelectorAll('#dashTabs .step-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+  document.getElementById('dashTitle').textContent = d.title;
+  const line = document.getElementById('chLine'), area = document.getElementById('chArea');
+  line.setAttribute('d', d.line); area.setAttribute('d', d.area);
+  line.style.animation = 'none'; area.style.animation = 'none';
+  void line.getBoundingClientRect();
+  line.style.animation = ''; area.style.animation = '';
+  document.getElementById('chDots').innerHTML = d.dots.map(([x, y], i) => {
+    const last = i === d.dots.length - 1;
+    return (last ? `<circle class="ch-ring" cx="${x}" cy="${y}" r="4.5"/>` : '') +
+      `<circle cx="${x}" cy="${y}" r="${last ? 4.2 : 3.5}" fill="${last ? '#ea580c' : '#071328'}"/>`;
+  }).join('');
+  document.getElementById('chLbls').innerHTML = d.lbls.map(([x, t]) => `<text x="${x}" y="106">${t}</text>`).join('');
+  d.kpis.forEach((v, i) => document.getElementById(`dm${i + 1}`).textContent = v);
+}
+
+/* 7. Interactive Live QR Validator Demo — 3 Scenarios + Ripple Flash + Staggered QR Mosaic */
+const qrCases = [
+  { ok: true,  msg: '✓ Hợp lệ — Đã điểm danh buổi #2 lúc 14:02 (+3 ĐRL)' },
+  { ok: false, msg: '✘ Từ chối — Mã SEMINAR:5 không khớp buổi hiện tại (#2)!' },
+  { ok: false, msg: '✘ Từ chối — Vé đang ở trạng thái waitlist (chưa được đôn chỗ)!' }
+];
+function testQr(mode) {
+  const c = qrCases[mode] || qrCases[0];
+  const res = document.getElementById('qrRes');
+  [0, 1, 2].forEach(i => {
+    const b = document.getElementById(`qBtn${i}`);
+    b.classList.toggle('on', i === mode && c.ok);
+    b.classList.toggle('on-or', i === mode && !c.ok);
+  });
+  res.classList.toggle('err', !c.ok);
+  res.textContent = c.msg;
+  const box = document.getElementById('qrBox');
+  if (box) {
+    box.classList.remove('flash-ok', 'flash-err');
+    void box.offsetWidth;
+    box.classList.add(c.ok ? 'flash-ok' : 'flash-err');
+  }
+  document.querySelectorAll('#qrCode > div').forEach(l => {
+    const m = l.dataset.qr === String(mode);
+    l.classList.toggle('hl-ok', m && c.ok);
+    l.classList.toggle('hl-err', m && !c.ok);
+  });
+}
+(function initQr() {
+  const g = document.getElementById('qrGrid'); if (!g) return;
+  let s = 31, h = ''; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let y = 0; y < 13; y++) for (let x = 0; x < 13; x++) {
+    const tl = x < 4 && y < 4, tr = x > 8 && y < 4, bl = x < 4 && y > 8;
+    let on = r() > 0.45;
+    if (tl || tr || bl) { const lx = tr ? x - 9 : x, ly = bl ? y - 9 : y; on = lx === 0 || lx === 3 || ly === 0 || ly === 3 || (lx === 1 && ly === 1) || (lx === 2 && ly === 2); }
+    const d = ((x + y) * 0.022).toFixed(3);
+    h += `<s class="${on ? '' : 'w'}" style="--qd:${d}s"></s>`;
+  }
+  g.innerHTML = h;
+})();
+
+/* 8. Self-Drawing Blueprint ERD + Dual Live Pulses + Orange Hover Subgraph Focus (Slide 9) */
+function drawErd() {
+  const box = document.getElementById('erdBox'), svg = document.getElementById('erdSvg');
+  if (!box || !svg) return;
+  box.querySelectorAll('.rel-n').forEach(n => n.remove());
+  svg.innerHTML = '';
+  svg.setAttribute('viewBox', `0 0 ${box.offsetWidth} ${box.offsetHeight}`);
+
+  const pt = (id, side, ratio = 0.5) => {
+    const e = document.getElementById(id), x = e.offsetLeft, y = e.offsetTop, w = e.offsetWidth, h = e.offsetHeight;
+    if (side === 'l') return { x, y: y + h * ratio, dx: -1, dy: 0 };
+    if (side === 'r') return { x: x + w, y: y + h * ratio, dx: 1, dy: 0 };
+    if (side === 't') return { x: x + w * ratio, y, dx: 0, dy: -1 };
+    return { x: x + w * ratio, y: y + h, dx: 0, dy: 1 };
+  };
+
+  const rels = [
+    ['t-users', 'r', 0.42, 't-sem', 'l', 0.28, '1', 'N'],
+    ['t-users', 'r', 0.80, 't-reg', 'l', 0.35, '1', 'N'],
+    ['t-users', 'b', 0.50, 't-logs', 't', 0.50, '1', 'N'],
+    ['t-sem',   'b', 0.50, 't-reg', 't', 0.50, '1', 'N'],
+    ['t-cat',   'l', 0.50, 't-sem', 'r', 0.18, '1', 'N'],
+    ['t-sem',   'r', 0.54, 't-fb',  'l', 0.50, '1', 'N'],
+    ['t-sem',   'r', 0.82, 't-qa',  'l', 0.38, '1', 'N'],
+  ];
+
+  rels.forEach(([a, as, ar, b, bs, br, c1, c2], idx) => {
+    const A = pt(a, as, ar), B = pt(b, bs, br), k = 50, pid = `ep${idx}`, dur = (2.6 + (idx % 3) * 0.45).toFixed(2);
+    const d = `M ${A.x} ${A.y} C ${A.x + A.dx * k} ${A.y + A.dy * k}, ${B.x + B.dx * k} ${B.y + B.dy * k}, ${B.x} ${B.y}`;
+    svg.insertAdjacentHTML('beforeend', `
+      <g class="erd-edge" data-a="${a}" data-b="${b}">
+        <path id="${pid}" class="erd-path" style="--ed:${(0.24 + idx * 0.08).toFixed(2)}s" d="${d}"/>
+        <circle r="3.4" fill="#ea580c"><animateMotion dur="${dur}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>
+        <circle r="2.2" fill="#f59e0b" opacity="0.7"><animateMotion dur="${dur}s" begin="${(dur / 2).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>
+      </g>
+    `);
+    [[A, c1], [B, c2]].forEach(([P, txt]) => {
+      const t = document.createElement('div');
+      t.className = 'rel-n'; t.textContent = txt; t.dataset.a = a; t.dataset.b = b;
+      t.style.setProperty('--rd', `${(0.55 + idx * 0.06).toFixed(2)}s`);
+      t.style.left = `${P.x + P.dx * 14}px`; t.style.top = `${P.y + P.dy * 14}px`;
+      box.appendChild(t);
+    });
+  });
+}
+
+const erdEl = document.getElementById('erdBox');
+document.querySelectorAll('.ent').forEach(ent => {
+  ent.addEventListener('mouseenter', () => {
+    const rels = (ent.dataset.rel || '').split(',');
+    erdEl.classList.add('focus');
+    document.querySelectorAll('.ent').forEach(o => o.classList.toggle('lit', o === ent || rels.includes(o.id)));
+    document.querySelectorAll('.erd-edge, .rel-n').forEach(el => {
+      const ok = el.dataset.a === ent.id || el.dataset.b === ent.id;
+      el.style.opacity = ok ? '1' : '0.14';
+      if (el.classList.contains('erd-edge')) el.classList.toggle('hi', ok);
+    });
+  });
+  ent.addEventListener('mouseleave', () => {
+    erdEl.classList.remove('focus');
+    document.querySelectorAll('.ent').forEach(o => o.classList.remove('lit'));
+    document.querySelectorAll('.erd-edge, .rel-n').forEach(el => {
+      el.style.opacity = '1';
+      el.classList.remove('hi');
+    });
+  });
+});
+
+/* 9. Subtle Living Constellation Mesh inside Midnight Navy Master Panels (Slide 1 & 18) */
+document.querySelectorAll('.navy-net').forEach(cv => {
+  const ctx = cv.getContext('2d');
+  const W = cv.width = 435, H = cv.height = 720;
+  const pts = Array.from({ length: 24 }, (_, i) => ({
+    x: (i * 73) % W, y: (i * 119) % H,
+    vx: ((i % 2 ? 1 : -1) * (0.18 + (i % 5) * 0.05)),
+    vy: ((i % 3 ? -1 : 1) * (0.16 + (i % 4) * 0.05)),
+    warm: i % 3 === 0
+  }));
+  (function loop() {
+    if (cv.closest('.slide').classList.contains('active')) {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.hypot(dx, dy);
+          if (d < 120) {
+            ctx.strokeStyle = `rgba(147, 180, 224, ${(1 - d / 120) * 0.22})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+      }
+      for (const p of pts) {
+        ctx.fillStyle = p.warm ? 'rgba(245, 158, 11, 0.7)' : 'rgba(96, 165, 250, 0.55)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.warm ? 2.1 : 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    requestAnimationFrame(loop);
+  })();
+});
+
+go(cur);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "SeminarHub - Cổng Hội thảo Khoa CNTT",
+  "short_name": "SeminarHub",
+  "description": "Cổng đăng ký, điểm danh QR và quản lý seminar học thuật Khoa CNTT",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F9FA",
+  "theme_color": "#E86A17",
+  "icons": [
+    {
+      "src": "/images/logo_chinh_csn-transparent.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
