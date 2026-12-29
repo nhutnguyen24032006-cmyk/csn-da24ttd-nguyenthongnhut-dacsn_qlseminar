@@ -108,4 +108,4 @@ Các cột lọc/sắp xếp trọng tâm trên `seminars`, `registrations`, `us
 ```bash
 php artisan test
 ```
-Bộ kiểm thử hiện gồm **49 ca kiểm thử PHPUnit (336 assertions)** bao phủ xác thực, phân quyền 4 vai trò, hàng chờ, điểm danh QR, Q&A bền vững, chứng nhận, REST API, thống kê và kiểm soát chống N+1 (`preventLazyLoading`).
+Bộ kiểm thử hiện gồm **57 ca kiểm thử PHPUnit (407 assertions)** bao phủ xác thực, phân quyền 4 vai trò, hàng chờ, điểm danh QR, Q&A bền vững, chứng nhận, REST API, thống kê và kiểm soát chống N+1 (`preventLazyLoading`).

@@ -1,5 +1,24 @@
 # Hướng dẫn cài đặt SeminarHub
 
+## Sơ đồ triển khai hệ thống
+
+```mermaid
+flowchart LR
+    Client["Trình duyệt người dùng<br/>(Sinh viên / CTV / BTC / Admin)"]
+    Web["Web Server<br/>(Laragon Apache/Nginx hoặc php artisan serve)"]
+    App["Ứng dụng Laravel 13<br/>(Routes, Middleware 4 vai trò,<br/>Controllers, Blade + Vite)"]
+    Worker["Queue Worker &amp; Scheduler<br/>(queue:work / seminars:send-reminders)"]
+    DB[("MySQL 8<br/>quan_ly_seminar")]
+    Storage[("Lưu trữ tệp công khai<br/>storage/app/public ↔ public/storage")]
+
+    Client -->|"HTTP/HTTPS"| Web
+    Web --> App
+    App --> DB
+    App --> Storage
+    Worker --> DB
+    App -.->|"Gửi mail bất đồng bộ"| Worker
+```
+
 ## Yêu cầu
 
 - PHP 8.3 trở lên
@@ -21,6 +40,8 @@ php artisan key:generate
 php artisan storage:link
 ```
 
+## Khởi tạo cơ sở dữ liệu
+
 Tạo database rỗng trong MySQL:
 
 ```sql
@@ -38,20 +59,32 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Tạo bảng và dữ liệu mẫu bằng migrations và seeder:
+Có thể khởi tạo bảng và dữ liệu mẫu bằng **một trong hai cách**:
 
-```powershell
-php artisan migrate --seed
-```
+- **Cách 1 (khuyên dùng) — Chạy Migrations & Seeder:**
+  ```powershell
+  php artisan migrate --seed
+  ```
+- **Cách 2 — Nhập bản sao lưu SQL mẫu đính kèm:**
+  ```powershell
+  mysql -h 127.0.0.1 -u root quan_ly_seminar < ..\..\setup\quan_ly_seminar.sql
+  ```
 
-Chạy ứng dụng:
+## Chạy ứng dụng
 
 ```powershell
 php artisan serve
 ```
 
-Mở `http://localhost:8000`. Tài khoản demo được liệt kê trong README ở thư mục gốc. Nếu bật hàng đợi email database, mở terminal thứ hai trong `src/quan-ly-seminar` và chạy `php artisan queue:work`.
+Mở `http://localhost:8000`. Tài khoản mẫu được liệt kê trong [README.md](../README.md) ở thư mục gốc. Nếu bật hàng đợi email (`QUEUE_CONNECTION=database`), mở terminal thứ hai trong `src/quan-ly-seminar` và chạy:
 
-## Database
+```powershell
+php artisan queue:work
+```
 
-Repository hiện không kèm file dump `.sql`. Cấu trúc database và dữ liệu mẫu được tạo từ các migration và seeder trong `src/quan-ly-seminar/database/`.
+## Chạy kiểm thử tự động
+
+```powershell
+Set-Location src/quan-ly-seminar
+php artisan test
+```
