@@ -95,7 +95,8 @@
           </button>
         </form>
 
-        {{-- Điền nhanh tài khoản dùng thử chỉ với 1 lần nhấn --}}
+        @if(app()->isLocal())
+        {{-- Điền nhanh tài khoản dùng thử chỉ với 1 lần nhấn (chỉ hiển thị ở môi trường local) --}}
         <div class="mt-4 p-3 auth-demo-box">
           <div style="font-weight:800;font-size:.78rem;color:var(--text);margin-bottom:.55rem">
             <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Tài khoản dùng thử (nhấn để điền nhanh):
@@ -127,6 +128,7 @@
             </div>
           </div>
         </div>
+        @endif
 
         <div class="text-center mt-4" style="padding-top:1rem;border-top:1px solid var(--border-subtle)">
           <span style="font-size:.88rem;color:var(--text-secondary)">Chưa có tài khoản?</span>

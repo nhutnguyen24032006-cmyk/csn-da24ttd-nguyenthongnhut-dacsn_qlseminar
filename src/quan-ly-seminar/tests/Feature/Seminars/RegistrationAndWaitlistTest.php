@@ -427,4 +427,35 @@ class RegistrationAndWaitlistTest extends TestCase
         Mail::assertQueued(WaitlistPromotedMail::class, fn ($mail) => $mail->hasTo('wait1@test.com'));
         Mail::assertNotQueued(WaitlistPromotedMail::class, fn ($mail) => $mail->hasTo('wait2@test.com'));
     }
+
+    public function test_reminder_command_skips_inactive_users(): void
+    {
+        Mail::fake();
+
+        $admin = User::factory()->create(['role' => 'admin']);
+        $activeStudent = User::factory()->create(['role' => 'user', 'email' => 'active_rem@test.com', 'is_active' => true]);
+        $lockedStudent = User::factory()->create(['role' => 'user', 'email' => 'locked_rem@test.com', 'is_active' => false]);
+
+        $seminar = Seminar::create([
+            'title' => 'Seminar Nhắc Lịch Lọc Khóa',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. Remind',
+            'location' => 'Phòng R1',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addHours(10),
+            'ends_at' => now()->addHours(12),
+            'register_until' => now()->addHours(8),
+            'capacity' => 20,
+            'status' => 'open',
+        ]);
+
+        Registration::create(['user_id' => $activeStudent->id, 'seminar_id' => $seminar->id, 'status' => 'registered']);
+        Registration::create(['user_id' => $lockedStudent->id, 'seminar_id' => $seminar->id, 'status' => 'registered']);
+
+        $this->artisan('seminars:send-reminders')->assertExitCode(0);
+
+        Mail::assertQueued(SeminarReminderMail::class, 1);
+        Mail::assertQueued(SeminarReminderMail::class, fn (SeminarReminderMail $mail) => $mail->hasTo('active_rem@test.com'));
+        Mail::assertNotQueued(SeminarReminderMail::class, fn (SeminarReminderMail $mail) => $mail->hasTo('locked_rem@test.com'));
+    }
 }

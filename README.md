@@ -27,8 +27,7 @@ Hướng dẫn cài đặt đầy đủ nằm trong [setup/README.md](setup/READ
 
 - [Báo cáo PDF](thesis/pdf/Bao_Cao_Do_An_CSN_Nguyen_Thong_Nhut_110124142_Final.pdf)
 - [Slide bảo vệ](thesis/abs/Bao_Cao_Do_An_CSN_SeminarHub_Nguyen_Thong_Nhut_110124142.pptx)
-- [Slide báo cáo tiến độ](progress-report/)
-- [Slide dạng web](thesis/html/web-slides/)
+- [Báo cáo tiến độ tuần](progress-report/)
 - [Tài liệu tham khảo và logo](thesis/refs/)
 
 ## Tài khoản thử nghiệm

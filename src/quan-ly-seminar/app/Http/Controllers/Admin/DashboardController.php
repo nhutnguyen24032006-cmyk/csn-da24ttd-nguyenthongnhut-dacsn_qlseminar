@@ -9,6 +9,7 @@ use App\Models\Feedback;
 use App\Models\Registration;
 use App\Models\Seminar;
 use App\Models\User;
+use App\Support\CsvHelper;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -204,6 +205,16 @@ class DashboardController extends Controller
             ];
         });
 
+        $uncategorized = $seminars->whereNull('category_id');
+        if ($uncategorized->isNotEmpty()) {
+            $byCategory->push([
+                'name' => 'Chưa phân loại',
+                'seminars_count' => $uncategorized->count(),
+                'registrations_count' => (int) $uncategorized->sum('registrations_count'),
+                'checked_in_count' => (int) $uncategorized->sum('checked_in_count'),
+            ]);
+        }
+
         // Thống kê xu hướng theo từng tháng (YYYY-MM)
         $byMonth = $seminars
             ->filter(fn (Seminar $seminar): bool => $seminar->starts_at !== null)
@@ -326,7 +337,7 @@ class DashboardController extends Controller
                 $rate = $regCount > 0 ? round(($checkCount / $regCount) * 100, 1) : 0;
                 $avg = $seminar->feedbacks_avg_rating !== null ? round((float) $seminar->feedbacks_avg_rating, 1) : '';
 
-                fputcsv($handle, [
+                fputcsv($handle, CsvHelper::sanitizeRow([
                     $index + 1,
                     $seminar->title,
                     $seminar->category->name ?? 'Chưa phân loại',
@@ -342,7 +353,7 @@ class DashboardController extends Controller
                     (int) ($seminar->training_points ?? 0),
                     $avg,
                     (int) $seminar->feedbacks_count,
-                ]);
+                ]));
             }
 
             fclose($handle);
@@ -403,19 +414,18 @@ class DashboardController extends Controller
 
             foreach ($students as $index => $row) {
                 $user = $row['user'];
-                $phone = trim((string) ($user->phone ?? ''));
-                fputcsv($handle, [
+                fputcsv($handle, CsvHelper::sanitizeRow([
                     $index + 1,
                     $user->name ?? '',
                     $user->student_code ?? '',
                     $user->email ?? '',
-                    $phone !== '' ? '="'.str_replace('"', '', $phone).'"' : '',
+                    CsvHelper::sanitizePhone($user->phone ?? null),
                     $row['registered_count'],
                     $row['attended_count'],
                     $row['attendance_rate'],
                     $row['training_points'],
                     $row['attended_titles'],
-                ]);
+                ]));
             }
 
             fclose($handle);

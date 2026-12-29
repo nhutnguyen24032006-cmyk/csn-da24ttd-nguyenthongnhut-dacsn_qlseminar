@@ -55,7 +55,7 @@ document.addEventListener('keydown', (e) => {
 
 // ─── 3. Tìm kiếm trực tiếp từng dòng trong bảng danh sách người tham dự ───
 const liveSearch = document.getElementById('attendeeSearchInput');
-if (liveSearch) {
+if (liveSearch && liveSearch.dataset.liveFilter !== '0') {
   liveSearch.addEventListener('input', () => {
     const kw = liveSearch.value.trim().toLowerCase();
     let visible = 0;

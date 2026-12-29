@@ -64,19 +64,22 @@
               {{ $registration->isWaitlisted() ? 'Trong hàng chờ' : 'Chờ phê duyệt' }}
             </span>
           @endif
-        @elseif($seminar->isOpen())
+        @elseif($seminar->canAcceptRegistrationOrWaitlist())
           <form method="post" action="{{ route('seminars.register', $seminar) }}" class="m-0">
             @csrf
-            <button type="submit" class="btn-primary-custom px-3 py-2" style="font-size:.84rem">
-              <i class="bi bi-ticket-perforated me-1"></i>Đăng ký ngay
-            </button>
-          </form>
-        @elseif($seminar->canAcceptRegistrationOrWaitlist() && $seminar->isFull())
-          <form method="post" action="{{ route('seminars.register', $seminar) }}" class="m-0">
-            @csrf
-            <button type="submit" class="btn btn-sm btn-blue-custom px-3 py-2">
-              <i class="bi bi-hourglass-split me-1"></i>Vào hàng chờ
-            </button>
+            @if($seminar->requires_approval)
+              <button type="submit" class="btn-primary-custom px-3 py-2" style="font-size:.84rem">
+                <i class="bi bi-shield-check me-1"></i>Gửi yêu cầu duyệt
+              </button>
+            @elseif($seminar->isFull())
+              <button type="submit" class="btn btn-sm btn-blue-custom px-3 py-2">
+                <i class="bi bi-hourglass-split me-1"></i>Vào hàng chờ
+              </button>
+            @else
+              <button type="submit" class="btn-primary-custom px-3 py-2" style="font-size:.84rem">
+                <i class="bi bi-ticket-perforated me-1"></i>Đăng ký ngay
+              </button>
+            @endif
           </form>
         @else
           <span class="badge bg-secondary-subtle text-secondary px-3 py-2" style="border-radius:999px">Đã đóng</span>

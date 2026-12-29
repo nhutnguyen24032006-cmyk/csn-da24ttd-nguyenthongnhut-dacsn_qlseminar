@@ -81,7 +81,7 @@
         @if($seminar->meeting_url || $seminar->attachment_path)
           <div class="d-flex flex-wrap gap-2 mb-4">
             @if($seminar->meeting_url)
-              <a href="{{ $seminar->meeting_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-blue-custom" style="padding:.45rem .95rem;font-size:.82rem">
+              <a href="{{ $seminar->meeting_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-blue-custom" style="padding:.45rem .95rem;font-size:.82rem">
                 <i class="bi bi-camera-video-fill me-1"></i>Tham gia phòng họp trực tuyến
               </a>
             @endif

@@ -274,7 +274,16 @@ class SeminarController extends Controller
             ->limit(3)
             ->get();
 
-        return view('seminars.show', compact('seminar', 'joined', 'registration', 'relatedSeminars', 'myFeedback', 'conflictingSeminar'));
+        // Nạp danh sách ID câu hỏi mà người dùng hiện tại đã bình chọn (1 truy vấn duy nhất từ DB)
+        $upvotedQuestionIds = Auth::check() && $seminar->questions->isNotEmpty()
+            ? DB::table('seminar_question_upvotes')
+                ->where('user_id', Auth::id())
+                ->whereIn('seminar_question_id', $seminar->questions->pluck('id'))
+                ->pluck('seminar_question_id')
+                ->flip()
+            : collect();
+
+        return view('seminars.show', compact('seminar', 'joined', 'registration', 'relatedSeminars', 'myFeedback', 'conflictingSeminar', 'upvotedQuestionIds'));
     }
 
     /**

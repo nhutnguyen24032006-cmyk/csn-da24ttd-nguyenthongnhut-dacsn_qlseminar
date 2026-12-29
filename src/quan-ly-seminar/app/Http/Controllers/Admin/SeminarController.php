@@ -9,6 +9,7 @@ use App\Models\ActivityLog;
 use App\Models\Category;
 use App\Models\Registration;
 use App\Models\Seminar;
+use App\Support\CsvHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -450,18 +451,17 @@ class SeminarController extends Controller
                     $statusLabel = 'Chưa điểm danh';
                 }
 
-                $phone = trim((string) ($reg->user->phone ?? ''));
-                fputcsv($handle, [
+                fputcsv($handle, CsvHelper::sanitizeRow([
                     $index + 1,
                     $reg->user->name ?? '',
                     $reg->user->student_code ?? '',
                     $reg->user->email ?? '',
-                    $phone !== '' ? '="'.str_replace('"', '', $phone).'"' : '',
+                    CsvHelper::sanitizePhone($reg->user->phone ?? null),
                     $reg->created_at ? $reg->created_at->format('d/m/Y H:i') : '',
                     $statusLabel,
                     $reg->checked_in_at ? $reg->checked_in_at->format('d/m/Y H:i') : '',
                     $reg->checked_out_at ? $reg->checked_out_at->format('d/m/Y H:i') : '',
-                ]);
+                ]));
             }
 
             fclose($handle);

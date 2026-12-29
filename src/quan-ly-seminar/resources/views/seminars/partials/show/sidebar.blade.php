@@ -25,7 +25,7 @@
               $googleCalUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text={$calTitle}&dates={$calStart}/{$calEnd}&details={$calDetails}&location={$calLocation}&ctz=Asia/Ho_Chi_Minh";
             @endphp
             <div class="d-flex flex-wrap gap-3 mt-1">
-              <a href="{{ $googleCalUrl }}" target="_blank" class="text-decoration-none d-inline-block" style="font-size:.75rem;font-weight:600;color:var(--primary)">
+              <a href="{{ $googleCalUrl }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none d-inline-block" style="font-size:.75rem;font-weight:600;color:var(--primary)">
                 <i class="bi bi-calendar-plus me-1"></i>Google Calendar
               </a>
               <a href="{{ route('seminars.calendar', $seminar) }}" class="text-decoration-none d-inline-block" style="font-size:.75rem;font-weight:600;color:var(--orange)">
@@ -137,7 +137,7 @@
                   <i class="bi bi-qr-code me-1"></i>Xem vé QR điểm danh
                 </button>
                 @if($registration->isCheckedIn())
-                  <a href="{{ route('seminars.certificate', $seminar) }}" target="_blank" class="btn btn-outline-success w-100 mb-2" style="border-radius:var(--radius-sm);font-weight:700;font-size:.85rem;padding:.6rem">
+                  <a href="{{ route('seminars.certificate', $seminar) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success w-100 mb-2" style="border-radius:var(--radius-sm);font-weight:700;font-size:.85rem;padding:.6rem">
                     <i class="bi bi-award-fill me-1"></i>Tải Giấy chứng nhận (PDF)
                   </a>
                 @endif
@@ -150,31 +150,48 @@
                   </button>
                 </form>
               @endif
-            @elseif($seminar->isOpen())
+            @elseif($seminar->canAcceptRegistrationOrWaitlist())
               @if(isset($conflictingSeminar) && $conflictingSeminar)
                 <div class="p-2 px-3 mb-2" style="background:var(--yellow-soft);color:var(--yellow);border:1px solid rgba(245,158,11,.35);border-radius:var(--radius-sm);font-size:.78rem;line-height:1.5">
                   <i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Lưu ý trùng lịch:</strong> Bạn đã đăng ký chuyên đề <em>“{{ $conflictingSeminar->title }}”</em> ({{ $conflictingSeminar->starts_at->format('H:i') }} – {{ $conflictingSeminar->ends_at->format('H:i d/m') }}).
                 </div>
               @endif
-              <form method="post" action="{{ route('seminars.register', $seminar) }}">
-                @csrf
-                <button type="submit" class="btn-primary-custom w-100" style="padding:.8rem;font-size:.95rem">
-                  <i class="bi bi-ticket-perforated me-1"></i>Đăng ký tham dự ngay
-                </button>
-              </form>
-              <div class="text-center mt-2" style="font-size:.75rem;color:var(--text-muted)">
-                <i class="bi bi-shield-check text-success me-1"></i>Miễn phí · Xác nhận trực tuyến
-              </div>
-            @elseif($seminar->canAcceptRegistrationOrWaitlist() && $seminar->isFull())
-              <div class="p-2 mb-2 text-center" style="background:var(--accent-soft);color:var(--accent);border-radius:var(--radius-sm);font-weight:700;font-size:.82rem">
-                <i class="bi bi-exclamation-triangle-fill me-1"></i>Đã đủ chỗ chính thức ({{ $seminar->waitlist_count ?? 0 }} người đang chờ)
-              </div>
-              <form method="post" action="{{ route('seminars.register', $seminar) }}">
-                @csrf
-                <button type="submit" class="btn btn-blue-custom w-100" style="padding:.8rem;font-size:.92rem">
-                  <i class="bi bi-hourglass-split me-1"></i>Đăng ký vào danh sách chờ
-                </button>
-              </form>
+              @if($seminar->requires_approval)
+                @if($seminar->isFull())
+                  <div class="p-2 mb-2 text-center" style="background:var(--accent-soft);color:var(--accent);border-radius:var(--radius-sm);font-weight:700;font-size:.82rem">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i>Đã đủ chỗ chính thức — khi được duyệt bạn có thể vào danh sách chờ
+                  </div>
+                @endif
+                <form method="post" action="{{ route('seminars.register', $seminar) }}">
+                  @csrf
+                  <button type="submit" class="btn-primary-custom w-100" style="padding:.8rem;font-size:.95rem">
+                    <i class="bi bi-shield-check me-1"></i>Gửi yêu cầu đăng ký (Chờ duyệt)
+                  </button>
+                </form>
+                <div class="text-center mt-2" style="font-size:.75rem;color:var(--text-muted)">
+                  <i class="bi bi-info-circle text-primary me-1"></i>Ban tổ chức sẽ xem xét và phản hồi qua email
+                </div>
+              @elseif($seminar->isFull())
+                <div class="p-2 mb-2 text-center" style="background:var(--accent-soft);color:var(--accent);border-radius:var(--radius-sm);font-weight:700;font-size:.82rem">
+                  <i class="bi bi-exclamation-triangle-fill me-1"></i>Đã đủ chỗ chính thức ({{ $seminar->waitlist_count ?? 0 }} người đang chờ)
+                </div>
+                <form method="post" action="{{ route('seminars.register', $seminar) }}">
+                  @csrf
+                  <button type="submit" class="btn btn-blue-custom w-100" style="padding:.8rem;font-size:.92rem">
+                    <i class="bi bi-hourglass-split me-1"></i>Đăng ký vào danh sách chờ
+                  </button>
+                </form>
+              @else
+                <form method="post" action="{{ route('seminars.register', $seminar) }}">
+                  @csrf
+                  <button type="submit" class="btn-primary-custom w-100" style="padding:.8rem;font-size:.95rem">
+                    <i class="bi bi-ticket-perforated me-1"></i>Đăng ký tham dự ngay
+                  </button>
+                </form>
+                <div class="text-center mt-2" style="font-size:.75rem;color:var(--text-muted)">
+                  <i class="bi bi-shield-check text-success me-1"></i>Miễn phí · Xác nhận trực tuyến
+                </div>
+              @endif
             @else
               <div class="p-3 text-center" style="background:var(--paper);color:var(--text-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.85rem">
                 <i class="bi bi-lock-fill me-1"></i>Buổi seminar này hiện đã đóng đăng ký.

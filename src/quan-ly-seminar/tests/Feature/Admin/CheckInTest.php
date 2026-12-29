@@ -404,10 +404,94 @@ class CheckInTest extends TestCase
         $page1 = $this->actingAs($admin)->get(route('admin.seminars.show', $seminar));
         $page1->assertOk()
             ->assertSee('28 người')
+            ->assertSee('class="pagination"', false)
             ->assertViewHas('regs', fn ($regs): bool => $regs->count() === 25 && $regs->total() === 28);
 
         $page2 = $this->actingAs($admin)->get(route('admin.seminars.show', [$seminar, 'page' => 2]));
         $page2->assertOk()
             ->assertViewHas('regs', fn ($regs): bool => $regs->count() === 3 && $regs->total() === 28);
+    }
+
+    public function test_undo_checkin_rejects_waitlist_pending_and_approve_rejects_attended(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $waitUser = User::factory()->create(['role' => 'user']);
+        $pendingUser = User::factory()->create(['role' => 'user']);
+        $attendedUser = User::factory()->create(['role' => 'user']);
+
+        $seminar = Seminar::create([
+            'title' => 'Seminar Kiểm Tra Trạng Thái Checkin',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. Trạng Thái',
+            'location' => 'Phòng B1',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(2),
+            'ends_at' => now()->addDays(2)->addHours(2),
+            'register_until' => now()->addDay(),
+            'capacity' => 5,
+            'status' => 'open',
+        ]);
+
+        $waitReg = Registration::create([
+            'user_id' => $waitUser->id,
+            'seminar_id' => $seminar->id,
+            'status' => 'waitlist',
+        ]);
+        $pendingReg = Registration::create([
+            'user_id' => $pendingUser->id,
+            'seminar_id' => $seminar->id,
+            'status' => 'pending',
+        ]);
+        $attendedReg = Registration::create([
+            'user_id' => $attendedUser->id,
+            'seminar_id' => $seminar->id,
+            'status' => 'attended',
+            'checked_in_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.registrations.undo-checkin', [$seminar, $waitReg]))
+            ->assertSessionHas('err');
+        $this->assertSame('waitlist', $waitReg->fresh()->status);
+
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.registrations.undo-checkin', [$seminar, $pendingReg]))
+            ->assertSessionHas('err');
+        $this->assertSame('pending', $pendingReg->fresh()->status);
+
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.registrations.approve', [$seminar, $attendedReg]))
+            ->assertSessionHas('err');
+        $this->assertSame('attended', $attendedReg->fresh()->status);
+    }
+
+    public function test_quick_checkin_rejects_ambiguous_duplicate_student_code(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $student1 = User::factory()->create(['role' => 'user', 'student_code' => 'DUP110124']);
+        $student2 = User::factory()->create(['role' => 'user', 'student_code' => 'DUP110124']);
+
+        $seminar = Seminar::create([
+            'title' => 'Seminar Trùng MSSV',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. Trùng',
+            'location' => 'Phòng B2',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(2),
+            'ends_at' => now()->addDays(2)->addHours(2),
+            'register_until' => now()->addDay(),
+            'capacity' => 10,
+            'status' => 'open',
+        ]);
+
+        $reg1 = Registration::create(['user_id' => $student1->id, 'seminar_id' => $seminar->id, 'status' => 'registered']);
+        $reg2 = Registration::create(['user_id' => $student2->id, 'seminar_id' => $seminar->id, 'status' => 'registered']);
+
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.quick-checkin', $seminar), ['identifier' => 'DUP110124'])
+            ->assertSessionHas('err');
+
+        $this->assertNull($reg1->fresh()->checked_in_at);
+        $this->assertNull($reg2->fresh()->checked_in_at);
     }
 }

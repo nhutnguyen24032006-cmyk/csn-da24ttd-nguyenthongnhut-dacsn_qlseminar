@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -25,5 +26,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Ngăn ngừa truy vấn N+1 ẩn bằng cách chặn lazy loading ở môi trường phát triển và kiểm thử
         Model::preventLazyLoading(! app()->isProduction());
+        // Sử dụng giao diện phân trang Bootstrap 5 đồng bộ với layout
+        Paginator::useBootstrapFive();
     }
 }

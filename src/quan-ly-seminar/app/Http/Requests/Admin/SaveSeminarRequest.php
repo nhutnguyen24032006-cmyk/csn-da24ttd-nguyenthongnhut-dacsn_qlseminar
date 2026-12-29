@@ -35,7 +35,7 @@ class SaveSeminarRequest extends FormRequest
             'speaker' => 'required|string|max:150',                           // Tên diễn giả (bắt buộc)
             'speaker_bio' => 'nullable|string|max:500',                       // Giới thiệu ngắn diễn giả
             'location' => 'required|string|max:150',                          // Địa điểm tổ chức (bắt buộc)
-            'meeting_url' => 'nullable|url|max:255',                          // Link họp trực tuyến (nếu có phải đúng chuẩn URL)
+            'meeting_url' => 'nullable|url:http,https|max:255',                          // Link họp trực tuyến (chỉ chấp nhận http/https)
             'description' => 'required|string',                               // Mô tả nội dung chi tiết
             'agenda' => 'nullable|string|max:5000',                           // Lịch trình từng khung giờ
             'starts_at' => 'required|date',                                   // Thời gian bắt đầu
@@ -47,7 +47,7 @@ class SaveSeminarRequest extends FormRequest
             'requires_approval' => 'nullable|boolean',                        // Bật/tắt chế độ chờ Ban tổ chức phê duyệt
             'status' => 'required|in:draft,open,cancelled',                   // Trạng thái: bản nháp / công bố / hủy
             'banner' => 'nullable|image|max:4096',                            // Ảnh bìa (tối đa 4 MB)
-            'attachment' => 'nullable|file|max:10240',                        // Tài liệu đính kèm (tối đa 10 MB)
+            'attachment' => 'nullable|file|mimes:pdf,ppt,pptx,doc,docx,xls,xlsx,zip,rar,txt|max:10240', // Tài liệu đính kèm (tối đa 10 MB)
             'remove_banner' => 'nullable|boolean',                            // Cờ xóa ảnh bìa cũ
             'remove_attachment' => 'nullable|boolean',                        // Cờ xóa tài liệu đính kèm cũ
         ];
@@ -75,6 +75,10 @@ class SaveSeminarRequest extends FormRequest
             'capacity.required' => 'Vui lòng nhập số lượng chỗ tối đa.',
             'capacity.min' => 'Số lượng chỗ tối đa phải từ :min trở lên.',
             'capacity.max' => 'Số lượng chỗ tối đa không được vượt quá 5000.',
+            'banner.image' => 'Ảnh bìa phải là tệp hình ảnh hợp lệ.',
+            'banner.max' => 'Ảnh bìa không được vượt quá 4 MB.',
+            'attachment.mimes' => 'Tài liệu đính kèm chỉ hỗ trợ các định dạng: PDF, PPT, PPTX, DOC, DOCX, XLS, XLSX, ZIP, RAR, TXT.',
+            'attachment.max' => 'Tài liệu đính kèm không được vượt quá 10 MB.',
         ];
     }
 }

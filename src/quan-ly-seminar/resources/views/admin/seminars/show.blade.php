@@ -194,7 +194,7 @@
         <div class="col-12 col-md-6">
           <div class="input-group input-group-sm">
             <span class="input-group-text" style="background:var(--paper);border-color:var(--border)"><i class="bi bi-search"></i></span>
-            <input type="text" name="q" id="attendeeSearchInput" aria-label="Tìm người tham dự" value="{{ request('q') }}" placeholder="Tìm theo tên, email, MSSV, SĐT..." class="form-control" style="border-color:var(--border)">
+            <input type="text" name="q" id="attendeeSearchInput" data-live-filter="{{ $regs->hasPages() ? '0' : '1' }}" aria-label="Tìm người tham dự" value="{{ request('q') }}" placeholder="Tìm theo tên, email, MSSV, SĐT..." class="form-control" style="border-color:var(--border)">
           </div>
         </div>
         <div class="col-6 col-md-4">
@@ -377,7 +377,7 @@
     @endif
     @if($regs->hasPages())
       <div class="p-3 border-top" style="border-color:var(--border) !important">
-        {{ $regs->links() }}
+        {{ $regs->links('pagination::bootstrap-5') }}
       </div>
     @endif
   </div>

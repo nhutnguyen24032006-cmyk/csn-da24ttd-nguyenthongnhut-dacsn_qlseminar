@@ -530,4 +530,144 @@ class SeminarManagementTest extends TestCase
         $this->assertTrue($student->fresh()->canCheckIn());
         $this->assertFalse($student->fresh()->isAdmin());
     }
+
+    public function test_seminar_store_rejects_unsafe_meeting_url_and_disallowed_attachment_mimes(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $basePayload = [
+            'title' => 'Seminar Kiểm Tra Bảo Mật Upload',
+            'speaker' => 'TS. An Toàn',
+            'location' => 'Phòng B1',
+            'description' => 'Mô tả bảo mật',
+            'starts_at' => now()->addDays(3)->format('Y-m-d\TH:i'),
+            'ends_at' => now()->addDays(3)->addHours(2)->format('Y-m-d\TH:i'),
+            'register_until' => now()->addDays(2)->format('Y-m-d\TH:i'),
+            'capacity' => 50,
+            'status' => 'open',
+        ];
+
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.store'), $basePayload + [
+                'meeting_url' => 'javascript:alert(1)',
+            ])
+            ->assertSessionHasErrors('meeting_url');
+
+        $phpFile = UploadedFile::fake()->create('shell.php', 10, 'application/x-php');
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.store'), $basePayload + [
+                'attachment' => $phpFile,
+            ])
+            ->assertSessionHasErrors('attachment');
+
+        $htmlFile = UploadedFile::fake()->create('xss.html', 10, 'text/html');
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.store'), $basePayload + [
+                'attachment' => $htmlFile,
+            ])
+            ->assertSessionHasErrors('attachment');
+
+        $pdfFile = UploadedFile::fake()->create('tai-lieu.pdf', 100, 'application/pdf');
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.store'), $basePayload + [
+                'meeting_url' => 'https://meet.google.com/safe-room',
+                'attachment' => $pdfFile,
+            ])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect();
+    }
+
+    public function test_csv_exports_sanitize_formulas_and_dashboard_shows_uncategorized_seminars(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $student = User::factory()->create([
+            'role' => 'user',
+            'name' => '=CMD|"/C calc"!A0',
+            'student_code' => '+110124142',
+            'phone' => '0912345678',
+        ]);
+
+        $seminar = Seminar::create([
+            'title' => '@SUM(1+1) Seminar Không Phân Loại',
+            'category_id' => null,
+            'created_by' => $admin->id,
+            'speaker' => '-Diễn giả Test',
+            'location' => 'Phòng A1',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(2),
+            'ends_at' => now()->addDays(2)->addHours(2),
+            'register_until' => now()->addDay(),
+            'capacity' => 50,
+            'training_points' => 3,
+            'status' => 'open',
+        ]);
+
+        Registration::create([
+            'user_id' => $student->id,
+            'seminar_id' => $seminar->id,
+            'status' => 'attended',
+            'checked_in_at' => now(),
+        ]);
+
+        // Dashboard phải hiển thị nhóm Chưa phân loại cho seminar category_id = null
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Chưa phân loại');
+
+        // Kiểm tra cả 3 endpoint CSV đều khử formula injection và không dùng ="..." cho số điện thoại
+        $attendeesCsv = $this->actingAs($admin)->get(route('admin.seminars.export', $seminar))->streamedContent();
+        $this->assertStringContainsString("'=CMD|", $attendeesCsv);
+        $this->assertStringContainsString("'+110124142", $attendeesCsv);
+        $this->assertStringContainsString("'0912345678", $attendeesCsv);
+        $this->assertStringNotContainsString('="0912345678"', $attendeesCsv);
+
+        $seminarsCsv = $this->actingAs($admin)->get(route('admin.dashboard.export-seminars'))->streamedContent();
+        $this->assertStringContainsString("'@SUM(1+1)", $seminarsCsv);
+        $this->assertStringContainsString("'-Diễn giả Test", $seminarsCsv);
+
+        $studentsCsv = $this->actingAs($admin)->get(route('admin.dashboard.export-students'))->streamedContent();
+        $this->assertStringContainsString("'=CMD|", $studentsCsv);
+        $this->assertStringContainsString("'@SUM(1+1)", $studentsCsv);
+        $this->assertStringContainsString("'0912345678", $studentsCsv);
+        $this->assertStringNotContainsString('="0912345678"', $studentsCsv);
+    }
+
+    public function test_csv_import_keeps_vietnamese_name_on_row_1_matches_email_case_insensitive_and_skips_too_long_rows(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        User::factory()->create([
+            'name' => 'Người Dùng Hoa Thường',
+            'email' => 'Existing.User@Test.com',
+            'role' => 'user',
+        ]);
+
+        $seminar = Seminar::create([
+            'title' => 'Seminar Import Edge Cases',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. Import',
+            'location' => 'Phòng I2',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(2),
+            'ends_at' => now()->addDays(2)->addHours(2),
+            'register_until' => now()->addDay(),
+            'capacity' => 50,
+            'status' => 'open',
+        ]);
+
+        $tooLongName = str_repeat('A', 120);
+        $csvContent = "Nguyễn Văn Thọ,tho.nguyen@test.com,110124200,0911111222\n"
+            ."Người Dùng Trùng Hoa Thường,existing.user@test.com,110124201,0911111333\n"
+            ."{$tooLongName},toolong@test.com,110124202,0911111444\n";
+        $file = UploadedFile::fake()->createWithContent('edge.csv', $csvContent);
+
+        $this->actingAs($admin)
+            ->post(route('admin.seminars.registrations.import', $seminar), ['csv_file' => $file])
+            ->assertSessionHas('ok');
+
+        $this->assertDatabaseHas('users', ['email' => 'tho.nguyen@test.com', 'name' => 'Nguyễn Văn Thọ']);
+        $this->assertSame(2, $seminar->registrations()->count());
+        $this->assertDatabaseMissing('users', ['email' => 'toolong@test.com']);
+    }
 }

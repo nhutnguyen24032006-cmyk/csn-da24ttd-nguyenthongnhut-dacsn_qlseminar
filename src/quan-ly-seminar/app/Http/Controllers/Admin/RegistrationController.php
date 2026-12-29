@@ -55,6 +55,10 @@ class RegistrationController extends Controller
     {
         abort_unless($registration->seminar_id === $seminar->id, 404);
 
+        if (! $registration->isCheckedIn()) {
+            return back()->with('err', 'Lượt đăng ký này chưa được điểm danh, không thể hoàn tác.');
+        }
+
         $registration->loadMissing('user');
         $registration->undoCheckIn();
         $name = $registration->user->name ?? 'Người tham dự';
@@ -91,18 +95,34 @@ class RegistrationController extends Controller
     {
         abort_unless($registration->seminar_id === $seminar->id, 404);
 
-        // Nếu còn chỗ -> chuyển thành chính thức (`registered`), ngược lại đưa vào hàng chờ (`waitlist`)
-        $status = $seminar->activeRegistrations()->count() >= $seminar->capacity ? 'waitlist' : 'registered';
-        $registration->update(['status' => $status]);
-        $registration->load(['user', 'seminar']);
-        $name = $registration->user->name ?? 'Người tham dự';
+        $result = DB::transaction(function () use ($seminar, $registration) {
+            $s = Seminar::lockForUpdate()->findOrFail($seminar->id);
+            $lockedReg = $s->registrations()->lockForUpdate()->findOrFail($registration->id);
 
-        // Gửi email thông báo kết quả phê duyệt tới sinh viên
-        if ($registration->user?->email) {
-            Mail::to($registration->user->email)->send(new SeminarRegisteredMail($registration));
+            if (! $lockedReg->isPendingApproval()) {
+                return 'Lượt đăng ký này không ở trạng thái chờ phê duyệt.';
+            }
+
+            // Nếu còn chỗ -> chuyển thành chính thức (`registered`), ngược lại đưa vào hàng chờ (`waitlist`)
+            $status = $s->activeRegistrations()->count() >= $s->capacity ? 'waitlist' : 'registered';
+            $lockedReg->update(['status' => $status]);
+
+            return $lockedReg;
+        });
+
+        if (is_string($result)) {
+            return back()->with('err', $result);
         }
 
-        ActivityLog::record('registration.approve', "Đã phê duyệt đăng ký của {$name} vào seminar '{$seminar->title}'", $registration);
+        $result->load(['user', 'seminar']);
+        $name = $result->user->name ?? 'Người tham dự';
+
+        // Gửi email thông báo kết quả phê duyệt tới sinh viên
+        if ($result->user?->email) {
+            Mail::to($result->user->email)->send(new SeminarRegisteredMail($result));
+        }
+
+        ActivityLog::record('registration.approve', "Đã phê duyệt đăng ký của {$name} vào seminar '{$seminar->title}'", $result);
 
         return back()->with('ok', "Đã phê duyệt đăng ký cho {$name}.");
     }
@@ -199,13 +219,19 @@ class RegistrationController extends Controller
             }
         } else {
             // Nhánh 2: Tìm kiếm theo MSSV hoặc Email của người tham dự
-            $registration = $seminar->registrations()
+            $matchedRegistrations = $seminar->registrations()
                 ->with('user')
                 ->whereHas('user', function ($query) use ($identifier) {
                     $query->where('student_code', $identifier)
                         ->orWhere('email', $identifier);
                 })
-                ->first();
+                ->get();
+
+            if ($matchedRegistrations->count() > 1) {
+                return back()->with('err', "Có nhiều hơn 1 người tham dự trùng mã '{$identifier}'. Vui lòng điểm danh bằng Email hoặc quét mã QR vé.");
+            }
+
+            $registration = $matchedRegistrations->first();
 
             if (! $registration) {
                 // Kiểm tra xem user có tồn tại trong hệ thống nhưng chưa đăng ký buổi này hay không
@@ -249,11 +275,6 @@ class RegistrationController extends Controller
      */
     public function store(Request $request, Seminar $seminar): RedirectResponse
     {
-        // Chặn ghi danh thêm khi seminar đã đạt giới hạn sức chứa
-        if ($seminar->activeRegistrations()->count() >= $seminar->capacity) {
-            return back()->with('err', 'Seminar đã đạt sức chứa tối đa. Vui lòng tăng sức chứa trước khi ghi danh thêm.');
-        }
-
         $validated = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:150',
@@ -262,53 +283,71 @@ class RegistrationController extends Controller
             'check_in_now' => 'nullable|boolean',
         ]);
 
-        // Tìm tài khoản theo email; nếu chưa có thì tạo tài khoản mới với mật khẩu ngẫu nhiên
-        $user = User::where('email', $validated['email'])->first();
+        $checkInNow = $request->boolean('check_in_now');
 
-        if (! $user) {
-            $user = User::create([
-                'name' => $validated['name'],
-                'email' => $validated['email'],
-                'student_code' => $validated['student_code'] ?? null,
-                'phone' => $validated['phone'] ?? null,
-                'role' => 'user',
-                'password' => Hash::make(Str::random(16)),
+        $result = DB::transaction(function () use ($seminar, $validated, $checkInNow) {
+            $lockedSeminar = Seminar::lockForUpdate()->findOrFail($seminar->id);
+
+            // Chặn ghi danh thêm khi seminar đã đạt giới hạn sức chứa
+            if ($lockedSeminar->activeRegistrations()->count() >= $lockedSeminar->capacity) {
+                return 'Seminar đã đạt sức chứa tối đa. Vui lòng tăng sức chứa trước khi ghi danh thêm.';
+            }
+
+            // Tìm tài khoản theo email; nếu chưa có thì tạo tài khoản mới với mật khẩu ngẫu nhiên
+            $user = User::where('email', $validated['email'])->first();
+
+            if (! $user) {
+                $user = User::create([
+                    'name' => $validated['name'],
+                    'email' => $validated['email'],
+                    'student_code' => $validated['student_code'] ?? null,
+                    'phone' => $validated['phone'] ?? null,
+                    'role' => 'user',
+                    'password' => Hash::make(Str::random(16)),
+                ]);
+            } else {
+                // Bổ sung MSSV hoặc SĐT nếu tài khoản cũ chưa cập nhật
+                $updates = [];
+                if (empty($user->student_code) && ! empty($validated['student_code'])) {
+                    $updates['student_code'] = $validated['student_code'];
+                }
+                if (empty($user->phone) && ! empty($validated['phone'])) {
+                    $updates['phone'] = $validated['phone'];
+                }
+                if (! empty($updates)) {
+                    $user->update($updates);
+                }
+            }
+
+            // Tránh trùng đăng ký
+            if ($lockedSeminar->registrations()->where('user_id', $user->id)->exists()) {
+                return "Người dùng {$user->name} ({$user->email}) đã có trong danh sách đăng ký.";
+            }
+
+            $reg = $lockedSeminar->registrations()->create([
+                'user_id' => $user->id,
+                'status' => 'registered',
             ]);
-        } else {
-            // Bổ sung MSSV hoặc SĐT nếu tài khoản cũ chưa cập nhật
-            $updates = [];
-            if (empty($user->student_code) && ! empty($validated['student_code'])) {
-                $updates['student_code'] = $validated['student_code'];
+
+            // Đánh dấu điểm danh ngay nếu người thao tác tích chọn ô "Điểm danh ngay"
+            if ($checkInNow) {
+                $reg->checkIn();
             }
-            if (empty($user->phone) && ! empty($validated['phone'])) {
-                $updates['phone'] = $validated['phone'];
-            }
-            if (! empty($updates)) {
-                $user->update($updates);
-            }
+
+            return $reg;
+        });
+
+        if (is_string($result)) {
+            return back()->with('err', $result);
         }
 
-        // Tránh trùng đăng ký
-        if ($seminar->registrations()->where('user_id', $user->id)->exists()) {
-            return back()->with('err', "Người dùng {$user->name} ({$user->email}) đã có trong danh sách đăng ký.");
+        $result->load(['user', 'seminar']);
+        $user = $result->user;
+        if ($user?->email) {
+            Mail::to($user->email)->send(new SeminarRegisteredMail($result));
         }
 
-        $reg = $seminar->registrations()->create([
-            'user_id' => $user->id,
-            'status' => 'registered',
-        ]);
-
-        // Đánh dấu điểm danh ngay nếu người thao tác tích chọn ô "Điểm danh ngay"
-        if ($request->boolean('check_in_now')) {
-            $reg->checkIn();
-        }
-
-        $reg->load(['user', 'seminar']);
-        if ($reg->user?->email) {
-            Mail::to($reg->user->email)->send(new SeminarRegisteredMail($reg));
-        }
-
-        ActivityLog::record('registration.create', "Ghi danh thủ công {$user->name} ({$user->email}) vào seminar '{$seminar->title}'", $reg);
+        ActivityLog::record('registration.create', "Ghi danh thủ công {$user->name} ({$user->email}) vào seminar '{$seminar->title}'", $result);
 
         return back()->with('ok', "Đã thêm người tham dự {$user->name} vào buổi seminar thành công.");
     }
@@ -347,8 +386,16 @@ class RegistrationController extends Controller
             // Loại bỏ ký tự UTF-8 BOM ở đầu ô đầu tiên (nếu có)
             $firstCell = preg_replace('/^\xEF\xBB\xBF/', '', trim((string) ($row[0] ?? '')));
 
-            // Bỏ qua dòng tiêu đề ở hàng đầu tiên
-            if ($rowNumber === 1 && (stripos($firstCell, 'name') !== false || stripos($firstCell, 'họ') !== false || stripos($firstCell, 'stt') !== false)) {
+            // Bỏ qua dòng tiêu đề ở hàng đầu tiên (tránh lọc nhầm tên sinh viên như "Nguyễn Văn Thọ")
+            $firstLower = mb_strtolower($firstCell);
+            $secondLower = mb_strtolower(trim((string) ($row[1] ?? '')));
+            if ($rowNumber === 1 && ! filter_var($secondLower, FILTER_VALIDATE_EMAIL) && (
+                str_contains($firstLower, 'họ tên')
+                || str_contains($firstLower, 'họ và tên')
+                || str_contains($firstLower, 'name')
+                || $firstLower === 'stt'
+                || str_contains($secondLower, 'email')
+            )) {
                 continue;
             }
 
@@ -358,8 +405,16 @@ class RegistrationController extends Controller
             $studentCode = trim((string) ($row[2] ?? '')) ?: null;
             $phone = trim((string) ($row[3] ?? '')) ?: null;
 
-            // Bỏ qua dòng thiếu tên, email sai định dạng hoặc trùng email ngay trong cùng file CSV
-            if ($name === '' || ! filter_var($email, FILTER_VALIDATE_EMAIL) || isset($seenEmails[$emailKey])) {
+            // Bỏ qua dòng thiếu tên, email sai định dạng, vượt độ dài cột hoặc trùng email ngay trong cùng file CSV
+            if (
+                $name === ''
+                || ! filter_var($email, FILTER_VALIDATE_EMAIL)
+                || isset($seenEmails[$emailKey])
+                || mb_strlen($name) > 100
+                || strlen($email) > 150
+                || ($studentCode !== null && mb_strlen($studentCode) > 20)
+                || ($phone !== null && mb_strlen($phone) > 15)
+            ) {
                 $skipped++;
 
                 continue;
@@ -382,12 +437,15 @@ class RegistrationController extends Controller
 
         // Bước 2: Nạp trước user & lượt đăng ký hiện có rồi ghi hàng loạt trong transaction (tránh N+1 query)
         if ($parsedRows !== []) {
-            $emails = array_column($parsedRows, 'email');
+            $emailKeys = array_column($parsedRows, 'email_key');
             $existingUsers = collect();
-            foreach (array_chunk($emails, 500) as $emailChunk) {
-                User::whereIn('email', $emailChunk)->get()->each(function (User $u) use ($existingUsers): void {
-                    $existingUsers->put(strtolower($u->email), $u);
-                });
+            foreach (array_chunk($emailKeys, 500) as $emailChunk) {
+                $placeholders = implode(',', array_fill(0, count($emailChunk), '?'));
+                User::whereRaw("LOWER(email) IN ({$placeholders})", $emailChunk)
+                    ->get()
+                    ->each(function (User $u) use ($existingUsers): void {
+                        $existingUsers->put(strtolower($u->email), $u);
+                    });
             }
 
             DB::transaction(function () use ($seminar, $parsedRows, $existingUsers, $checkInNow, &$added, &$skipped): void {

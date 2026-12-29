@@ -25,7 +25,7 @@
               </div>
               @auth
                 @php
-                  $hasUpvoted = \Illuminate\Support\Facades\Cache::has("seminar_question_upvote:{$q->id}:".auth()->id());
+                  $hasUpvoted = isset($upvotedQuestionIds) && $upvotedQuestionIds->has($q->id);
                   $canDeleteQuestion = auth()->user()->canCheckIn() || $q->user_id === auth()->id();
                 @endphp
                 <div class="d-inline-flex align-items-center gap-1">

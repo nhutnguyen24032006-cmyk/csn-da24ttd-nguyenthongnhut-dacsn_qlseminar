@@ -7,6 +7,7 @@ use App\Models\Seminar;
 use App\Models\SeminarQuestion;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
@@ -308,5 +309,118 @@ class CertificateAndInteractionTest extends TestCase
             ->assertOk()
             ->assertSee('Lưu ý trùng lịch:')
             ->assertSee('Seminar Sáng Thứ Bảy Ca 1');
+    }
+
+    public function test_qa_upvote_persists_in_ui_after_cache_flush_and_draft_or_cancelled_blocked(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $student = User::factory()->create(['role' => 'user']);
+
+        $openSeminar = Seminar::create([
+            'title' => 'Seminar Q&A Bền Vững',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. QA',
+            'location' => 'Phòng B1',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(2),
+            'ends_at' => now()->addDays(2)->addHours(2),
+            'register_until' => now()->addDay(),
+            'capacity' => 30,
+            'status' => 'open',
+        ]);
+
+        $question = SeminarQuestion::create([
+            'seminar_id' => $openSeminar->id,
+            'user_id' => $admin->id,
+            'question' => 'Câu hỏi kiểm tra nút upvote trên giao diện?',
+        ]);
+
+        $this->actingAs($student)
+            ->post(route('seminars.questions.upvote', [$openSeminar, $question]))
+            ->assertSessionHas('ok');
+
+        Cache::flush();
+
+        $this->actingAs($student)
+            ->get(route('seminars.show', $openSeminar))
+            ->assertOk()
+            ->assertSee('Bạn đã bình chọn câu hỏi này')
+            ->assertSee('btn-primary', false)
+            ->assertSee('disabled', false);
+
+        // Chặn sinh viên đặt câu hỏi / upvote vào bản nháp (draft)
+        $draftSeminar = Seminar::create([
+            'title' => 'Seminar Nháp Q&A',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. Nháp',
+            'location' => 'Phòng Nháp',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(3),
+            'ends_at' => now()->addDays(3)->addHours(2),
+            'register_until' => now()->addDays(2),
+            'capacity' => 30,
+            'status' => 'draft',
+        ]);
+
+        $draftQuestion = SeminarQuestion::create([
+            'seminar_id' => $draftSeminar->id,
+            'user_id' => $admin->id,
+            'question' => 'Câu hỏi trong bản nháp?',
+        ]);
+
+        $this->actingAs($student)
+            ->post(route('seminars.questions.store', $draftSeminar), ['question' => 'Thử gửi vào nháp'])
+            ->assertNotFound();
+
+        $this->actingAs($student)
+            ->post(route('seminars.questions.upvote', [$draftSeminar, $draftQuestion]))
+            ->assertNotFound();
+
+        // Từ chối đặt câu hỏi vào seminar đã hủy (cancelled)
+        $cancelledSeminar = Seminar::create([
+            'title' => 'Seminar Đã Hủy Q&A',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. Hủy',
+            'location' => 'Phòng Hủy',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(3),
+            'ends_at' => now()->addDays(3)->addHours(2),
+            'register_until' => now()->addDays(2),
+            'capacity' => 30,
+            'status' => 'cancelled',
+        ]);
+
+        $this->actingAs($student)
+            ->post(route('seminars.questions.store', $cancelledSeminar), ['question' => 'Thử gửi vào seminar hủy'])
+            ->assertSessionHas('err');
+    }
+
+    public function test_public_api_is_stateless_and_returns_no_session_cookie(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        Seminar::create([
+            'title' => 'Seminar API Stateless',
+            'created_by' => $admin->id,
+            'speaker' => 'TS. API',
+            'location' => 'Phòng API',
+            'description' => 'Mô tả',
+            'starts_at' => now()->addDays(2),
+            'ends_at' => now()->addDays(2)->addHours(2),
+            'register_until' => now()->addDay(),
+            'capacity' => 50,
+            'status' => 'open',
+        ]);
+
+        $response = $this->getJson('/api/v1/seminars')
+            ->assertOk()
+            ->assertJsonFragment(['title' => 'Seminar API Stateless'])
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => ['id', 'title', 'seats_left', 'average_rating', 'status'],
+                ],
+            ]);
+
+        $sessionCookieName = config('session.cookie');
+        $response->assertCookieMissing($sessionCookieName);
     }
 }

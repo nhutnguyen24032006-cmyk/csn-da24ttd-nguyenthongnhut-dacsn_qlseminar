@@ -144,6 +144,12 @@ class StudentActivityController extends Controller
      */
     public function storeQuestion(Request $request, Seminar $seminar): RedirectResponse
     {
+        abort_if($seminar->isDraft() && ! Auth::user()?->canCheckIn(), 404);
+
+        if ($seminar->status === 'cancelled') {
+            return back()->with('err', 'Buổi seminar đã bị hủy, không thể đặt câu hỏi mới.');
+        }
+
         $validated = $request->validate([
             'question' => 'required|string|max:1000',
         ], [
@@ -164,6 +170,8 @@ class StudentActivityController extends Controller
      */
     public function upvoteQuestion(Seminar $seminar, SeminarQuestion $question): RedirectResponse
     {
+        abort_if($seminar->isDraft() && ! Auth::user()?->canCheckIn(), 404);
+
         // Đảm bảo câu hỏi thuộc đúng seminar trên URL
         abort_unless($question->seminar_id === $seminar->id, 404);
 

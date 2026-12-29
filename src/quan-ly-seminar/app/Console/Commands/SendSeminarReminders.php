@@ -27,10 +27,11 @@ class SendSeminarReminders extends Command
         $from = now();
         $to = now()->addHours(24);
 
-        // Lấy các lượt đã đăng ký chính thức, chưa gửi email nhắc và thuộc seminar đang mở trong khung giờ trên
+        // Lấy các lượt đã đăng ký chính thức của tài khoản đang hoạt động, chưa gửi nhắc và thuộc seminar đang mở trong khung 24h
         $registrations = Registration::with(['user', 'seminar'])
             ->where('status', 'registered')
             ->whereNull('reminder_sent_at')
+            ->whereHas('user', fn ($query) => $query->where('is_active', true)->whereNotNull('email'))
             ->whereHas('seminar', function ($query) use ($from, $to) {
                 $query->where('status', 'open')
                     ->whereBetween('starts_at', [$from, $to]);
@@ -45,10 +46,15 @@ class SendSeminarReminders extends Command
                 continue;
             }
 
-            // Gửi email nhắc lịch và đánh dấu thời điểm đã gửi để không gửi trùng
-            Mail::to($registration->user->email)->send(new SeminarReminderMail($registration));
-            $registration->update(['reminder_sent_at' => now()]);
-            $sentCount++;
+            try {
+                // Gửi email nhắc lịch và đánh dấu thời điểm đã gửi để không gửi trùng
+                Mail::to($registration->user->email)->send(new SeminarReminderMail($registration));
+                $registration->update(['reminder_sent_at' => now()]);
+                $sentCount++;
+            } catch (\Throwable $e) {
+                report($e);
+                $this->warn("Không thể gửi nhắc lịch cho {$registration->user->email}: {$e->getMessage()}");
+            }
         }
 
         $this->info("Đã gửi {$sentCount} email nhắc lịch seminar.");
